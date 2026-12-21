@@ -26,6 +26,7 @@
       <link href="assets/css/reference_components.css?v=20261030T140000" rel="stylesheet">
       <link href="assets/css/reference_style_new.css?v=20261221e" rel="stylesheet">
       <link href="assets/css/premium_animations.css?v=20261030T160000" rel="stylesheet">
+      <link href="assets/css/servicio-secciones.css?v=20261221a" rel="stylesheet">
       <script type="application/ld+json" id="svc-faq-ld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Hace falta saber de tecnología?", "acceptedAnswer": {"@type": "Answer", "text": "No. Es el punto de partida: está pensada para personas que usan una computadora en su trabajo diario, sin conocimientos técnicos previos."}}, {"@type": "Question", "name": "¿Qué herramientas de IA se usan?", "acceptedAnswer": {"@type": "Answer", "text": "Las que hoy tienen mayor impacto en productividad. Es una sesión actualizada: la IA cambia cada pocos meses y se trabaja con lo vigente, no con lo de hace un año."}}, {"@type": "Question", "name": "¿Es seguro usar información de la empresa con IA?", "acceptedAnswer": {"@type": "Answer", "text": "Es parte de la sesión: el equipo aprende qué información no debe compartir con una herramienta de IA, cómo proteger los datos de clientes y buenas prácticas de uso ético."}}, {"@type": "Question", "name": "¿Qué tiene que poner la empresa?", "acceptedAnswer": {"@type": "Answer", "text": "El espacio y los recursos técnicos, por ejemplo las computadoras de los participantes."}}, {"@type": "Question", "name": "¿Cuánto cuesta?", "acceptedAnswer": {"@type": "Answer", "text": "Cuéntenos en el formulario de esta página el tamaño del equipo y qué necesita resolver, y le enviaremos una propuesta."}}, {"@type": "Question", "name": "¿Qué viene después?", "acceptedAnswer": {"@type": "Answer", "text": "El Curso ejecutivo de 9 horas, para jefaturas y coordinadores. Las empresas que quieren resultados medibles en un área siguen con la Aceleración de 3 meses."}}]}</script>
    </head>
    <body data-barba="wrapper">
@@ -116,16 +117,23 @@
                         <div><dt>Modalidad</dt><dd>Presencial<small>en las oficinas de su empresa</small></dd></div>
                         <div><dt>Grupo</dt><dd>Hasta 15 personas<small>de una misma empresa</small></dd></div>
                      </dl>
-                     <section class="svc-block" aria-labelledby="svc-para-quien">
-                        <h2 id="svc-para-quien">Es para su equipo si…</h2>
-                        <div class="svc-block__body">
-                           <ul class="svc-list svc-list--check">
-                              <li>Cada persona usa la IA a su manera, o todavía no la usa.</li>
-                              <li>No hay reglas claras sobre qué información se puede compartir con una herramienta de IA.</li>
-                              <li>Redactar, resumir y ordenar documentos se lleva varias horas de la semana.</li>
-                              <li>La empresa quiere empezar con IA y no sabe por dónde.</li>
-                           </ul>
+                     <section class="svc-fit" aria-labelledby="svc-para-quien" data-svc-fit>
+                        <div class="svc-fit__side">
+                           <h2 id="svc-para-quien">Es para su equipo si…</h2>
+                           <p class="svc-fit__intro">Marque lo que hoy pasa en su empresa.</p>
+                           <div class="svc-fit__score" aria-live="polite" hidden>
+                              <p class="svc-fit__count"><b data-fit-n>0</b> <span>de 4 coinciden</span></p>
+                              <div class="svc-fit__bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                              <p class="svc-fit__verdict" data-fit-verdict></p>
+                           </div>
+                           <a class="svc-fit__cta" href="#consultoria" data-scroll-to>Pedir una consultoría</a>
                         </div>
+                        <ul class="svc-fit__list">
+                           <li><input type="checkbox" id="svc-fit-1"><label for="svc-fit-1"><span class="svc-fit__box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span>Cada persona usa la IA a su manera, o todavía no la usa.</span></label></li>
+                           <li><input type="checkbox" id="svc-fit-2"><label for="svc-fit-2"><span class="svc-fit__box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span>No hay reglas claras sobre qué información se puede compartir con una herramienta de IA.</span></label></li>
+                           <li><input type="checkbox" id="svc-fit-3"><label for="svc-fit-3"><span class="svc-fit__box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span>Redactar, resumir y ordenar documentos se lleva varias horas de la semana.</span></label></li>
+                           <li><input type="checkbox" id="svc-fit-4"><label for="svc-fit-4"><span class="svc-fit__box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span>La empresa quiere empezar con IA y no sabe por dónde.</span></label></li>
+                        </ul>
                      </section>
                      <section class="svc-block" aria-labelledby="svc-que-es">
                         <h2 id="svc-que-es">No es teoría: se trabaja sobre la realidad del equipo</h2>
@@ -134,7 +142,7 @@
                            <p>El equipo entiende qué herramientas generan impacto hoy, cómo usarlas con criterio y cómo integrarlas a su trabajo diario.</p>
                         </div>
                      </section>
-                     <section class="svc-block" aria-labelledby="svc-contenido">
+                     <section class="svc-block svc-index" aria-labelledby="svc-contenido">
                         <h2 id="svc-contenido">Lo que el equipo practica</h2>
                         <div class="svc-block__body">
                            <ul class="svc-list">
@@ -146,17 +154,20 @@
                            </ul>
                         </div>
                      </section>
-                     <section class="svc-block" aria-labelledby="svc-ejemplos">
-                        <h2 id="svc-ejemplos">Ejemplos de tareas que se trabajan, según el área</h2>
-                        <div class="svc-block__body">
+                     <section class="svc-block svc-picker" aria-labelledby="svc-ejemplos" data-svc-picker>
+                        <div class="svc-picker__head">
+                           <h2 id="svc-ejemplos">Ejemplos de tareas que se trabajan, según el área</h2>
                            <p class="svc-note">Los ejercicios se arman con tareas reales de su equipo. Estos son ejemplos del tipo de tarea:</p>
-                           <dl class="svc-pairs">
-                              <div><dt>Gerencia general</dt><dd>Resumir un informe largo y preparar los puntos de una reunión.</dd></div>
-                              <div><dt>Recursos humanos</dt><dd>Redactar un perfil de cargo o el material de una inducción.</dd></div>
-                              <div><dt>Comercial y marketing</dt><dd>Preparar una propuesta, un correo de seguimiento o una presentación.</dd></div>
-                              <div><dt>Finanzas y contabilidad</dt><dd>Extraer datos de facturas o reportes y ordenarlos en una tabla.</dd></div>
-                              <div><dt>Operaciones</dt><dd>Convertir un proceso que solo una persona conoce en un instructivo paso a paso.</dd></div>
-                           </dl>
+                        </div>
+                        <div class="svc-picker__body">
+                           <div class="svc-picker__tabs" role="tablist" aria-labelledby="svc-ejemplos" hidden></div>
+                           <div class="svc-picker__panels">
+                           <div class="svc-picker__panel" id="svc-ej-1"><h3 class="svc-picker__area">Gerencia general</h3><p class="svc-picker__task">Resumir un informe largo y preparar los puntos de una reunión.</p></div>
+                           <div class="svc-picker__panel" id="svc-ej-2"><h3 class="svc-picker__area">Recursos humanos</h3><p class="svc-picker__task">Redactar un perfil de cargo o el material de una inducción.</p></div>
+                           <div class="svc-picker__panel" id="svc-ej-3"><h3 class="svc-picker__area">Comercial y marketing</h3><p class="svc-picker__task">Preparar una propuesta, un correo de seguimiento o una presentación.</p></div>
+                           <div class="svc-picker__panel" id="svc-ej-4"><h3 class="svc-picker__area">Finanzas y contabilidad</h3><p class="svc-picker__task">Extraer datos de facturas o reportes y ordenarlos en una tabla.</p></div>
+                           <div class="svc-picker__panel" id="svc-ej-5"><h3 class="svc-picker__area">Operaciones</h3><p class="svc-picker__task">Convertir un proceso que solo una persona conoce en un instructivo paso a paso.</p></div>
+                           </div>
                         </div>
                      </section>
                      <section class="svc-proof" aria-labelledby="svc-quien">
@@ -333,6 +344,7 @@
       <script defer src="assets/js/vendor/lazyload.min.js?v=20261030T140000"></script>
       <script defer src="assets/js/vendor/locomotive-scroll.min.js?v=20261030T140000"></script>
       <script defer src="assets/js/reference_index_new.js?v=20261221e"></script>
+      <script defer src="assets/js/servicio-secciones.js?v=20261221a"></script>
       <script defer src="assets/js/premium_animations.js?v=20261030T160000"></script>
    </body>
 </html>
