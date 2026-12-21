@@ -103,6 +103,8 @@ Rama: `persona3-tienda-cursos`. Para verla: `python3 -m http.server 8090` dentro
 - **Testimonios como marcas flotantes** (sin logos inventados), con título "Testimonios" y aviso visible de demostración. Se restauró `fundacion_imagen .webp`, que faltaba en el repositorio.
 - **Formulario de contacto en 3 pasos** (Usted → Su proyecto → Su consulta): cada paso cabe en pantalla, valida solo lo suyo, tiene barra de progreso y la columna izquierda explica "qué sigue". Se arregló el casillero de privacidad, que se veía como una barra vacía, y el aviso de "no pudimos conectar" ya no sale en rojo alarmante cuando el servidor no está disponible.
 - **Testimonios**: logotipos en gris con monograma que toman el color de la marca al pasar el puntero (o al estar seleccionados). Si se consigue el archivo real de un logo, basta poner `logo: 'ruta'` en `assets/js/testimonios.js`.
+- **Logos reales de los clientes** (Nowsa, Biomar, La Chilenita, GEM, UEES) tomados de sus sitios o buscadores, en gris y a color al pasar el puntero. Son marcas de terceros: confirmar con cada empresa antes de publicar.
+- **Equipo y método en Desarrollos** rediseñados con estilo editorial (líneas finas, retratos pequeños, pasos en una fila).
 - **Mapa del sitio** en el pie del inicio con todas las páginas.
 - Pendiente: titular del inicio, JSON-LD de Anthony, autor de los commits de Lolita, subir la rama, repo público o privado.
 
