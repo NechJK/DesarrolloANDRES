@@ -17,7 +17,7 @@
     if (!response.ok || data.success !== true) throw new Error('No receipt');
     title.textContent = 'Gracias';
     document.querySelector('.thanks-mark').textContent = '✓';
-    message.textContent = 'El servidor de correo aceptó tu consulta para su envío. Responderemos al correo indicado.';
+    message.textContent = 'Recibimos tu consulta. Andrés te responderá al correo que indicaste.';
     countdown.hidden = false;
     let remaining = 6;
     function goBack() {
@@ -34,6 +34,6 @@
     back.addEventListener('click', event => { event.preventDefault(); clearInterval(timer); goBack(); });
   } catch (_) {
     title.textContent = 'Contacto';
-    message.textContent = 'No hay una confirmación de envío vigente en esta sesión. Si ya enviaste una consulta, revisa tu correo; también puedes escribir a consultoria@andresbarriga.com.';
+    message.textContent = 'No hay una confirmación de envío vigente en esta sesión. Si ya enviaste tu consulta, la respuesta llegará a tu correo; si no, vuelve al formulario.';
   }
 }());

@@ -54,6 +54,7 @@ try {
         if (!isset($_SESSION['csrf']) || ($_SESSION['csrf_until'] ?? 0) < time()) {
             $_SESSION['csrf'] = bin2hex(random_bytes(32));
             $_SESSION['csrf_until'] = time() + 1800;
+            $_SESSION['csrf_issued'] = time(); // para el tiempo mínimo antes de enviar
         }
         respond(200, ['csrf' => $_SESSION['csrf']]);
     }
@@ -64,9 +65,15 @@ try {
     if ($raw === false || strlen($raw) > 32768) respond(413, ['message' => 'El mensaje es demasiado extenso.']);
     try { $input = json_decode($raw, true, 16, JSON_THROW_ON_ERROR); }
     catch (JsonException) { respond(400, ['message' => 'Solicitud no válida.']); }
-    if (!is_array($input) || array_is_list($input) || array_diff(array_keys($input), ['nombre', 'email', 'mensaje', 'privacy', 'website', 'csrf'])) respond(400, ['message' => 'Solicitud no válida.']);
-    require_once dirname($bootstrap) . '/vendor/autoload.php';
-    $handler = new Site\Contact\ContactHandler(new Site\Contact\SmtpInquiryMailer($config['smtp']), $limiter);
+    if (!is_array($input) || array_is_list($input) || array_diff(array_keys($input), ['nombre', 'email', 'empresa', 'area', 'necesidad', 'solucion', 'privacy', 'website', 'csrf'])) respond(400, ['message' => 'Solicitud no válida.']);
+    if ($config['demo'] ?? false) {
+        // Demo del hackathon: la consulta se guarda en un archivo privado, no se envía.
+        $mailer = new Site\Contact\FileInquiryMailer($config['storage'] . '/consultas-demo.jsonl');
+    } else {
+        require_once dirname($bootstrap) . '/vendor/autoload.php';
+        $mailer = new Site\Contact\SmtpInquiryMailer($config['smtp']);
+    }
+    $handler = new Site\Contact\ContactHandler($mailer, $limiter);
     [$status, $body] = $handler->submit($input, $_SESSION, $address);
     if ($status === 429) header('Retry-After: 900');
     respond($status, $body);
@@ -74,5 +81,5 @@ try {
     // Never log the exception message: providers may include addresses or server details.
     $id = bin2hex(random_bytes(8));
     error_log('contact_failure id=' . $id . ' type=' . get_class($error));
-    respond(503, ['message' => 'No se pudo completar el envío. Inténtalo más tarde o escríbenos por correo.', 'requestId' => $id]);
+    respond(503, ['message' => 'No se pudo completar el envío. Inténtalo de nuevo en unos minutos.', 'requestId' => $id]);
 }

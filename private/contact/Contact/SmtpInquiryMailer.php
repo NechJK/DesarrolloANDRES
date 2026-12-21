@@ -26,7 +26,7 @@ final class SmtpInquiryMailer implements InquiryMailer
         $mail->addReplyTo($inquiry->email, $inquiry->name);
         $mail->Subject = 'Consulta desde el sitio web';
         $mail->isHTML(false);
-        $mail->Body = "Nombre: {$inquiry->name}\nCorreo: {$inquiry->email}\n\n{$inquiry->message}\n\nAviso de privacidad: accepted-v1";
+        $mail->Body = $inquiry->summary();
         $mail->send();
     }
 }

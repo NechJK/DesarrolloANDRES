@@ -10728,3 +10728,24 @@ h5 {
    text-decoration: underline;
    text-underline-offset: .2em;
 }
+
+/* Lista de áreas del formulario: mismo aspecto que los campos de texto. */
+.contact-form select {
+   width: 100%;
+   min-width: 0;
+   padding: 1em 2.6em 1em 1.05em;
+   border: 1px solid rgba(234, 224, 213, .45);
+   border-radius: 14px;
+   background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%23EAE0D5' stroke-width='1.5'/%3E%3C/svg%3E") right 1.1em center / .75em no-repeat,
+      rgba(10, 9, 8, .2);
+   color: var(--brand-ivory);
+   font: inherit;
+   font-weight: 500;
+   -webkit-appearance: none;
+   appearance: none;
+   cursor: pointer;
+}
+
+.contact-form select:invalid { color: rgba(234, 224, 213, .66); }
+.contact-form select option { color: var(--brand-black); background: #FFFFFF; }

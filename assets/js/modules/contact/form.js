@@ -1,14 +1,31 @@
 (function () {
   'use strict';
   const endpoint = 'api/contact.php';
+  const OFFLINE = 'No pudimos conectar con el formulario seguro. Recarga la página en unos minutos o escríbenos por LinkedIn.';
+
+  // contacto.html?solucion=reporte-automatico → rellena la necesidad (botón "Quiero algo así" de la tienda).
+  function prefillSolution(form) {
+    let slug = '';
+    try { slug = new URLSearchParams(window.location.search).get('solucion') || ''; } catch (_) { return; }
+    if (!/^[a-z0-9-]{1,60}$/.test(slug)) return;
+    const hidden = form.elements.namedItem('solucion');
+    const need = form.elements.namedItem('necesidad');
+    if (hidden) hidden.value = slug;
+    if (need && !need.value) need.value = 'Me interesa una solución como «' + slug.replace(/-/g, ' ') + '». En mi empresa lo necesitamos para: ';
+  }
 
   async function request(options) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 25000);
     try {
       const response = await fetch(endpoint, { credentials: 'same-origin', cache: 'no-store', ...options, signal: controller.signal });
-      const data = await response.json();
+      let data;
+      try { data = await response.json(); }
+      catch (_) { throw new Error(OFFLINE); } // el servidor no respondió con JSON (por ejemplo, sin PHP)
       return { response, data };
+    } catch (error) {
+      if (error.name === 'AbortError' || error.message === OFFLINE) throw error;
+      throw new Error(OFFLINE); // sin conexión con el servidor
     } finally { clearTimeout(timeout); }
   }
 
@@ -18,7 +35,9 @@
     form.dataset.submitReady = 'true';
     const button = form.querySelector('button[type="submit"]');
     const status = form.querySelector('.contact-form__status');
+    const defaultLabel = button.textContent;
     let csrf = '';
+    prefillSolution(form);
     let pending = false;
 
     function message(text, error) {
@@ -71,7 +90,7 @@
       } finally {
         pending = false;
         button.disabled = false;
-        button.textContent = 'Enviar mensaje';
+        button.textContent = defaultLabel;
         form.removeAttribute('aria-busy');
       }
     });

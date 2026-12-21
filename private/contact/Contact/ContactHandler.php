@@ -6,6 +6,8 @@ use Site\Security\RateLimiter;
 
 final class ContactHandler
 {
+    public const MIN_SECONDS = 3;
+
     public function __construct(private readonly InquiryMailer $mailer, private readonly RateLimiter $limiter) {}
 
     /** Session lock serializes retries; successful token is consumed and retained briefly for idempotency. */
@@ -25,12 +27,16 @@ final class ContactHandler
             return [403, ['message' => 'La sesión del formulario caducó. Vuelve a intentarlo.']];
         }
         if (($input['website'] ?? '') !== '') return [422, ['message' => 'No se pudo validar el formulario.']];
+        // Tiempo mínimo: nadie lee y completa el formulario en menos de 3 segundos; un bot sí.
+        if ($now - (int) ($session['csrf_issued'] ?? $now) < self::MIN_SECONDS) {
+            return [422, ['message' => 'Enviaste el formulario demasiado rápido. Revisa tus datos y vuelve a intentarlo.']];
+        }
         [$inquiry, $errors] = Inquiry::validate($input);
         if ($errors) return [422, ['message' => 'Revisa los campos indicados.', 'errors' => $errors]];
         $this->mailer->send($inquiry);
         $session['sent'] = ['token' => $token, 'fingerprint' => $fingerprint, 'until' => $now + 900];
         $session['receipt_until'] = $now + 300;
-        unset($session['csrf'], $session['csrf_until']);
+        unset($session['csrf'], $session['csrf_until'], $session['csrf_issued']);
         return [200, ['success' => true]];
     }
 }

@@ -114,23 +114,37 @@
                         <h2><span>Hablemos de IA aplicada a su negocio.</span></h2>
                         <p>Cuéntenos qué quiere mejorar, automatizar o acelerar. Responderemos con una ruta clara para convertir IA en resultados operativos.</p>
                         <div class="contact-methods">
-                           <a class="contact-method" href="mailto:consultoria@andresbarriga.com"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"></path><path d="m4 7 8 6 8-6"></path></svg></span><strong>Correo</strong><small>consultoria@andresbarriga.com</small></a>
+                           <a class="contact-method" href="https://www.linkedin.com/in/andresbarrigag/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 9.5V18"></path><path d="M6.5 6.5v.1"></path><path d="M11 18v-8.5"></path><path d="M11 13.2c0-2.6 1.4-4 3.5-4 2 0 3 1.4 3 3.8v5"></path></svg></span><strong>LinkedIn</strong><small>Andrés Barriga</small></a>
                         </div>
                      </div>
                      <form class="contact-form" action="api/contact.php" method="post" data-barba-prevent="all">
                         <input class="contact-form__honey" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-                        <label for="contact-name"><span>Nombre</span><input id="contact-name" type="text" name="nombre" maxlength="100" autocomplete="name" placeholder="Su nombre" spellcheck="false" aria-describedby="error-name" required></label>
+                        <label for="contact-name"><span>Nombre</span><input id="contact-name" type="text" name="nombre" maxlength="100" autocomplete="name" placeholder="Su nombre" aria-describedby="error-name" required></label>
                         <small id="error-name" data-error-for="nombre"></small>
-                        <label for="contact-email"><span>Email</span><input id="contact-email" type="email" name="email" maxlength="254" autocomplete="email" placeholder="correo@empresa.com" spellcheck="false" aria-describedby="error-email" required></label>
+                        <label for="contact-email"><span>Correo de trabajo</span><input id="contact-email" type="email" name="email" maxlength="254" autocomplete="email" placeholder="nombre@empresa.com" spellcheck="false" aria-describedby="error-email" required></label>
                         <small id="error-email" data-error-for="email"></small>
-                        <label for="contact-message"><span>Mensaje</span><textarea id="contact-message" name="mensaje" rows="5" maxlength="5000" placeholder="Cuéntenos brevemente qué necesita" spellcheck="false" aria-describedby="message-help error-message" required></textarea></label>
-                        <small id="error-message" data-error-for="mensaje"></small>
+                        <label for="contact-company"><span>Empresa</span><input id="contact-company" type="text" name="empresa" maxlength="150" autocomplete="organization" placeholder="Nombre de la empresa" aria-describedby="error-company" required></label>
+                        <small id="error-company" data-error-for="empresa"></small>
+                        <label for="contact-area"><span>Área</span><select id="contact-area" name="area" aria-describedby="error-area" required>
+                           <option value="" selected disabled>Elige el área que lo necesita</option>
+                           <option value="gerencia">Gerencia general</option>
+                           <option value="tecnologia">Tecnología o innovación</option>
+                           <option value="talento">Recursos humanos</option>
+                           <option value="operaciones">Operaciones</option>
+                           <option value="finanzas">Finanzas y contabilidad</option>
+                           <option value="comercial">Comercial y marketing</option>
+                           <option value="otra">Otra área</option>
+                        </select></label>
+                        <small id="error-area" data-error-for="area"></small>
+                        <label for="contact-need"><span>¿Qué necesita resolver?</span><textarea id="contact-need" name="necesidad" rows="5" maxlength="5000" placeholder="Por ejemplo: armamos a mano el reporte semanal de ventas y nos toma 6 horas." aria-describedby="message-help error-need" required></textarea></label>
+                        <small id="error-need" data-error-for="necesidad"></small>
+                        <input type="hidden" name="solucion" value="">
                         <p class="privacy-note" id="message-help">Utilizaremos tus datos para responder esta consulta. No incluyas contraseñas, datos sensibles ni información confidencial de terceros.</p>
                         <label class="privacy-choice" for="contact-privacy"><input id="contact-privacy" type="checkbox" name="privacy" value="accepted-v1" aria-describedby="error-privacy" required><span>He leído el <a href="privacidad.html" target="_blank" rel="noopener noreferrer" data-barba-prevent="all">aviso de privacidad</a> y acepto el uso de mis datos para atender mi consulta.</span></label>
                         <small id="error-privacy" data-error-for="privacy"></small>
-                        <button type="submit" disabled>Enviar mensaje</button>
+                        <button type="submit" disabled>Pedir una consultoría</button>
                         <p class="contact-form__status" role="status" aria-live="polite" tabindex="-1">Preparando el formulario seguro…</p>
-                        <noscript><p>Para proteger el envío, activa JavaScript o escribe a <a href="mailto:consultoria@andresbarriga.com">consultoria@andresbarriga.com</a>.</p></noscript>
+                        <noscript><p>Para proteger el envío, este formulario necesita JavaScript. También puedes escribir a Andrés por <a href="https://www.linkedin.com/in/andresbarrigag/" rel="noopener noreferrer">LinkedIn</a>.</p></noscript>
                      </form>
                   </div>
                </div>

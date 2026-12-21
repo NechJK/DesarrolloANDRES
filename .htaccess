@@ -3,12 +3,12 @@ Options -Indexes
 DirectoryIndex index.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteRule ^(?:server|private|docs|scripts|tests|dist|node_modules|vendor)(?:/|$) - [F,L,NC]
+  RewriteRule ^(?:server|private|docs|demo|scripts|tests|dist|node_modules|vendor)(?:/|$) - [F,L,NC]
   RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F,L]
   RewriteCond %{HTTPS} !=on
   RewriteRule ^ https://andresbarriga.com%{REQUEST_URI} [R=308,L,NE]
 </IfModule>
-<FilesMatch "(?i)(\.(?:docx?|xlsx?|pptx?|bak|sql|log|md|py|sh|json|lock|ini|env|zip|tar|gz)|~)$">
+<FilesMatch "(?i)(\.(?:docx?|xlsx?|pptx?|bak|sql|log|md|py|sh|json|lock|ini|env|zip|tar|gz|jsonl)|~)$">
   Require all denied
 </FilesMatch>
 <IfModule mod_headers.c>
