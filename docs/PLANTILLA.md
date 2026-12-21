@@ -101,3 +101,7 @@ El `.htaccess` trae una política de seguridad (CSP) que, al publicar, **bloquea
 - conexiones `fetch` a otros dominios.
 
 Si tu página necesita algo de eso, avísame para autorizarlo. Los bloques `<script type="application/ld+json">` (datos estructurados) **no** se bloquean.
+
+## Páginas de servicio
+
+`servicio-alfabetizacion.html`, `servicio-curso-ejecutivo.html` y `servicio-aceleracion.html` usan las clases `svc-*` del CSS compartido (sección "PÁGINA DE SERVICIO"). Todo su contenido sale de `servicios.html` y `trayectoria.html`; no hay precios ni testimonios porque Andrés no los ha dado. El botón lleva a `contacto.html?solucion=<identificador>` (`alfabetizacion-en-ia`, `curso-ejecutivo-ia`, `aceleracion-por-areas`). El inicio ya enlaza a las tres; `servicios.html` (de Anthony) todavía no.
