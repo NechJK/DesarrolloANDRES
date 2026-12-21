@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tres direcciones de diseño para el blog • Andrés Barriga</title>
+<style>
+@font-face { font-family: 'Neue Montreal'; src: url('../../assets/fonts/NeueMontreal-Regular.otf') format('opentype'); font-display: swap; }
+:root { --ink:#0A0908; --deep:#22333B; --brown:#5E503F; --khaki:#C6AC8F; --cream:#EAE0D5; --line:rgba(10,9,8,.13); }
+* { box-sizing:border-box; }
+body { margin:0; background:#fff; color:var(--ink); font-family:'Neue Montreal','Helvetica Neue',Arial,sans-serif; font-size:17px; line-height:1.55; }
+main { max-width:1180px; margin:0 auto; padding:3rem clamp(1.2rem,4vw,2.5rem) 4rem; }
+h1 { font-weight:400; font-size:clamp(2rem,4vw,3rem); line-height:1.08; margin:0 0 .8rem; }
+.lead { color:var(--deep); max-width:60ch; margin:0 0 2.5rem; }
+.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem; }
+.opt { border:1px solid var(--line); border-radius:.6rem; padding:1.4rem; display:flex; flex-direction:column; }
+.opt .k { width:2.4rem; height:2.4rem; border-radius:50%; background:var(--deep); color:var(--cream); display:flex; align-items:center; justify-content:center; margin-bottom:1rem; }
+.opt h2 { font-weight:400; font-size:1.4rem; margin:0 0 .3rem; }
+.opt .ref { font-size:.85rem; color:var(--brown); margin:0 0 1rem; }
+.opt ul { padding-left:1.1rem; margin:0 0 1.2rem; font-size:.95rem; }
+.opt li { margin-bottom:.35rem; }
+.opt .best { font-size:.9rem; background:#F6F2EC; border-radius:.4rem; padding:.7rem .8rem; margin:0 0 1.2rem; }
+.opt a { margin-top:auto; display:inline-block; text-align:center; background:var(--ink); color:#fff; text-decoration:none; padding:.75rem 1rem; border-radius:999px; }
+@media (max-width:900px) { .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Tres direcciones de diseño para el blog</h1>
+  <p class="lead">El mismo artículo, con el mismo contenido y la misma marca, en tres composiciones distintas. Todas muestran las cifras de forma visual; cambia cómo se ordena la lectura.</p>
+  <div class="grid">
+    <section class="opt">
+      <div class="k">A</div>
+      <h2>Editorial ejecutivo</h2>
+      <p class="ref">Referencia: informes de consultoras (McKinsey, BCG)</p>
+      <ul>
+        <li>Encabezado a dos columnas con foto</li>
+        <li>Banda de 4 cifras grandes bajo el título</li>
+        <li>Índice lateral fijo</li>
+        <li>Figuras numeradas con gráfico de barras</li>
+        <li>Cita grande y "Lo que debe llevarse" al final</li>
+      </ul>
+      <p class="best">Transmite autoridad. Ideal para artículos de opinión y análisis para gerencia general.</p>
+      <a href="diseno-a-editorial.html">Ver diseño A</a>
+    </section>
+    <section class="opt">
+      <div class="k">B</div>
+      <h2>Informe de datos</h2>
+      <p class="ref">Referencia: tableros e informes de empresas de IA</p>
+      <ul>
+        <li>Encabezado oscuro con panel de 4 indicadores</li>
+        <li>Tarjetas de casos con su métrica</li>
+        <li>Línea de tiempo de las fases</li>
+        <li>Ficha lateral fija con datos del programa</li>
+        <li>Llamada a la acción siempre visible</li>
+      </ul>
+      <p class="best">Las cifras se ven primero. Ideal para casos y resultados (Quick Wins).</p>
+      <a href="diseno-b-informe.html">Ver diseño B</a>
+    </section>
+    <section class="opt">
+      <div class="k">C</div>
+      <h2>Guía paso a paso</h2>
+      <p class="ref">Referencia: guías de Lead with AI y Miss Yera</p>
+      <ul>
+        <li>"Respuesta en 30 segundos" con 3 cifras</li>
+        <li>Pasos numerados unidos por una línea</li>
+        <li>"Lo que obtiene" en cada paso</li>
+        <li>Lista de verificación al final</li>
+        <li>Fondo blanco, lectura en una columna</li>
+      </ul>
+      <p class="best">La más fácil de leer en el celular. Ideal para guías prácticas (cómo evaluar, cómo empezar).</p>
+      <a href="diseno-c-guia.html">Ver diseño C</a>
+    </section>
+  </div>
+</main>
+</body>
+</html>

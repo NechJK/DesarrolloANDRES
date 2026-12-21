@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Diseño C · Guía paso a paso • Andrés Barriga</title>
+<style>
+@font-face { font-family: 'Neue Montreal'; src: url('../../assets/fonts/NeueMontreal-Regular.otf') format('opentype'); font-display: swap; }
+:root { --ink:#0A0908; --deep:#22333B; --brown:#5E503F; --khaki:#C6AC8F; --cream:#EAE0D5; --line:rgba(10,9,8,.13); }
+* { box-sizing:border-box; }
+body { margin:0; background:#fff; color:var(--ink); font-family:'Neue Montreal','Helvetica Neue',Arial,sans-serif; font-size:18px; line-height:1.6; -webkit-font-smoothing:antialiased; }
+a { color:var(--deep); text-underline-offset:3px; }
+.proto { background:var(--ink); color:var(--cream); font-size:.8rem; padding:.6rem 1.5rem; }
+.proto a { color:var(--khaki); }
+.nav { display:flex; justify-content:space-between; padding:1.2rem clamp(1.2rem,5vw,4rem); font-size:.9rem; border-bottom:1px solid var(--line); }
+.nav a { color:var(--ink); text-decoration:none; margin-left:1.3rem; }
+.nav .brand { margin:0; }
+
+main { max-width:820px; margin:0 auto; padding:3.5rem clamp(1.2rem,4vw,2rem) 4rem; }
+.crumbs { font-size:.85rem; color:var(--brown); margin:0 0 1.2rem; }
+.crumbs a { color:var(--brown); }
+h1 { font-weight:400; font-size:clamp(2.2rem,4.8vw,3.5rem); line-height:1.05; letter-spacing:-.02em; margin:0 0 1rem; }
+.meta { font-size:.88rem; color:var(--brown); margin:0 0 2rem; }
+
+/* Respuesta en 30 segundos con cifras */
+.quick { display:grid; grid-template-columns:1.3fr 1fr; gap:0; border:1px solid var(--ink); border-radius:.6rem; overflow:hidden; margin:0 0 3rem; }
+.quick .txt { padding:1.6rem; }
+.quick .txt p:first-child { margin:0 0 .5rem; font-size:.85rem; color:var(--brown); }
+.quick .txt p { margin:0; font-size:1.15rem; line-height:1.45; }
+.quick .nums { background:var(--cream); display:grid; grid-template-rows:repeat(3,1fr); }
+.quick .nums div { padding:1rem 1.4rem; border-bottom:1px solid rgba(10,9,8,.1); display:flex; align-items:baseline; gap:.8rem; }
+.quick .nums div:last-child { border-bottom:0; }
+.quick b { font-weight:400; font-size:2rem; line-height:1; color:var(--deep); min-width:4.5rem; }
+.quick span { font-size:.88rem; color:var(--brown); }
+
+/* Pasos con riel numerado */
+.steps { list-style:none; padding:0; margin:0; counter-reset:paso; }
+.step { position:relative; padding:0 0 2.6rem 4.2rem; margin:0; counter-increment:paso; }
+.step::before { content:counter(paso); position:absolute; left:0; top:0; width:2.6rem; height:2.6rem; border-radius:50%; background:var(--deep); color:var(--cream); display:flex; align-items:center; justify-content:center; font-size:1.05rem; }
+.step::after { content:""; position:absolute; left:1.3rem; top:2.9rem; bottom:.3rem; width:1px; background:var(--line); }
+.step:last-child::after { display:none; }
+.step h2 { font-weight:400; font-size:1.55rem; line-height:1.2; margin:.25rem 0 .7rem; }
+.step p { margin:0 0 .9rem; }
+.out { background:#F6F2EC; border-radius:.5rem; padding:.8rem 1rem; font-size:.92rem; }
+.out b { font-weight:400; color:var(--brown); }
+figure { margin:1.2rem 0; }
+figure img { width:100%; height:auto; display:block; border-radius:.5rem; }
+figcaption { font-size:.85rem; color:var(--brown); margin-top:.5rem; }
+table { width:100%; border-collapse:collapse; font-size:.93rem; margin:.4rem 0 1rem; }
+th, td { text-align:left; padding:.6rem .5rem .6rem 0; border-bottom:1px solid var(--line); vertical-align:top; }
+th { font-weight:400; color:var(--brown); font-size:.82rem; }
+.pend { background:rgba(198,172,143,.4); padding:.05em .35em; border-radius:.25em; font-size:.9em; }
+
+/* Lista de verificación */
+.check { border:1px solid var(--line); border-radius:.6rem; padding:1.5rem 1.6rem; margin:1rem 0 3rem; }
+.check h2 { font-weight:400; font-size:1.35rem; margin:0 0 1rem; }
+.check ul { list-style:none; padding:0; margin:0; }
+.check li { padding:.55rem 0 .55rem 2rem; position:relative; border-bottom:1px solid var(--line); margin:0; }
+.check li:last-child { border-bottom:0; }
+.check li::before { content:""; position:absolute; left:0; top:.8rem; width:1.05rem; height:1.05rem; border:1.5px solid var(--deep); border-radius:.25rem; }
+
+.cta { background:var(--deep); color:var(--cream); border-radius:.6rem; padding:1.8rem; display:grid; grid-template-columns:1fr auto; gap:1.5rem; align-items:center; }
+.cta h2 { font-weight:400; margin:0 0 .4rem; font-size:1.4rem; color:var(--cream); }
+.cta p { margin:0; font-size:.95rem; }
+.cta a.link { color:var(--cream); }
+.btn { display:inline-block; background:var(--khaki); color:var(--ink); padding:.8rem 1.4rem; border-radius:999px; text-decoration:none; white-space:nowrap; }
+
+@media (max-width:720px) {
+  .quick, .cta { grid-template-columns:1fr; }
+  .step { padding-left:3.4rem; }
+}
+</style>
+</head>
+<body>
+<div class="proto">Diseño C · <strong>Guía paso a paso</strong> (respuesta rápida y pasos numerados) · <a href="disenos.html">Ver las 3 opciones</a></div>
+<header class="nav"><a class="brand" href="../../index.html">Andrés Barriga · Consultor de IA</a><nav><a href="../../servicios.html">Servicios</a><a href="../../asesorias.html">Asesorías</a><a href="../index.html">Blog</a><a href="../../contacto.html">Contacto</a></nav></header>
+
+<main>
+  <p class="crumbs"><a href="../index.html">Blog</a> / Quick Wins por área</p>
+  <h1>¿Qué automatizaciones construyen los colaboradores en un programa Quick Wins?</h1>
+  <p class="meta">Andrés Barriga, MBA · 21 de diciembre de 2026 · 5 min de lectura</p>
+
+  <section class="quick" aria-label="Respuesta en 30 segundos">
+    <div class="txt"><p>Respuesta en 30 segundos</p><p>Cada colaborador detecta un problema real de su área y construye al menos una automatización con IA en 2 meses, con mentoría semanal.</p></div>
+    <div class="nums">
+      <div><b>1+</b><span>automatización por participante</span></div>
+      <div><b>2 m</b><span>de construcción acompañada</span></div>
+      <div><b>3</b><span>casos de la primera cohorte</span></div>
+    </div>
+  </section>
+
+  <ol class="steps">
+    <li class="step">
+      <h2>Detectar un problema real del área</h2>
+      <p>Cada colaborador trae una tarea repetitiva que consume tiempo cada semana. Se seleccionan participantes por motivación y compromiso.</p>
+      <div class="out"><b>Lo que obtiene:</b> un punto de dolor claro y medible. · 2 semanas</div>
+    </li>
+    <li class="step">
+      <h2>Aprender a construir sin programar</h2>
+      <p>Prompt engineering, vibe coding, uso responsable de la IA e identificación de puntos de dolor.</p>
+      <div class="out"><b>Lo que obtiene:</b> el criterio y las herramientas para empezar. · 3 semanas</div>
+    </li>
+    <li class="step">
+      <h2>Construir con mentoría semanal</h2>
+      <p>Avances cada dos semanas, acompañamiento de Consultores Junior y validación técnica con TI.</p>
+      <figure>
+        <img src="../../assets/images/blog/drive/p1-quick-wins.webp" width="1200" height="900" alt="Participantes del programa Quick Wins con sus certificados en una sala de la UEES.">
+        <figcaption>Entrega de reconocimientos, Centro Eureka, UEES.</figcaption>
+      </figure>
+      <div class="out"><b>Lo que obtiene:</b> al menos una automatización funcionando. · 2 meses</div>
+    </li>
+    <li class="step">
+      <h2>Mostrar el resultado</h2>
+      <p>Cada participante presenta el problema, la solución, los resultados y cómo escalarla. Así quedaron los casos de la primera cohorte:</p>
+      <table>
+        <thead><tr><th>Solución</th><th>Qué resolvió</th><th>Horas/mes</th></tr></thead>
+        <tbody>
+          <tr><td>RPA registros de medicina</td><td>Sin errores de digitación</td><td><span class="pend">pend.</span></td></tr>
+          <tr><td>Correos masivos (Apps Script)</td><td>Más tiempo para gestionar cursos</td><td><span class="pend">pend.</span></td></tr>
+          <tr><td>Reportes de encuestas (Apps Script)</td><td>Indicadores en segundos</td><td><span class="pend">pend.</span></td></tr>
+        </tbody>
+      </table>
+      <div class="out"><b>Lo que obtiene:</b> evidencia para la dirección y reconocimiento al mejor caso.</div>
+    </li>
+  </ol>
+
+  <section class="check" aria-labelledby="check-t">
+    <h2 id="check-t">¿Su empresa está lista? Revise estos 4 puntos</h2>
+    <ul>
+      <li>Hay colaboradores con un problema real y ganas de resolverlo.</li>
+      <li>Puede proteger su tiempo durante 2 meses.</li>
+      <li>Alguien de TI puede validar las soluciones.</li>
+      <li>Puede medir las horas antes y después.</li>
+    </ul>
+  </section>
+
+  <section class="cta">
+    <div><h2>Lleve Quick Wins a un área de su empresa</h2><p>3 meses hasta tener soluciones funcionando. <a class="link" href="../../contacto.html?servicio=aceleracion&amp;origen=blog-quick-wins-c">O solicite una conversación</a></p></div>
+    <a class="btn" href="../../servicios.html#servicio-aceleracion">Ver la aceleración</a>
+  </section>
+</main>
+</body>
+</html>

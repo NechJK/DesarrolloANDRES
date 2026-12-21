@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Diseño B · Informe de datos • Andrés Barriga</title>
+<style>
+@font-face { font-family: 'Neue Montreal'; src: url('../../assets/fonts/NeueMontreal-Regular.otf') format('opentype'); font-display: swap; }
+:root { --ink:#0A0908; --deep:#22333B; --brown:#5E503F; --khaki:#C6AC8F; --cream:#EAE0D5; --paper:#FBF8F4; --line:rgba(10,9,8,.13); }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:'Neue Montreal','Helvetica Neue',Arial,sans-serif; font-size:18px; line-height:1.6; -webkit-font-smoothing:antialiased; }
+a { color:var(--deep); text-underline-offset:3px; }
+.proto { background:var(--ink); color:var(--cream); font-size:.8rem; padding:.6rem 1.5rem; }
+.proto a { color:var(--khaki); }
+
+/* Encabezado oscuro con panel de cifras */
+.top { background:var(--deep); color:var(--cream); }
+.nav { display:flex; justify-content:space-between; padding:1.2rem clamp(1.2rem,5vw,4rem); font-size:.9rem; border-bottom:1px solid rgba(234,224,213,.15); }
+.nav a { color:var(--cream); text-decoration:none; margin-left:1.3rem; }
+.nav .brand { margin:0; }
+.head { max-width:1180px; margin:0 auto; padding:3.5rem clamp(1.2rem,4vw,2.5rem) 3rem; }
+.crumbs { font-size:.85rem; color:var(--khaki); margin:0 0 1rem; }
+.crumbs a { color:var(--khaki); }
+h1 { font-weight:400; font-size:clamp(2.2rem,4.6vw,3.6rem); line-height:1.05; letter-spacing:-.02em; margin:0 0 1rem; max-width:20ch; }
+.lead { font-size:1.15rem; color:var(--cream); opacity:.85; max-width:56ch; margin:0 0 2.5rem; }
+.kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:rgba(234,224,213,.18); border-radius:.5rem; overflow:hidden; }
+.kpi { background:var(--deep); padding:1.3rem 1.2rem; }
+.kpi b { display:block; font-weight:400; font-size:clamp(2rem,3.5vw,2.8rem); line-height:1; color:#fff; }
+.kpi span { display:block; font-size:.85rem; color:var(--khaki); margin-top:.5rem; }
+.byline { font-size:.85rem; color:var(--khaki); margin:1.6rem 0 0; }
+
+/* Cuerpo + ficha lateral */
+.wrap { max-width:1180px; margin:0 auto; padding:3rem clamp(1.2rem,4vw,2.5rem) 4rem; display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:3.5rem; }
+article { max-width:700px; }
+h2 { font-weight:400; font-size:1.7rem; line-height:1.15; margin:2.8rem 0 .9rem; }
+article > h2:first-child { margin-top:0; }
+.summary { background:#fff; border:1px solid var(--line); border-radius:.5rem; padding:1.3rem 1.4rem; margin:0 0 2rem; }
+.summary p:first-child { margin:0 0 .3rem; font-size:.82rem; color:var(--brown); }
+.summary p { margin:0; }
+figure { margin:2rem 0; }
+figure img { width:100%; height:auto; display:block; border-radius:.5rem; }
+figcaption { font-size:.85rem; color:var(--brown); margin-top:.5rem; }
+
+/* Línea de tiempo horizontal */
+.timeline { list-style:none; padding:0; margin:1.5rem 0 2rem; display:grid; grid-template-columns:repeat(5,1fr); border-top:2px solid var(--deep); }
+.timeline li { position:relative; padding:1.1rem .8rem 0 0; margin:0; font-size:.9rem; }
+.timeline li::before { content:""; position:absolute; top:-7px; left:0; width:12px; height:12px; border-radius:50%; background:var(--deep); }
+.timeline li:last-child::before { background:var(--khaki); }
+.timeline b { display:block; font-weight:400; font-size:1rem; }
+.timeline small { color:var(--brown); }
+
+/* Tarjetas de casos */
+.cases { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin:1.4rem 0 2rem; }
+.case { background:#fff; border:1px solid var(--line); border-radius:.5rem; padding:1.1rem; display:flex; flex-direction:column; }
+.case .n { font-size:.8rem; color:var(--brown); }
+.case h3 { font-weight:400; font-size:1.05rem; margin:.3rem 0 .5rem; line-height:1.25; }
+.case p { font-size:.9rem; margin:0 0 1rem; color:var(--deep); }
+.case .metric { margin-top:auto; padding-top:.8rem; border-top:1px solid var(--line); font-size:.85rem; color:var(--brown); }
+.pend { background:rgba(198,172,143,.35); padding:.05em .35em; border-radius:.25em; }
+
+/* Ficha lateral */
+.side { position:sticky; top:1.5rem; align-self:start; display:grid; gap:1rem; }
+.card { background:#fff; border:1px solid var(--line); border-radius:.5rem; padding:1.2rem; }
+.card h2 { font-size:1.05rem; margin:0 0 .8rem; }
+.card dl { margin:0; display:grid; grid-template-columns:auto 1fr; gap:.5rem .9rem; font-size:.88rem; }
+.card dt { color:var(--brown); }
+.card dd { margin:0; }
+.card.dark { background:var(--deep); color:var(--cream); border-color:transparent; }
+.card.dark h2 { color:var(--cream); }
+.card.dark p { font-size:.9rem; margin:0 0 1rem; }
+.btn { display:block; text-align:center; background:var(--khaki); color:var(--ink); padding:.75rem 1rem; border-radius:999px; text-decoration:none; font-size:.92rem; }
+.card.dark a.link { display:block; text-align:center; color:var(--cream); font-size:.88rem; margin-top:.7rem; }
+
+@media (max-width:960px) {
+  .kpis { grid-template-columns:1fr 1fr; }
+  .wrap { grid-template-columns:1fr; }
+  .side { position:static; }
+  .cases { grid-template-columns:1fr; }
+  .timeline { grid-template-columns:1fr; border-top:0; border-left:2px solid var(--deep); padding-left:1rem; }
+  .timeline li { padding:0 0 1rem; }
+  .timeline li::before { top:.35rem; left:-1.45rem; }
+}
+</style>
+</head>
+<body>
+<div class="proto">Diseño B · <strong>Informe de datos</strong> (cifras arriba y ficha lateral) · <a href="disenos.html">Ver las 3 opciones</a></div>
+<div class="top">
+  <header class="nav"><a class="brand" href="../../index.html">Andrés Barriga · Consultor de IA</a><nav><a href="../../servicios.html">Servicios</a><a href="../../asesorias.html">Asesorías</a><a href="../index.html">Blog</a><a href="../../contacto.html">Contacto</a></nav></header>
+  <section class="head">
+    <p class="crumbs"><a href="../index.html">Blog</a> / Quick Wins por área</p>
+    <h1>¿Qué automatizaciones construyen los colaboradores en un programa Quick Wins?</h1>
+    <p class="lead">Casos de la UEES y el método que los produjo, en cifras.</p>
+    <div class="kpis" role="list" aria-label="El programa en cifras">
+      <div class="kpi" role="listitem"><b>1+</b><span>automatización por participante</span></div>
+      <div class="kpi" role="listitem"><b>3 sem.</b><span>de capacitación</span></div>
+      <div class="kpi" role="listitem"><b>2 meses</b><span>de construcción acompañada</span></div>
+      <div class="kpi" role="listitem"><b>8</b><span>semanas de mentoría</span></div>
+    </div>
+    <p class="byline">Por Andrés Barriga, MBA · 21 de diciembre de 2026 · 5 min de lectura</p>
+  </section>
+</div>
+
+<div class="wrap">
+  <article>
+    <div class="summary"><p>En resumen</p><p>Cada colaborador detecta un problema real de su área y construye al menos una automatización con IA en 2 meses, con mentoría semanal. En la primera cohorte salieron un robot para registros de medicina y dos automatizaciones con Apps Script.</p></div>
+
+    <h2>¿Qué construyeron los participantes?</h2>
+    <div class="cases">
+      <div class="case"><span class="n">Caso 1 · Salud</span><h3>RPA para registros de medicina</h3><p>Menos tiempo administrativo y sin errores de digitación.</p><span class="metric">Horas ahorradas al mes: <span class="pend">pendiente</span></span></div>
+      <div class="case"><span class="n">Caso 2 · Académico</span><h3>Correos masivos con Apps Script</h3><p>El equipo pasa de operar a gestionar y mejorar cursos.</p><span class="metric">Horas ahorradas al mes: <span class="pend">pendiente</span></span></div>
+      <div class="case"><span class="n">Caso 3 · Calidad</span><h3>Reportes de encuestas con Apps Script</h3><p>Indicadores en segundos y más tiempo para analizar.</p><span class="metric">Horas ahorradas al mes: <span class="pend">pendiente</span></span></div>
+    </div>
+
+    <figure>
+      <img src="../../assets/images/blog/drive/p1-quick-wins.webp" width="1200" height="900" alt="Participantes del programa Quick Wins con sus certificados en una sala de la UEES.">
+      <figcaption>Entrega de reconocimientos, Centro de Emprendimiento Eureka, UEES.</figcaption>
+    </figure>
+
+    <h2>¿Cómo se llega de un problema a una automatización?</h2>
+    <ol class="timeline">
+      <li><b>Convocatoria</b><small>2 semanas</small></li>
+      <li><b>Capacitación</b><small>3 semanas</small></li>
+      <li><b>Construcción</b><small>2 meses</small></li>
+      <li><b>Presentación</b><small>resultados</small></li>
+      <li><b>Reconocimiento</b><small>al finalizar</small></li>
+    </ol>
+    <p>La capacitación cubre prompt engineering, vibe coding y uso responsable de la IA. En la construcción hay avances cada dos semanas, mentoría de Consultores Junior y validación técnica con TI.</p>
+
+    <h2>¿Qué necesita su empresa para hacer algo así?</h2>
+    <p>Colaboradores con un problema real, tiempo protegido durante dos meses, alguien de TI que valide las soluciones y una forma de medir las horas antes y después.</p>
+  </article>
+
+  <aside class="side">
+    <div class="card">
+      <h2>Ficha del programa</h2>
+      <dl>
+        <dt>Dónde</dt><dd>UEES, Centro Eureka</dd>
+        <dt>Para quién</dt><dd>Colaboradores de todas las áreas</dd>
+        <dt>Mentores</dt><dd>Consultores Junior con 3+ meses de formación en IA</dd>
+        <dt>Entrega</dt><dd>1+ automatización funcional</dd>
+        <dt>Premios</dt><dd>Mejor Solución de IA y Mejor Adoptante</dd>
+      </dl>
+    </div>
+    <div class="card dark">
+      <h2>Lleve Quick Wins a su empresa</h2>
+      <p>Aceleración por áreas: 3 meses hasta tener soluciones funcionando y un informe de retorno.</p>
+      <a class="btn" href="../../servicios.html#servicio-aceleracion">Ver la aceleración</a>
+      <a class="link" href="../../contacto.html?servicio=aceleracion&amp;origen=blog-quick-wins-b">Solicitar una conversación</a>
+    </div>
+  </aside>
+</div>
+</body>
+</html>
