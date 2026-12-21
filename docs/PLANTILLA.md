@@ -104,4 +104,4 @@ Si tu página necesita algo de eso, avísame para autorizarlo. Los bloques `<scr
 
 ## Páginas de servicio
 
-`servicio-alfabetizacion.html`, `servicio-curso-ejecutivo.html` y `servicio-aceleracion.html` usan las clases `svc-*` del CSS compartido (sección "PÁGINA DE SERVICIO"). Todo su contenido sale de `servicios.html` y `trayectoria.html`; no hay precios ni testimonios porque Andrés no los ha dado. El botón lleva a `contacto.html?solucion=<identificador>` (`alfabetizacion-en-ia`, `curso-ejecutivo-ia`, `aceleracion-por-areas`). El inicio ya enlaza a las tres; `servicios.html` (de Anthony) todavía no.
+`servicio-alfabetizacion.html`, `servicio-curso-ejecutivo.html` y `servicio-aceleracion.html` usan las clases `svc-*` del CSS compartido (sección "PÁGINA DE SERVICIO"). Todo su contenido sale de `servicios.html` y `trayectoria.html`; no hay precios ni testimonios porque Andrés no los ha dado. El botón lleva a `contacto.html?solucion=<identificador>` (`alfabetizacion-en-ia`, `curso-ejecutivo-ia`, `aceleracion-por-areas`). El inicio y `servicios.html` ya enlazan a las tres (en `servicios.html`, de Anthony, solo se agregó un botón por tarjeta).

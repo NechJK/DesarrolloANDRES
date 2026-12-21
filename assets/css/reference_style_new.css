@@ -11087,3 +11087,6 @@ h5 {
 @media (prefers-reduced-motion: reduce) {
    .svc-route a, .svc-link { transition: none; }
 }
+
+/* Enlace de cada tarjeta de servicios.html a su página propia */
+.service-card .service-card__more { margin-top: 1.5em; justify-self: start; align-self: flex-start; }
