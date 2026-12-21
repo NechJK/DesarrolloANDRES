@@ -1,38 +1,20 @@
 # andresbarriga.com — se permite a buscadores y asistentes de IA leer el sitio.
-# Las páginas de pago y de confirmación de compra no aportan a la búsqueda.
+# Un bot obedece solo a su grupo más específico: por eso todos comparten
+# el mismo grupo y las mismas reglas.
+# Pago, pedidos y gracias no se bloquean aquí: llevan "noindex" en la página,
+# y el buscador necesita poder leerlas para ver esa marca.
 
 User-agent: *
-Allow: /
-Disallow: /pago.html
-Disallow: /gracias-compra.html
-Disallow: /pedidos.html
-Disallow: /gracias.html
-Disallow: /api/
-Disallow: /blog/prototipos/
-
-# Asistentes y buscadores de IA (permitidos de forma explícita)
 User-agent: GPTBot
-Allow: /
-
 User-agent: OAI-SearchBot
-Allow: /
-
 User-agent: ChatGPT-User
-Allow: /
-
 User-agent: ClaudeBot
-Allow: /
-
 User-agent: Claude-SearchBot
-Allow: /
-
 User-agent: PerplexityBot
-Allow: /
-
 User-agent: Google-Extended
-Allow: /
-
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /api/
+Disallow: /blog/prototipos/
 
 Sitemap: https://andresbarriga.com/sitemap.xml

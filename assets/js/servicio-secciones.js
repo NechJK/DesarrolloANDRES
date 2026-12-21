@@ -69,7 +69,8 @@
     root.classList.add('is-ready');
     select(0);
     // El alto de la página cambió: Locomotive Scroll debe recalcularlo.
-    if (window.scroll && typeof window.scroll.update === 'function') window.scroll.update();
+    // 'scroll' es la variable global (let) de Locomotive; no está en window.
+    try { if (typeof scroll !== 'undefined' && scroll && typeof scroll.update === 'function') scroll.update(); } catch (e) {}
   }
 
   function init() {
