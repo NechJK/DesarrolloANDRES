@@ -99,6 +99,7 @@ Rama: `persona3-tienda-cursos`. Para verla: `python3 -m http.server 8090` dentro
 - Resultados: consulta caliente 85, tibia 55, fría 10; opción inventada rechazada; los 4 ataques de `demo/probar-bot.sh` bloqueados (sin token, honeypot, menos de 3 s, más de 5 intentos).
 - **El contacto llega a Pedidos:** al enviarse, la consulta también se guarda en la bandeja con el puntaje del servidor ("Llamar primero", "Pedir más datos" o "Responder por correo").
 - **Trayectoria rediseñada:** franja de cifras de Quick Wins y selector por sector con una voz de ejemplo. Cada voz lleva la etiqueta "Ejemplo ilustrativo · no es una cita real" y cargos genéricos; no se atribuyen frases a empresas reales.
+- **Menú de arriba** con Desarrollos y Cursos en las 7 páginas del sitio. Las voces de Trayectoria usan el nombre de cada empresa cliente (Nowsa, Biomar, La Chilenita, GEM Ecuador, UEES) pero son **textos de demostración** con etiqueta visible; deben reemplazarse por opiniones aprobadas antes de publicar.
 - **Mapa del sitio** en el pie del inicio con todas las páginas.
 - Pendiente: titular del inicio, JSON-LD de Anthony, autor de los commits de Lolita, subir la rama, repo público o privado.
 

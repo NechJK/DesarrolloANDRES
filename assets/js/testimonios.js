@@ -1,14 +1,14 @@
-// Voces de ejemplo para la demo. NO son citas reales: cada una lleva la etiqueta "Ejemplo ilustrativo".
+// Voces de DEMOSTRACIÓN: textos escritos para la demo, no dichos por las empresas. Cada una lleva la etiqueta
+// "Texto de demostración". Antes de publicar de verdad, reemplazar por la opinión real aprobada por cada empresa.
 // Para usar una opinión real, cambia ejemplo a false y completa nombre, cargo y organización con permiso de la persona.
 (function () {
   'use strict';
   var VOCES = [
-    { sector: 'Acuicultura', ejemplo: true, texto: 'Antes cada cierre de producción nos tomaba dos días de copiar datos entre hojas. Ahora el reporte llega armado y el equipo dedica ese tiempo a decidir.', cargo: 'Gerente de operaciones', org: 'Empresa acuícola' },
-    { sector: 'Agroindustria', ejemplo: true, texto: 'Lo más útil fue que no nos hablaron de tecnología: empezaron por una tarea que nos dolía y la resolvieron en semanas, con alguien de planta involucrado.', cargo: 'Jefe de planta', org: 'Empresa agroindustrial' },
-    { sector: 'Alimentos', ejemplo: true, texto: 'Teníamos las ventas en tres archivos distintos. Hoy el comité comercial ve un solo tablero cada lunes y las reuniones son más cortas.', cargo: 'Gerente comercial', org: 'Empresa de alimentos' },
-    { sector: 'Educación superior', ejemplo: true, texto: 'Las encuestas de cada curso se convirtieron en un reporte automático. Seguimos revisando el resultado, pero ya no empezamos de cero.', cargo: 'Directora de educación continua', org: 'Universidad' },
-    { sector: 'Investigación', ejemplo: true, texto: 'Nos ayudó a ordenar cómo usar la IA con rigor: qué se automatiza, qué se verifica y quién firma el resultado.', cargo: 'Investigador', org: 'Equipo de estudios sectoriales' },
-    { sector: 'Salud', ejemplo: true, texto: 'El cálculo de horas extra se hacía a mano y siempre había discusiones. Con el desarrollo a medida quedó claro y verificable.', cargo: 'Administrador', org: 'Clínica privada' }
+    { sector: 'Nowsa', ejemplo: true, texto: 'Antes cada cierre de producción nos tomaba dos días de copiar datos entre hojas. Ahora el reporte llega armado y el equipo dedica ese tiempo a decidir.', cargo: 'Gerencia de operaciones', org: 'Nowsa' },
+    { sector: 'Biomar', ejemplo: true, texto: 'Lo más útil fue que no nos hablaron de tecnología: empezaron por una tarea que nos dolía y la resolvieron en semanas, con alguien de nuestro equipo involucrado.', cargo: 'Gerencia técnica', org: 'Biomar' },
+    { sector: 'La Chilenita', ejemplo: true, texto: 'Teníamos las ventas repartidas en varios archivos. Hoy el comité comercial ve un solo tablero cada lunes y las reuniones son más cortas.', cargo: 'Gerencia comercial', org: 'La Chilenita' },
+    { sector: 'GEM Ecuador', ejemplo: true, texto: 'Nos ayudó a ordenar cómo usar la IA con rigor: qué se automatiza, qué se verifica y quién firma el resultado.', cargo: 'Equipo de investigación', org: 'GEM Ecuador' },
+    { sector: 'UEES', ejemplo: true, texto: 'Las encuestas de cada curso se convirtieron en un reporte automático. Seguimos revisando el resultado, pero ya no empezamos de cero.', cargo: 'Educación continua', org: 'UEES' }
   ];
   function pintar() {
     var raiz = document.getElementById('voices');
@@ -19,7 +19,7 @@
       var v = VOCES[i];
       tabs.querySelectorAll('button').forEach(function (b, k) { b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1; });
       panel.replaceChildren();
-      if (v.ejemplo) { var e = document.createElement('span'); e.className = 'voices-badge'; e.textContent = 'Ejemplo ilustrativo · no es una cita real'; panel.append(e); }
+      if (v.ejemplo) { var e = document.createElement('span'); e.className = 'voices-badge'; e.textContent = 'Texto de demostración · pendiente de aprobación de la empresa'; panel.append(e); }
       var q = document.createElement('blockquote'); q.textContent = '“' + v.texto + '”';
       var c = document.createElement('figcaption'), n = document.createElement('strong'); n.textContent = v.cargo; c.append(n, v.org);
       panel.append(q, c);
