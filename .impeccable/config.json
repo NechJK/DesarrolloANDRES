@@ -39,6 +39,15 @@
         ],
         "createdAt": "2026-12-21T17:33:50.427Z",
         "reason": "Agent: falso positivo; .top contiene .nav/.head con padding propio y los li del timeline tienen 1.1rem arriba"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "blog/prototipos/blog-v2.html"
+        ],
+        "createdAt": "2026-12-21T17:52:30.367Z",
+        "reason": "Agent: falso positivo; .cases tiene padding clamp(1.6rem,4vw,3rem) y .close lleva la foto a sangre a propósito (referencia Corporatex); su texto tiene padding propio"
       }
     ]
   }
