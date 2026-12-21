@@ -2,6 +2,12 @@ gsap.registerPlugin(ScrollTrigger);
 
 let scroll;
 
+// Al abrir o cerrar una pregunta frecuente cambia el alto de la página:
+// Locomotive Scroll necesita recalcularlo para poder llegar al final.
+document.addEventListener('toggle', function (event) {
+  if (event.target.tagName === 'DETAILS' && scroll && typeof scroll.update === 'function') scroll.update();
+}, true);
+
 const body = document.body;
 const select = (e) => document.querySelector(e);
 const selectAll = (e) => document.querySelectorAll(e);
@@ -662,73 +668,25 @@ function initScript() {
 * Contact form submission
 */
 function initContactFormSubmission() {
-  const form = document.querySelector('.contact-form');
-  if (!form || form.dataset.submitReady === 'true') return;
-
-  form.dataset.submitReady = 'true';
-  const button = form.querySelector('button[type="submit"]');
-  const status = form.querySelector('.contact-form__status');
-  const defaultLabel = button ? button.textContent : 'Enviar mensaje';
-  const recipient = form.dataset.recipient;
-
-  if (!recipient) return;
-
-  form.addEventListener('submit', async function(event) {
-    event.preventDefault();
-
-    if (!form.reportValidity()) return;
-
-    if (button) {
-      button.disabled = true;
-      button.textContent = 'Enviando…';
-    }
-    if (status) {
-      status.className = 'contact-form__status';
-      status.textContent = 'Enviando su mensaje…';
-    }
-
-    try {
-      const response = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(recipient), {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify(Object.fromEntries(new FormData(form)))
-      });
-
-      const result = await response.json().catch(function() { return {}; });
-      if (!response.ok || result.success === false || result.success === 'false') {
-        throw new Error(result.message || 'No se pudo enviar el formulario.');
-      }
-
-      form.reset();
-      const currentScroll = scroll && scroll.scroll && scroll.scroll.instance
-        ? scroll.scroll.instance.scroll.y
-        : window.scrollY;
-      sessionStorage.setItem('contactReturnUrl', window.location.href);
-      sessionStorage.setItem('contactReturnScroll', String(currentScroll || 0));
-      window.location.assign('gracias.html');
-    } catch (error) {
-      if (status) {
-        status.classList.add('is-error');
-        status.textContent = 'No pudimos enviar el mensaje. Inténtelo nuevamente o escriba a consultoria@andresbarriga.com.';
-      }
-    } finally {
-      if (button) {
-        button.disabled = false;
-        button.textContent = defaultLabel;
-      }
-    }
-  });
+  if (window.SiteContact) { window.SiteContact.init(); return; }
+  // Páginas que no incluyen el módulo de contacto: al llegar a contacto.html
+  // con Barba se carga aquí, una sola vez, y el módulo se inicia solo.
+  if (!document.querySelector('.contact-form') || document.querySelector('script[data-contact-module]')) return;
+  const script = document.createElement('script');
+  script.src = 'assets/js/modules/contact/form.js?v=20261221';
+  script.defer = true;
+  script.dataset.contactModule = 'true';
+  document.head.appendChild(script);
 }
 
 function initContactReturnPosition() {
-  if (sessionStorage.getItem('contactReturnPending') !== 'true') return;
-
-  const savedScroll = Number(sessionStorage.getItem('contactReturnScroll')) || 0;
-  sessionStorage.removeItem('contactReturnPending');
-  sessionStorage.removeItem('contactReturnScroll');
+  let savedScroll = 0;
+  try {
+    if (sessionStorage.getItem('contactReturnPending') !== 'true') return;
+    savedScroll = Number(sessionStorage.getItem('contactReturnScroll')) || 0;
+    sessionStorage.removeItem('contactReturnPending');
+    sessionStorage.removeItem('contactReturnScroll');
+  } catch (_) { return; }
 
   window.setTimeout(function() {
     if (scroll) {
@@ -2160,7 +2118,7 @@ function initVisualFilter() {
       } else {
           $('.grid-row .btn-normal').removeClass('active');
           $('.grid-row .btn-normal').addClass('not-active');
-          Cookies.set("view", "rows", { expires: 14 });
+          Cookies.set("view", "rows", { expires: 14, sameSite: "Lax", secure: location.protocol === "https:" });
           $(this).addClass('active');
           $(this).removeClass('not-active');
           setTimeout(function() {
@@ -2174,7 +2132,7 @@ function initVisualFilter() {
       } else {
           $('.grid-row .btn-normal').removeClass('active');
           $('.grid-row .btn-normal').addClass('not-active');
-          Cookies.set("view", "columns", { expires: 14 });
+          Cookies.set("view", "columns", { expires: 14, sameSite: "Lax", secure: location.protocol === "https:" });
           $(this).addClass('active');
           $(this).removeClass('not-active');
           setTimeout(function() {

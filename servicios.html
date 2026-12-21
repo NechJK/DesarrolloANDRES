@@ -94,7 +94,7 @@
       <link href="assets/css/vendor/locomotive-scroll.css?v=20261030T140000" rel="stylesheet">
       <link href="assets/css/vendor/styleguide.css?v=20261030T140000" rel="stylesheet">
       <link href="assets/css/reference_components.css?v=20261030T140000" rel="stylesheet">
-      <link href="assets/css/reference_style_new.css?v=20261030T140000" rel="stylesheet">
+      <link href="assets/css/reference_style_new.css?v=20261221d" rel="stylesheet">
       <link href="assets/css/premium_animations.css?v=20261030T160000" rel="stylesheet">
       <link href="assets/css/geo.css" rel="stylesheet">
       <script src="assets/js/geo.js" defer></script>
@@ -221,6 +221,7 @@
                            <small class="service-meta service-meta--people"><img src="assets/images/services/servicios_presencial_icono.webp" alt="" aria-hidden="true" width="331" height="241" decoding="async" loading="lazy"><span><strong>Presencial in-house</strong><span>hasta 15 personas</span></span></small>
                            <small class="service-meta service-meta--time"><img src="assets/images/services/servicios_horario_icono.webp" alt="" aria-hidden="true" width="211" height="183" decoding="async" loading="lazy"><span><strong>6 horas</strong><span>de duración</span></span></small>
                         </div>
+                        <a class="button service-card__more" href="servicio-alfabetizacion.html" data-barba-prevent="all">Ver el programa completo</a>
                      </article>
                      <article class="service-card" id="servicio-curso-ejecutivo">
                         <div class="service-number" aria-hidden="true">02</div>
@@ -247,6 +248,7 @@
                            <small class="service-meta service-meta--people"><img src="assets/images/services/servicios_presencial_icono.webp" alt="" aria-hidden="true" width="331" height="241" decoding="async" loading="lazy"><span><strong>Presencial in-house</strong><span>hasta 15 personas</span></span></small>
                            <small class="service-meta service-meta--time"><img src="assets/images/services/servicios_horario_icono.webp" alt="" aria-hidden="true" width="211" height="183" decoding="async" loading="lazy"><span><strong>9 horas</strong><span>de duración</span></span></small>
                         </div>
+                        <a class="button service-card__more" href="servicio-curso-ejecutivo.html" data-barba-prevent="all">Ver el programa completo</a>
                       </article>
                      <article class="service-card" id="servicio-aceleracion">
                         <div class="service-number" aria-hidden="true">03</div>
@@ -275,6 +277,7 @@
                            <small class="service-meta service-meta--people"><img src="assets/images/services/servicios_presencial_icono.webp" alt="" aria-hidden="true" width="331" height="241" decoding="async" loading="lazy"><span><strong>Presencial + Remoto</strong><span>hasta 10 personas</span></span></small>
                            <small class="service-meta service-meta--time"><img src="assets/images/services/servicios_horario_icono.webp" alt="" aria-hidden="true" width="211" height="183" decoding="async" loading="lazy"><span><strong>20 horas semanales</strong><span>de duración por 3 meses</span></span></small>
                         </div>
+                        <a class="button service-card__more" href="servicio-aceleracion.html" data-barba-prevent="all">Ver el programa completo</a>
                      </article>
                   </div>
                </div>
@@ -301,27 +304,47 @@
             </div>
             <div class="footer-wrap footer-footer-wrap theme-dark" data-scroll-section>
                <footer class="section footer" data-scroll data-scroll-speed="-4" data-scroll-position="bottom">
-                  <div class="container medium">
-                     <div class="row"><div class="flex-col"><h2><span>Colaboremos juntos</span></h2></div></div>
-                     <div class="row">
-                        <div class="flex-col">
-                           <div class="stripe"></div>
-                           <div class="btn-fixed">
-                              <div class="btn btn-round" data-scroll data-scroll-speed="-1" data-scroll-direction="horizontal" data-scroll-position="bottom" data-scroll-offset="-50%, 0">
-                                 <a href="contacto.html?origen=servicios" class="btn-click magnetic" data-strength="100" data-strength-text="50">
-                                    <div class="btn-fill"></div>
-                                    <span class="btn-text"><span class="btn-text-inner">Contacto</span></span>
-                                 </a>
-                              </div>
-                           </div>
+                  <div class="container medium footer-contact-container" id="consultoria">
+                  <div class="contact-panel">
+                     <div class="contact-panel__content">
+                        <span class="contact-panel__eyebrow">Pedir una consultoría</span>
+                        <h2><span>Hablemos de IA aplicada a su negocio.</span></h2>
+                        <p>Cuéntenos qué quiere mejorar, automatizar o acelerar. Responderemos con una ruta clara para convertir IA en resultados operativos.</p>
+                        <div class="contact-methods">
+                           <a class="contact-method" href="https://www.linkedin.com/in/andresbarrigag/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 9.5V18"></path><path d="M6.5 6.5v.1"></path><path d="M11 18v-8.5"></path><path d="M11 13.2c0-2.6 1.4-4 3.5-4 2 0 3 1.4 3 3.8v5"></path></svg></span><strong>LinkedIn</strong><small>Andrés Barriga</small></a>
                         </div>
                      </div>
-                     <div class="row">
-                        <div class="flex-col">
-                           <div class="btn btn-normal"><a href="mailto:consultoria@andresbarriga.com" class="btn-click magnetic" data-strength="25" data-strength-text="15"><div class="btn-fill"></div><span class="btn-text"><span class="btn-text-inner change">consultoria@andresbarriga.com</span></span></a></div>
-                        </div>
-                     </div>
+                     <form class="contact-form" action="api/contact.php" method="post" data-barba-prevent="all">
+                        <input class="contact-form__honey" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+                        <label for="contact-name"><span>Nombre</span><input id="contact-name" type="text" name="nombre" maxlength="100" autocomplete="name" placeholder="Su nombre" aria-describedby="error-name" required></label>
+                        <small id="error-name" data-error-for="nombre"></small>
+                        <label for="contact-email"><span>Correo de trabajo</span><input id="contact-email" type="email" name="email" maxlength="254" autocomplete="email" placeholder="nombre@empresa.com" spellcheck="false" aria-describedby="error-email" required></label>
+                        <small id="error-email" data-error-for="email"></small>
+                        <label for="contact-company"><span>Empresa</span><input id="contact-company" type="text" name="empresa" maxlength="150" autocomplete="organization" placeholder="Nombre de la empresa" aria-describedby="error-company" required></label>
+                        <small id="error-company" data-error-for="empresa"></small>
+                        <label for="contact-area"><span>Área</span><select id="contact-area" name="area" aria-describedby="error-area" required>
+                           <option value="" selected disabled>Elige el área que lo necesita</option>
+                           <option value="gerencia">Gerencia general</option>
+                           <option value="tecnologia">Tecnología o innovación</option>
+                           <option value="talento">Recursos humanos</option>
+                           <option value="operaciones">Operaciones</option>
+                           <option value="finanzas">Finanzas y contabilidad</option>
+                           <option value="comercial">Comercial y marketing</option>
+                           <option value="otra">Otra área</option>
+                        </select></label>
+                        <small id="error-area" data-error-for="area"></small>
+                        <label for="contact-need"><span>¿Qué necesita resolver?</span><textarea id="contact-need" name="necesidad" rows="5" maxlength="5000" placeholder="Por ejemplo: armamos a mano el reporte semanal de ventas y nos toma 6 horas." aria-describedby="message-help error-need" required></textarea></label>
+                        <small id="error-need" data-error-for="necesidad"></small>
+                        <input type="hidden" name="solucion" value="">
+                        <p class="privacy-note" id="message-help">Utilizaremos tus datos para responder esta consulta. No incluyas contraseñas, datos sensibles ni información confidencial de terceros.</p>
+                        <label class="privacy-choice" for="contact-privacy"><input id="contact-privacy" type="checkbox" name="privacy" value="accepted-v1" aria-describedby="error-privacy" required><span>He leído el <a href="privacidad.html" target="_blank" rel="noopener noreferrer" data-barba-prevent="all">aviso de privacidad</a> y acepto el uso de mis datos para atender mi consulta.</span></label>
+                        <small id="error-privacy" data-error-for="privacy"></small>
+                        <button type="submit" disabled>Pedir una consultoría</button>
+                        <p class="contact-form__status" role="status" aria-live="polite" tabindex="-1">Preparando el formulario seguro…</p>
+                        <noscript><p>Para proteger el envío, este formulario necesita JavaScript. También puedes escribir a Andrés por <a href="https://www.linkedin.com/in/andresbarrigag/" rel="noopener noreferrer">LinkedIn</a>.</p></noscript>
+                     </form>
                   </div>
+               </div>
 <div class="container no-padding">
                      <div class="row bottom-footer">
                         <div class="flex-col">
