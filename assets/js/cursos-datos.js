@@ -17,7 +17,7 @@ window.AB_CURSOS = {
     "pagina": "curso-contabilidad-ia.html",
     "descripcion": "Arma un registro sencillo de ingresos y gastos con ayuda de la IA.",
     "con": "prompt",
-    "portada": {"filas": [["Ventas", "+ $1.240"], ["Arriendo", "− $350"], ["Insumos", "− $218"], ["Queda este mes", "$672"]]},
+    "portada": {"img": "assets/images/cursos/contabilidad-ia.jpg", "alt": "Ilustración: una hoja de cálculo y una calculadora pasan por la IA y se convierten en un registro"},
     "por": "Aprende a pedir bien y ahorra correcciones en tu registro."
   },
   "app": {
@@ -27,7 +27,7 @@ window.AB_CURSOS = {
     "pagina": "curso-app-ia.html",
     "descripcion": "Pasa de una idea a una primera app, sin saber programar.",
     "con": "prompt",
-    "portada": {"filas": [["Pedidos de hoy", "3"], ["Torta de chocolate", "Entregado"], ["Caja de 12 alfajores", "Pendiente"], ["Desayuno para dos", "Pendiente"]]},
+    "portada": {"img": "assets/images/cursos/crear-app-ia.jpg", "alt": "Ilustración: una persona crea una app para el móvil con ayuda de la IA"},
     "por": "Aprende a pedir bien antes de construir tu app."
   }
 };

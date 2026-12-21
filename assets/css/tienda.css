@@ -227,7 +227,7 @@
 }
 @media (max-width: 480px) { .td-dialogo .td-dos { grid-template-columns: 1fr; gap: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .td-btn, .td-btn::before, .td-card, .td-muestra, .td-caso, .td-destacada img, .td-faq summary { transition: none !important; }
+  .td-btn, .td-btn::before, .td-card, .td-muestra, .td-foto, .td-caso, .td-destacada img, .td-faq summary { transition: none !important; }
 }
 
 /* Equipo */
@@ -371,3 +371,8 @@
 .td-portada-filas p:last-child { border: 0; }
 .td-portada-filas b { font-weight: inherit; white-space: nowrap; }
 .td-pase-oferta { margin: 1rem 0 0; font-size: .95rem; color: var(--td-marron); }
+
+/* Foto de portada en tarjetas de cursos */
+.td-foto { align-self: stretch; margin-bottom: 1rem; border-radius: 1rem; overflow: hidden; background: #fff; transition: transform .55s cubic-bezier(.7,0,.3,1); }
+.td-foto img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.td-card:hover .td-foto { transform: translateY(-6px); }
