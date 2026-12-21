@@ -106,7 +106,6 @@ Rama: `persona3-tienda-cursos`. Para verla: `python3 -m http.server 8090` dentro
 - **Logos reales de los clientes** (Nowsa, Biomar, La Chilenita, GEM, UEES) tomados de sus sitios o buscadores, en gris y a color al pasar el puntero. Son marcas de terceros: confirmar con cada empresa antes de publicar.
 - **Equipo y método en Desarrollos** rediseñados con estilo editorial (líneas finas, retratos pequeños, pasos en una fila).
 - **Testimonios que a veces no salían**: al llegar a Trayectoria desde el menú (Barba) los scripts del final de la página no se ejecutan; ahora `initVoices()` los carga y pinta siempre.
-- **Pantalla de gracias** con la foto de Andrés y un 👍 (sticker encima de su foto oficial; no se editó la imagen).
 - **Mapa del sitio** en el pie del inicio con todas las páginas.
 - Pendiente: titular del inicio, JSON-LD de Anthony, autor de los commits de Lolita, subir la rama, repo público o privado.
 
@@ -114,3 +113,9 @@ Rama: `persona3-tienda-cursos`. Para verla: `python3 -m http.server 8090` dentro
 - Enlazar `desarrollos.html` y `cursos.html` en el menú de las demás páginas.
 - Confirmar el rol de cada integrante del equipo (hoy dice "Equipo de desarrollo").
 - Precios ficticios y textos de las lecciones: los debe revisar Andrés.
+
+## Menú completo en todas las páginas
+- Desarrollos, Cursos y Blog salen en el menú superior y lateral de todas las páginas con menú, incluidas las tres de servicio y los artículos del blog.
+- Los 7 enlaces caben en una línea desde 1000 px; por debajo queda el botón "Menu".
+- El logo del inicio lleva a la portada de la demo, ya no a la web publicada.
+- La pantalla de gracias quedó solo con el texto y el ✓.

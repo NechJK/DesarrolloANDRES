@@ -211,10 +211,6 @@
 .td-app .td-pedido .td-btn { background: var(--td-petroleo); border-color: var(--td-petroleo); color: var(--td-crema); --td-relleno: var(--td-marron); --td-sobre: #fff; }
 .td-estado select { appearance: auto; -webkit-appearance: auto; min-height: 44px; margin-left: .4rem; padding: 0 .6rem; border: 1px solid var(--td-marron); border-radius: 8px; background: #fff; color: inherit; font: inherit; font-size: 1rem; }
 
-@media (max-width: 1100px) {
-  body:has(.td-seccion) .nav-bar .links-wrap li.btn-link { display: none; }
-  body:has(.td-seccion) .nav-bar .links-wrap li.btn-menu { display: block; }
-}
 @media (max-width: 800px) {
   .td-caso { grid-template-columns: 1fr; gap: 1rem; }
   .td-caso .td-btn { justify-self: start; }

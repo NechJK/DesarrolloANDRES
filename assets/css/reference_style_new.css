@@ -11333,3 +11333,13 @@ h5 {
 .voices-tabs button[aria-selected="true"] img { filter: none; }
 @media (hover: hover) and (pointer: fine) { .voices-tabs button:hover img { filter: none; } }
 .voices-tabs { gap: 1.2rem 3rem; }
+
+/* Menú superior con 7 enlaces: caben en una línea; por debajo de 1000px queda solo "Menu" */
+.nav-bar .credits-top, .nav-bar .links-wrap { white-space: nowrap; }
+.nav-bar .links-wrap, .home-header .nav-bar .links-wrap { flex-wrap: nowrap; gap: clamp(0em, .4vw, .6em); }
+.nav-bar .links-wrap .btn-link .btn-click, .home-header .nav-bar .links-wrap .btn-link .btn-click { padding: .6em clamp(.4em, .7vw, .95em); }
+.nav-bar .btn-link .btn-click .btn-text { padding-inline: clamp(4px, .9vw, 20px); }
+@media screen and (max-width: 1000px) {
+  .nav-bar .links-wrap li { display: none; }
+  .nav-bar .links-wrap li:last-child { display: block; }
+}
