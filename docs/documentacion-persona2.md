@@ -148,6 +148,7 @@ Están en servicios, asesorías y al final de la portada del blog (6 preguntas: 
 | `blog/prototipos/blog-v2.html` | Portada nueva: galería de casos, temas, artículos, preguntas frecuentes y cierre; `Blog` y `FAQPage` |
 | `blog/prototipos/diseno-*.html`, `disenos.html` | Las 3 propuestas de diseño de artículo (A editorial, B informe, C guía) |
 | `blog/prototipos/*-ia.html`, `quick-wins-automatizaciones.html` | Prototipos de los 3 primeros artículos |
+| `assets/js/medicion.js` | Aviso de cookies y medición con consentimiento (GA4, Clarity, píxel de Meta). Apagado hasta tener las cuentas de Andrés |
 | `.impeccable/config.json` | Excepciones de diseño revisadas, cada una con su motivo |
 | `docs/` | Plan, benchmark, sistema de Drive, objetivos, bitácora y este documento |
 
@@ -234,7 +235,23 @@ Ecuador tiene la Ley Orgánica de Protección de Datos Personales (2021). GA4, C
 3. Al aceptar, el archivo carga GA4 y Clarity (y el píxel solo si hay anuncios), y desde ahí registra los eventos de arriba.
 4. Search Console y Bing no necesitan aviso, porque no ponen nada en el sitio.
 
-Esto queda pendiente hasta que Andrés y la Persona 1 decidan. No se incluyó código de medición en esta rama.
+**Ya está preparado y apagado:** `assets/js/medicion.js`.
+- Se carga en servicios, asesorías, trayectoria y las páginas del blog.
+- Mientras no tenga identificadores, no muestra el aviso ni carga nada.
+
+| Para | Qué hacer |
+|---|---|
+| Activarlo | Andrés llena en `CONFIG` los identificadores de GA4, Clarity y, si hay anuncios, del píxel de Meta |
+| Demostrarlo | Añadir `?medicion=demo` a cualquier URL. Aparece el aviso y los eventos se escriben en la consola del navegador, sin cargar nada externo |
+| Medir el formulario | La Persona 1 llama a `window.abMedicion.evento('envio_formulario')` cuando el envío sale bien |
+| Cambiar la decisión | Un enlace "Preferencias de cookies" en el pie que llame a `window.abMedicion.preferencias()` |
+
+Probado en el blog en modo demo:
+- Sin identificadores, no carga nada.
+- Con "Aceptar" se registran `visita_desde_ia` (con `utm_source=chatgpt.com`), `lectura_articulo`, `abre_pregunta` y `clic_agendar` (con su `origen`).
+- Con "Rechazar" no se carga nada.
+
+Falta la página de política de privacidad, que viene en el zip del sitio (Persona 1).
 
 ### Metadatos: qué se cuida en cada página
 
