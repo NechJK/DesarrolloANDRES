@@ -105,6 +105,8 @@ Rama: `persona3-tienda-cursos`. Para verla: `python3 -m http.server 8090` dentro
 - **Testimonios**: logotipos en gris con monograma que toman el color de la marca al pasar el puntero (o al estar seleccionados). Si se consigue el archivo real de un logo, basta poner `logo: 'ruta'` en `assets/js/testimonios.js`.
 - **Logos reales de los clientes** (Nowsa, Biomar, La Chilenita, GEM, UEES) tomados de sus sitios o buscadores, en gris y a color al pasar el puntero. Son marcas de terceros: confirmar con cada empresa antes de publicar.
 - **Equipo y método en Desarrollos** rediseñados con estilo editorial (líneas finas, retratos pequeños, pasos en una fila).
+- **Testimonios que a veces no salían**: al llegar a Trayectoria desde el menú (Barba) los scripts del final de la página no se ejecutan; ahora `initVoices()` los carga y pinta siempre.
+- **Pantalla de gracias** con la foto de Andrés y un 👍 (sticker encima de su foto oficial; no se editó la imagen).
 - **Mapa del sitio** en el pie del inicio con todas las páginas.
 - Pendiente: titular del inicio, JSON-LD de Anthony, autor de los commits de Lolita, subir la rama, repo público o privado.
 

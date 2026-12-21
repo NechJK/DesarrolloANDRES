@@ -45,6 +45,7 @@
     });
     mostrar(0);
   }
+  window.SiteVoices = Object.freeze({ init: pintar });
   pintar();
   document.addEventListener('DOMContentLoaded', pintar);
   window.addEventListener('load', pintar);
