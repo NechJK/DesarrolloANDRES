@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>andresbarriga.com · Presentación del hackathon</title>
+<style>
+/* ===========================================
+   TEMA: colores y tipografía de andresbarriga.com
+   Cambia estas variables para cambiar todo el aspecto
+   =========================================== */
+@font-face{font-family:"Neue Montreal";src:url("../../assets/fonts/NeueMontreal-Regular.otf") format("opentype");font-display:swap}
+:root{
+  --ink:#0A0908; --deep:#22333B; --brown:#5E503F; --khaki:#C6AC8F; --cream:#EAE0D5; --paper:#FBF8F4;
+  --stage-bg:#0A0908; --slide-bg:var(--paper);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* ===========================================
+   BASE DEL ESCENARIO FIJO 16:9 (viewport-base.css completo)
+   =========================================== */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--slide-bg,#fff)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--slide-bg,#fff)}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+img,video,canvas,svg{max-width:100%;max-height:100%}
+.deck-controls{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000}
+@media print{
+  html,body{width:1920px;height:auto;overflow:visible;background:#fff}
+  .deck-viewport{position:static;overflow:visible;background:#fff}
+  .deck-stage{position:static;width:auto;height:auto;transform:none!important;background:none}
+  .slide{position:relative;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:1920px;height:1080px;break-after:page;page-break-after:always}
+  .slide:last-child{break-after:auto;page-break-after:auto}
+  .deck-controls{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.2s!important}}
+
+/* ===========================================
+   TIPOGRAFÍA
+   =========================================== */
+body{font-family:"Neue Montreal","Helvetica Neue",Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.slide{padding:110px 130px;letter-spacing:-.02em}
+h1{font-weight:400;font-size:168px;line-height:.94;letter-spacing:-.045em}
+h2{font-weight:400;font-size:92px;line-height:1;letter-spacing:-.04em}
+h3{font-weight:400;font-size:46px;line-height:1.1;letter-spacing:-.03em}
+p,li{font-size:34px;line-height:1.3}
+.sm{font-size:26px;line-height:1.35}
+.muted{color:var(--brown)}
+.tag{display:inline-block;font-size:24px;padding:10px 22px;border:1.5px solid currentColor;border-radius:99px;letter-spacing:0}
+.pie{position:absolute;left:130px;bottom:56px;font-size:22px;color:var(--brown);letter-spacing:0}
+.num{position:absolute;right:130px;bottom:56px;font-size:22px;color:var(--brown);letter-spacing:0}
+.dark{background:var(--deep);color:var(--cream)}
+.dark .muted,.dark .pie,.dark .num{color:var(--khaki)}
+.noche{background:var(--ink);color:var(--cream)}
+.noche .muted,.noche .pie,.noche .num{color:var(--khaki)}
+
+/* ===========================================
+   FORMAS DECORATIVAS (círculos y aros de la referencia)
+   =========================================== */
+.disc{position:absolute;border-radius:50%;transform:scale(0);transition:transform 1.1s var(--ease)}
+.slide.visible .disc{transform:scale(1)}
+.disc.cream{background:var(--cream)} .disc.khaki{background:var(--khaki)} .disc.ink{background:var(--ink)} .disc.deep{background:var(--deep)} .disc.brown{background:var(--brown)}
+.ring{position:absolute;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke:var(--khaki);stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1.6s var(--ease) .2s}
+.slide.visible .ring circle{stroke-dashoffset:var(--to,0)}
+.flota{animation:flota 7s ease-in-out infinite}
+@keyframes flota{50%{translate:0 -18px}}
+
+/* ===========================================
+   ENTRADAS: texto que sube desde una máscara
+   =========================================== */
+.linea{display:block;overflow:hidden;padding-bottom:.08em}
+.linea>span{display:block;transform:translateY(105%);transition:transform 1s var(--ease)}
+.slide.visible .linea>span{transform:none}
+.linea:nth-child(2)>span{transition-delay:.1s}.linea:nth-child(3)>span{transition-delay:.2s}
+.sube{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--i,0)*.12s + .35s)}
+.slide.visible .sube{opacity:1;transform:none}
+
+/* ===========================================
+   CAPTURAS DE LA WEB
+   =========================================== */
+.captura{position:absolute;border-radius:26px;overflow:hidden;background:var(--ink);box-shadow:0 40px 90px -30px rgba(10,9,8,.55);opacity:0;transform:translateY(60px) scale(.96);transition:opacity .9s var(--ease) .3s,transform 1.1s var(--ease) .3s}
+.slide.visible .captura{opacity:1;transform:none}
+.captura img,.captura video{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:top center}
+.slide.visible .captura.pan img{animation:pan 14s ease-in-out 1.2s infinite alternate}
+@keyframes pan{to{transform:scale(1.12) translateY(-3%)}}
+.redonda{border-radius:50%}
+
+/* ===========================================
+   COMPONENTES
+   =========================================== */
+.lista{list-style:none;display:grid;gap:22px}
+.lista li{display:grid;grid-template-columns:26px 1fr;gap:22px;align-items:start}
+.lista li::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--khaki);margin-top:.42em}
+.dato{display:grid;gap:6px}
+.dato b{font-weight:400;font-size:120px;line-height:.9;letter-spacing:-.05em}
+.tarjeta{border-radius:28px;padding:38px 40px;background:#fff;box-shadow:0 1px 0 rgba(10,9,8,.06)}
+.dark .tarjeta{background:rgba(234,224,213,.07);box-shadow:none}
+.barra{height:22px;border-radius:99px;background:rgba(94,80,63,.16);overflow:hidden}
+.barra i{display:block;height:100%;width:0;border-radius:99px;background:var(--khaki);transition:width 1.5s var(--ease) .6s}
+.barra.antes i{background:var(--brown);opacity:.55}
+.slide.visible .barra i{width:var(--w)}
+.dark .barra{background:rgba(234,224,213,.14)}
+.persona{display:grid;justify-items:center;gap:20px;text-align:center}
+.persona .foto{width:300px;height:300px;border-radius:50%;overflow:hidden;background:var(--cream);transform:scale(0);transition:transform 1s var(--ease);transition-delay:calc(var(--i)*.15s + .2s)}
+.slide.visible .persona .foto{transform:scale(1)}
+.persona img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}
+.pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.pasos::before{content:"";position:absolute;left:36px;right:36px;top:36px;height:3px;background:var(--khaki);transform:scaleX(0);transform-origin:left;transition:transform 1.6s var(--ease) .4s}
+.slide.visible .pasos::before{transform:scaleX(1)}
+.paso{position:relative;display:grid;gap:18px;padding-right:40px;align-content:start}
+.paso .bola{width:72px;height:72px;border-radius:50%;background:var(--cream);color:var(--ink);display:grid;place-items:center;font-size:30px;transform:scale(0);transition:transform .7s var(--ease);transition-delay:calc(var(--i)*.28s + .4s)}
+.slide.visible .paso .bola{transform:scale(1)}
+.hora{font-size:26px;color:var(--khaki);letter-spacing:0}
+.burbuja{border-radius:34px;padding:30px 40px;font-size:38px;line-height:1.25;max-width:1000px}
+.burbuja.yo{background:var(--cream);color:var(--ink);border-bottom-right-radius:8px;justify-self:end}
+.burbuja.ia{background:rgba(234,224,213,.1);border-bottom-left-radius:8px}
+.puntos i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--khaki);margin-right:8px;animation:punto 1.2s infinite}
+.puntos i:nth-child(2){animation-delay:.2s}.puntos i:nth-child(3){animation-delay:.4s}
+@keyframes punto{0%,60%,100%{opacity:.25;translate:0 0}30%{opacity:1;translate:0 -8px}}
+.tabla{display:grid;grid-template-columns:1.5fr 1fr 1fr;column-gap:40px;row-gap:0;font-size:30px}
+.tabla>*{padding:20px 0;border-bottom:1.5px solid rgba(94,80,63,.22)}
+.tabla .cab{font-size:24px;color:var(--brown);letter-spacing:0}
+.mal{color:var(--brown)} .bien{color:var(--deep)}
+
+/* ===========================================
+   CONTROLES (fuera del escenario)
+   =========================================== */
+.deck-controls{font:14px/1 "Neue Montreal",sans-serif;color:var(--cream);background:var(--ink);padding:10px 18px;border-radius:99px;opacity:0;transition:opacity .4s;letter-spacing:.02em;display:flex;gap:14px;align-items:center}
+.progreso{position:fixed;left:0;top:0;height:4px;background:var(--khaki);z-index:1000;transition:width .5s var(--ease)}
+.deck-controls.show{opacity:.9}
+.edit-hotzone{position:fixed;top:0;left:0;width:80px;height:80px;z-index:10000;cursor:pointer}
+.edit-toggle{position:fixed;top:16px;left:16px;z-index:10001;border:0;border-radius:99px;padding:10px 16px;background:var(--khaki);color:var(--ink);font:14px "Neue Montreal",sans-serif;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
+.edit-toggle.show,.edit-toggle.active{opacity:1;pointer-events:auto}
+[contenteditable=true]{outline:2px dashed var(--khaki);outline-offset:6px}
+</style>
+</head>
+<body>
+<div class="progreso" id="progreso"></div>
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage">
+
+<!-- ===== 1. PORTADA ===== -->
+<section class="slide active">
+  <svg class="ring" style="left:-190px;top:-250px" width="640" height="640" viewBox="0 0 640 640"><circle cx="320" cy="320" r="270" stroke-width="70" style="--len:1696;--to:560"/></svg>
+  <div class="disc cream" style="left:-120px;top:330px;width:900px;height:900px"></div>
+  <div class="disc ink flota" style="right:150px;top:150px;width:150px;height:150px"></div>
+  <div class="disc khaki flota" style="right:110px;bottom:170px;width:78px;height:78px;animation-delay:-3s"></div>
+  <div style="position:absolute;left:330px;top:300px;width:1100px">
+    <p class="sube" style="font-size:54px;margin-bottom:10px">Hackathon de IA</p>
+    <h1><span class="linea"><span>Que la IA</span></span><span class="linea"><span>encuentre</span></span><span class="linea"><span>a Andrés</span></span></h1>
+    <p class="sm muted sube" style="--i:3;margin-top:44px;letter-spacing:.02em">andresbarriga.com · 21 de diciembre de 2026</p>
+  </div>
+  <p class="sube" style="--i:4;position:absolute;right:150px;top:520px;width:420px;font-size:28px;color:var(--brown)">Diagnóstico, problema, solución y plan del equipo: Lolita, Anthony y Jun Kun.</p>
+</section>
+
+<!-- ===== 2. EL CLIENTE ===== -->
+<section class="slide">
+  <div class="disc cream" style="right:-140px;top:-140px;width:1040px;height:1040px"></div>
+  <div class="captura redonda pan" style="right:60px;top:60px;width:760px;height:760px"><img src="capturas/inicio.png" alt="Portada de andresbarriga.com"></div>
+  <div class="disc khaki flota" style="right:760px;top:700px;width:110px;height:110px"></div>
+  <div style="position:relative;width:900px">
+    <span class="tag sube">El cliente</span>
+    <h2 style="margin:34px 0 46px"><span class="linea"><span>Andrés Barriga,</span></span><span class="linea"><span>consultor de IA</span></span><span class="linea"><span>en Ecuador</span></span></h2>
+    <ul class="lista">
+      <li class="sube" style="--i:1">Capacitaciones que terminan en una solución con IA funcionando.</li>
+      <li class="sube" style="--i:2">Asesoría estratégica para la gerencia.</li>
+      <li class="sube" style="--i:3">Docente de MBA en la UEES y facilitador de un taller con récord Guinness.</li>
+    </ul>
+  </div>
+  <span class="pie">Fuente: sitio publicado y documentos del cliente</span><span class="num">02</span>
+</section>
+
+<!-- ===== 3. DIAGNÓSTICO: LA ENTREVISTA ===== -->
+<section class="slide dark">
+  <svg class="ring" style="right:-160px;bottom:-260px" width="700" height="700" viewBox="0 0 700 700"><circle cx="350" cy="350" r="300" stroke-width="60" style="--len:1885;--to:700"/></svg>
+  <span class="tag sube">Diagnóstico · la entrevista</span>
+  <h2 style="margin:34px 0 60px;width:1300px"><span class="linea"><span>Lo que Andrés nos contó</span></span></h2>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:34px;width:1500px">
+    <div class="tarjeta sube" style="--i:1"><h3 style="margin-bottom:18px">A quién le habla</h3><p class="sm">Gerentes de tecnología, de talento humano y de áreas operativas con mucho trabajo manual.</p></div>
+    <div class="tarjeta sube" style="--i:2"><h3 style="margin-bottom:18px">Qué entrega</h3><p class="sm">Forma «AI Champions» en cada área y automatiza tareas repetitivas en semanas (Quick Wins).</p></div>
+    <div class="tarjeta sube" style="--i:3"><h3 style="margin-bottom:18px">Cómo lo mide</h3><p class="sm">En horas ahorradas, con un retorno estimado de entre 3 y 6 meses.</p></div>
+  </div>
+  <p class="sm muted sube" style="--i:5;margin-top:54px;width:1200px">Son datos declarados por Andrés: los confirmamos con él antes de publicarlos.</p>
+  <span class="pie">Entrevista del hackathon, 21-12-2026</span><span class="num">03</span>
+</section>
+
+<!-- ===== 4. DIAGNÓSTICO: LA WEB ===== -->
+<section class="slide">
+  <div class="disc cream" style="left:-260px;bottom:-420px;width:900px;height:900px"></div>
+  <div class="disc ink flota" style="right:140px;top:120px;width:90px;height:90px"></div>
+  <span class="tag sube" style="position:relative">Diagnóstico · la web publicada</span>
+  <h2 style="margin:34px 0 56px;position:relative"><span class="linea"><span>Lo que encontramos</span></span></h2>
+  <div style="position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:70px;width:1560px">
+    <div class="dato sube" style="--i:1"><b>404</b><p class="sm">en <code>robots.txt</code>, <code>sitemap.xml</code> y <code>llms.txt</code>: no existían.</p></div>
+    <div class="dato sube" style="--i:2"><b>0+</b><p class="sm">decía el código de Trayectoria. La cifra real solo aparecía con la animación.</p></div>
+    <div class="dato sube" style="--i:3"><b>1 <span style="font-size:60px">de 8</span></b><p class="sm">comprobaciones de SEO técnico aprobadas, y cero datos estructurados.</p></div>
+  </div>
+  <ul class="lista" style="position:relative;margin-top:60px;width:1500px">
+    <li class="sube sm" style="--i:4">El correo estaba en texto plano y el formulario enviaba los datos a un servicio externo.</li>
+    <li class="sube sm" style="--i:5">La analítica se cargaba antes de pedir consentimiento.</li>
+  </ul>
+  <span class="pie">Medido sobre la copia de la web publicada (rama main)</span><span class="num">04</span>
+</section>
+
+<!-- ===== 5. EL PROBLEMA ===== -->
+<section class="slide noche">
+  <div class="disc deep" style="right:-300px;top:-300px;width:900px;height:900px"></div>
+  <div class="disc khaki flota" style="left:120px;bottom:140px;width:70px;height:70px"></div>
+  <span class="tag sube" style="position:relative">El problema</span>
+  <div style="position:relative;display:grid;gap:30px;margin-top:70px;width:1500px">
+    <div class="burbuja yo sube" style="--i:1">¿Quién puede capacitar a mi empresa en IA en Ecuador?</div>
+    <div class="burbuja ia sube" style="--i:4"><span class="puntos"><i></i><i></i><i></i></span></div>
+  </div>
+  <h2 class="sube" style="--i:7;position:relative;margin-top:70px;width:1400px">El gerente ya le pregunta a una IA. Y la IA no puede leer, entender ni citar a Andrés.</h2>
+  <span class="num">05</span>
+</section>
+
+<!-- ===== 6. LA SOLUCIÓN ===== -->
+<section class="slide dark">
+  <div class="disc khaki flota" style="right:150px;top:130px;width:120px;height:120px"></div>
+  <span class="tag sube">La solución</span>
+  <h2 style="margin:34px 0 80px;width:1400px"><span class="linea"><span>Un sitio que la IA puede citar</span></span><span class="linea"><span>y que el gerente entiende</span></span></h2>
+  <div class="pasos">
+    <div class="paso" style="--i:0"><div class="bola" style="--i:0">1</div><h3 class="sube" style="--i:1">Leer</h3><p class="sm sube" style="--i:1">Robots, sitemap y permiso para los buscadores de IA.</p></div>
+    <div class="paso"><div class="bola" style="--i:1">2</div><h3 class="sube" style="--i:3">Entender</h3><p class="sm sube" style="--i:3">Una sola identidad de Andrés en datos estructurados.</p></div>
+    <div class="paso"><div class="bola" style="--i:2">3</div><h3 class="sube" style="--i:5">Citar</h3><p class="sm sube" style="--i:5">Respuestas directas con precio, plazo y casos; blog y preguntas frecuentes.</p></div>
+    <div class="paso"><div class="bola" style="--i:3">4</div><h3 class="sube" style="--i:7">Convertir</h3><p class="sm sube" style="--i:7">Formulario seguro de 3 pasos que califica cada solicitud.</p></div>
+  </div>
+  <span class="pie">Google lo resume así: optimizar para la búsqueda con IA sigue siendo SEO</span><span class="num">06</span>
+</section>
+
+<!-- ===== 7. EL PLAN ===== -->
+<section class="slide noche">
+  <svg class="ring" style="left:-220px;top:-260px" width="620" height="620" viewBox="0 0 620 620"><circle cx="310" cy="310" r="265" stroke-width="56" style="--len:1665;--to:500"/></svg>
+  <div style="position:relative;margin-left:260px">
+    <span class="tag sube">El plan</span>
+    <h2 style="margin:34px 0 90px"><span class="linea"><span>Un día, cuatro etapas</span></span></h2>
+  </div>
+  <div class="pasos" style="position:relative">
+    <div class="paso"><div class="bola" style="--i:0">1</div><span class="hora sube" style="--i:1">11:04</span><h3 class="sube" style="--i:1">Línea base</h3><p class="sm sube" style="--i:1">Copia exacta de la web publicada, para comparar el antes y el después.</p></div>
+    <div class="paso"><div class="bola" style="--i:1">2</div><span class="hora sube" style="--i:3">11:10</span><h3 class="sube" style="--i:3">Una rama por persona</h3><p class="sm sube" style="--i:3">Cada quien edita solo sus archivos. Nadie pisa a nadie.</p></div>
+    <div class="paso"><div class="bola" style="--i:2">3</div><span class="hora sube" style="--i:5">Durante el día</span><h3 class="sube" style="--i:5">Construir y medir</h3><p class="sm sube" style="--i:5">Cada avance queda en la bitácora con su evidencia.</p></div>
+    <div class="paso"><div class="bola" style="--i:3">4</div><span class="hora sube" style="--i:7">Al cierre</span><h3 class="sube" style="--i:7">Integrar y auditar</h3><p class="sm sube" style="--i:7">Se unen las tres ramas y se revisan SEO, GEO y seguridad.</p></div>
+  </div>
+  <span class="num">07</span>
+</section>
+
+<!-- ===== 8. CÓMO NOS DIVIDIMOS ===== -->
+<section class="slide">
+  <div class="disc cream" style="left:50%;top:560px;width:1700px;height:1700px;margin-left:-850px"></div>
+  <div class="disc ink flota" style="left:150px;top:130px;width:70px;height:70px"></div>
+  <div style="position:relative;text-align:center">
+    <span class="tag sube">El equipo</span>
+    <h2 style="margin:30px 0 70px"><span class="linea"><span>Cómo nos dividimos</span></span></h2>
+  </div>
+  <div style="position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;width:1560px;margin:0 auto">
+    <div class="persona"><div class="foto" style="--i:0"><img src="../../assets/images/equipo/lolita.jpg" alt="Lolita"></div><h3 class="sube" style="--i:2">Lolita</h3><p class="sm sube" style="--i:2">Diseño, inicio, páginas de servicio y formulario seguro.</p></div>
+    <div class="persona"><div class="foto" style="--i:1"><img src="../../assets/images/equipo/antony.jpg" alt="Anthony"></div><h3 class="sube" style="--i:3">Anthony</h3><p class="sm sube" style="--i:3">GEO, SEO, contenido, blog y medición.</p></div>
+    <div class="persona"><div class="foto" style="--i:2"><img src="../../assets/images/equipo/jinkun.jpg" alt="Jun Kun"></div><h3 class="sube" style="--i:4">Jun Kun</h3><p class="sm sube" style="--i:4">Desarrollos, cápsulas de cursos, pago demo y bandeja de pedidos.</p></div>
+  </div>
+  <span class="num">08</span>
+</section>
+
+<!-- ===== 9. LOLITA ===== -->
+<section class="slide">
+  <div class="disc khaki" style="right:-200px;top:-200px;width:620px;height:620px"></div>
+  <div class="captura pan" style="right:110px;top:150px;width:940px;height:588px"><img src="capturas/formulario.png" alt="Formulario de consultoría de tres pasos"></div>
+  <div class="captura" style="right:760px;top:610px;width:520px;height:325px;transition-delay:.6s"><img src="capturas/autodiagnostico.png" alt="Autodiagnóstico de una página de servicio"></div>
+  <div style="position:relative;width:640px">
+    <span class="tag sube">Lo que hicimos · Lolita</span>
+    <h2 style="margin:34px 0 44px;font-size:80px"><span class="linea"><span>Diseño y un</span></span><span class="linea"><span>formulario seguro</span></span></h2>
+    <ul class="lista">
+      <li class="sube sm" style="--i:1">El correo ya no queda expuesto.</li>
+      <li class="sube sm" style="--i:2">Bloquea bots: token por sesión, trampa oculta y límite de intentos.</li>
+      <li class="sube sm" style="--i:3">Una página por servicio, con autodiagnóstico.</li>
+    </ul>
+  </div>
+  <span class="num">09</span>
+</section>
+
+<!-- ===== 10. ANTHONY ===== -->
+<section class="slide dark">
+  <div class="captura pan" style="left:110px;top:150px;width:900px;height:563px"><img src="capturas/blog-casos.png" alt="Galería de casos del blog"></div>
+  <div class="disc khaki flota" style="left:930px;top:640px;width:150px;height:150px"></div>
+  <div style="position:absolute;right:130px;top:110px;width:700px">
+    <span class="tag sube">Lo que hicimos · Anthony</span>
+    <h2 style="margin:34px 0 44px;font-size:80px"><span class="linea"><span>GEO, SEO</span></span><span class="linea"><span>y el blog</span></span></h2>
+    <ul class="lista">
+      <li class="sube sm" style="--i:1"><code>robots.txt</code>, <code>sitemap.xml</code> y <code>llms.txt</code> creados.</li>
+      <li class="sube sm" style="--i:2">Datos estructurados y preguntas frecuentes en servicios, asesorías y trayectoria.</li>
+      <li class="sube sm" style="--i:3">Precios, plazos y cifras escritos en la página, no solo en la animación.</li>
+      <li class="sube sm" style="--i:4">Blog con casos y un sistema para publicar un artículo por semana.</li>
+    </ul>
+  </div>
+  <span class="pie">Las cifras con asterisco del blog son de ejemplo hasta que Andrés las confirme</span><span class="num">10</span>
+</section>
+
+<!-- ===== 11. JUN KUN ===== -->
+<section class="slide">
+  <div class="disc cream" style="left:-200px;top:-260px;width:760px;height:760px"></div>
+  <div class="captura pan" style="left:110px;top:170px;width:860px;height:538px"><img src="capturas/calculadora.png" alt="Calculadora de tareas repetitivas"></div>
+  <div class="captura" style="left:560px;top:600px;width:560px;height:350px;transition-delay:.6s"><img src="capturas/cursos.png" alt="Cápsulas de cursos"></div>
+  <div style="position:absolute;right:130px;top:110px;width:640px">
+    <span class="tag sube">Lo que hicimos · Jun Kun</span>
+    <h2 style="margin:34px 0 44px;font-size:80px"><span class="linea"><span>Desarrollos</span></span><span class="linea"><span>y cursos</span></span></h2>
+    <ul class="lista">
+      <li class="sube sm" style="--i:1">Calculadora de horas y dinero de una tarea repetitiva.</li>
+      <li class="sube sm" style="--i:2">Tres cápsulas interactivas con pago de demostración.</li>
+      <li class="sube sm" style="--i:3">Cada solicitud recibe un puntaje de 100 para saber a quién llamar primero.</li>
+    </ul>
+  </div>
+  <span class="num">11</span>
+</section>
+
+<!-- ===== 12. PRUEBA: EL VIDEO ===== -->
+<section class="slide noche">
+  <div class="captura" style="left:130px;top:130px;width:1000px;height:820px"><video src="../../assets/videos/about/video_record_guiness.mp4" muted loop playsinline preload="metadata"></video></div>
+  <div class="disc khaki flota" style="left:1060px;top:90px;width:130px;height:130px"></div>
+  <div style="position:absolute;right:130px;top:260px;width:560px">
+    <span class="tag sube">La prueba</span>
+    <h2 style="margin:34px 0 40px;font-size:80px"><span class="linea"><span>Pruebas reales,</span></span><span class="linea"><span>a la vista</span></span></h2>
+    <p class="sube" style="--i:2">El taller con récord Guinness y los casos de Quick Wins ahora están en la web, donde el gerente y la IA los ven.</p>
+  </div>
+  <span class="num">12</span>
+</section>
+
+<!-- ===== 13. RESULTADOS ===== -->
+<section class="slide">
+  <div class="disc cream" style="right:-240px;bottom:-300px;width:820px;height:820px"></div>
+  <span class="tag sube" style="position:relative">Resultado medido</span>
+  <h2 style="margin:34px 0 60px;position:relative"><span class="linea"><span>Antes y después</span></span></h2>
+  <div style="position:relative;display:grid;grid-template-columns:1fr 1fr;gap:90px;width:1560px">
+    <div class="sube" style="--i:1">
+      <h3>SEO técnico</h3>
+      <div style="display:grid;grid-template-columns:150px 1fr 150px;gap:24px;align-items:center;margin-top:30px">
+        <span class="sm muted">Antes</span><div class="barra antes"><i style="--w:12.5%"></i></div><span class="sm">1 de 8</span>
+        <span class="sm">Ahora</span><div class="barra"><i style="--w:100%"></i></div><span style="font-size:44px"><span data-cuenta="8">0</span> de 8</span>
+      </div>
+    </div>
+    <div class="sube" style="--i:2">
+      <h3>Claridad para el gerente</h3>
+      <div style="display:grid;grid-template-columns:150px 1fr 150px;gap:24px;align-items:center;margin-top:30px">
+        <span class="sm muted">Antes</span><div class="barra antes"><i style="--w:50%"></i></div><span class="sm">6 de 12</span>
+        <span class="sm">Ahora</span><div class="barra"><i style="--w:83%"></i></div><span style="font-size:44px"><span data-cuenta="10">0</span> de 12</span>
+      </div>
+    </div>
+  </div>
+  <div class="tabla sube" style="--i:4;position:relative;margin-top:60px;width:1560px">
+    <span class="cab">Qué</span><span class="cab">Web publicada</span><span class="cab">Web nueva</span>
+    <span>Archivos para buscadores e IA</span><span class="mal">No existen (404)</span><span class="bien">Existen</span>
+    <span>Cifras de trayectoria en el código</span><span class="mal">«0+», «0 - 0%»</span><span class="bien">«500+», «30 - 60%»</span>
+  </div>
+  <span class="pie">La prueba de claridad es una sola IA y una corrida por versión: es un indicador, no una medición de GEO</span><span class="num">13</span>
+</section>
+
+<!-- ===== 14. CÓMO SE MIDE ===== -->
+<section class="slide dark">
+  <svg class="ring" style="right:120px;top:190px" width="620" height="620" viewBox="0 0 620 620"><circle cx="310" cy="310" r="270" stroke-width="44" style="--len:1696;--to:678"/></svg>
+  <div style="position:absolute;right:120px;top:190px;width:620px;height:620px;display:grid;place-items:center;text-align:center">
+    <div class="sube" style="--i:3"><div style="font-size:150px;line-height:.9;letter-spacing:-.05em"><span data-cuenta="12">0</span><span style="font-size:70px"> de 20</span></div><p class="sm muted" style="margin-top:14px">respuestas de IA<br>que mencionen a Andrés</p></div>
+  </div>
+  <div style="width:900px">
+    <span class="tag sube">Lo que sigue</span>
+    <h2 style="margin:34px 0 50px"><span class="linea"><span>Metas a 90 días</span></span></h2>
+    <ul class="lista">
+      <li class="sube" style="--i:1">20 consultas de control: 5 preguntas en 4 asistentes de IA.</li>
+      <li class="sube" style="--i:2">Controles en los días 0, 30, 60 y 90 después de publicar.</li>
+      <li class="sube" style="--i:3">8 solicitudes calificadas al mes (meta por confirmar con Andrés).</li>
+    </ul>
+    <p class="sm muted sube" style="--i:5;margin-top:44px">No prometemos que una IA cite a Andrés: demostramos que el sitio pasa de invisible a citable, y lo medimos.</p>
+  </div>
+  <span class="num">14</span>
+</section>
+
+<!-- ===== 15. LIMITACIONES ===== -->
+<section class="slide">
+  <div class="disc khaki flota" style="right:150px;top:140px;width:100px;height:100px"></div>
+  <div class="disc cream" style="left:-300px;top:-300px;width:800px;height:800px"></div>
+  <span class="tag sube" style="position:relative">Con honestidad</span>
+  <h2 style="margin:34px 0 60px;position:relative"><span class="linea"><span>Lo que falta</span></span></h2>
+  <div style="position:relative;display:grid;grid-template-columns:1fr 1fr;gap:34px;width:1560px">
+    <div class="tarjeta sube" style="--i:1"><h3 style="margin-bottom:14px">Datos de ejemplo</h3><p class="sm">Las cifras con asterisco y los testimonios se reemplazan por datos reales de Andrés.</p></div>
+    <div class="tarjeta sube" style="--i:2"><h3 style="margin-bottom:14px">Línea base de IA</h3><p class="sm">Faltan las 20 consultas iniciales, antes de publicar.</p></div>
+    <div class="tarjeta sube" style="--i:3"><h3 style="margin-bottom:14px">Demo local</h3><p class="sm">Nada está publicado. El pago y la bandeja de pedidos son de demostración.</p></div>
+    <div class="tarjeta sube" style="--i:4"><h3 style="margin-bottom:14px">Auditoría final</h3><p class="sm">Quedan hallazgos de SEO, GEO y seguridad por corregir antes de publicar.</p></div>
+  </div>
+  <span class="num">15</span>
+</section>
+
+<!-- ===== 16. CIERRE ===== -->
+<section class="slide">
+  <svg class="ring" style="left:-170px;top:-230px" width="560" height="560" viewBox="0 0 560 560"><circle cx="280" cy="280" r="235" stroke-width="60" style="--len:1477;--to:500"/></svg>
+  <div class="disc cream" style="left:-80px;top:380px;width:760px;height:760px"></div>
+  <div class="disc ink flota" style="right:160px;top:150px;width:130px;height:130px"></div>
+  <div class="disc khaki flota" style="right:120px;bottom:170px;width:70px;height:70px;animation-delay:-3s"></div>
+  <div style="position:absolute;left:330px;top:340px">
+    <p class="sube" style="font-size:54px">Ahora, la demo</p>
+    <h1><span class="linea"><span>Gracias</span></span></h1>
+    <p class="sm muted sube" style="--i:3;margin-top:40px">Lolita · Anthony · Jun Kun</p>
+  </div>
+</section>
+
+</main>
+</div>
+<div class="deck-controls"><span id="contador">1 / 16</span><span>← → para avanzar · E para editar</span></div>
+<div class="edit-hotzone"></div>
+<button class="edit-toggle" id="editToggle" title="Editar texto (E)">Editar</button>
+
+<script>
+/* ===========================================
+   CONTROLADOR DE LA PRESENTACIÓN
+   Escala el escenario 1920×1080, navega y dispara animaciones
+   =========================================== */
+class Presentacion {
+  constructor() {
+    this.slides = [...document.querySelectorAll('.slide')];
+    this.stage = document.getElementById('deckStage');
+    this.i = 0;
+    const escalar = () => {
+      const f = Math.min(innerWidth / 1920, innerHeight / 1080);
+      this.stage.style.transform = `translate(${(innerWidth - 1920 * f) / 2}px, ${(innerHeight - 1080 * f) / 2}px) scale(${f})`;
+    };
+    escalar(); addEventListener('resize', escalar);
+    addEventListener('keydown', (e) => {
+      if (e.target.isContentEditable) return;
+      if (['ArrowRight', 'ArrowDown', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); this.ir(this.i + 1); }
+      if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); this.ir(this.i - 1); }
+      if (e.key === 'Home') this.ir(0);
+      if (e.key === 'End') this.ir(this.slides.length - 1);
+    });
+    let rueda = 0;
+    addEventListener('wheel', (e) => { const t = Date.now(); if (t - rueda < 700) return; rueda = t; this.ir(this.i + (e.deltaY > 0 ? 1 : -1)); }, { passive: true });
+    let x0 = null;
+    addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    addEventListener('touchend', (e) => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) this.ir(this.i + (d < 0 ? 1 : -1)); x0 = null; });
+    const n = parseInt(location.hash.slice(1), 10);
+    this.ir(n > 0 ? n - 1 : 0);
+  }
+  ir(n) {
+    this.i = Math.max(0, Math.min(n, this.slides.length - 1));
+    this.slides.forEach((s, k) => {
+      const on = k === this.i;
+      s.classList.toggle('active', on);
+      // "visible" se añade un instante después para que las transiciones arranquen de cero
+      if (!on) s.classList.remove('visible');
+      s.querySelectorAll('video').forEach((v) => { if (on) { v.currentTime = 0; v.play().catch(() => {}); } else v.pause(); });
+    });
+    const s = this.slides[this.i];
+    requestAnimationFrame(() => requestAnimationFrame(() => { s.classList.add('visible'); this.contar(s); }));
+    document.getElementById('contador').textContent = `${this.i + 1} / ${this.slides.length}`;
+    document.getElementById('progreso').style.width = `${((this.i + 1) / this.slides.length) * 100}%`;
+    history.replaceState(null, '', '#' + (this.i + 1));
+  }
+  // Contadores animados: <span data-cuenta="12">0</span>
+  contar(s) {
+    s.querySelectorAll('[data-cuenta]').forEach((el) => {
+      const fin = +el.dataset.cuenta, t0 = performance.now() + 700, dur = 1300;
+      el.textContent = '0';
+      const paso = (t) => { const p = Math.max(0, Math.min(1, (t - t0) / dur)); el.textContent = Math.round(fin * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(paso); };
+      requestAnimationFrame(paso);
+    });
+  }
+}
+new Presentacion();
+// La ayuda de navegación solo aparece al mover el ratón
+let ayuda=null;const ctl=document.querySelector('.deck-controls');
+addEventListener('mousemove',()=>{ctl.classList.add('show');clearTimeout(ayuda);ayuda=setTimeout(()=>ctl.classList.remove('show'),1800);});
+
+/* ===========================================
+   EDICIÓN EN LÍNEA: tecla E o esquina superior izquierda. Ctrl+S descarga el archivo
+   =========================================== */
+const editor = {
+  isActive: false,
+  toggleEditMode() {
+    this.isActive = !this.isActive;
+    document.querySelectorAll('.slide h1,.slide h2,.slide h3,.slide p,.slide li,.slide .tag,.slide .burbuja.yo,.slide .tabla span').forEach((el) => el.contentEditable = this.isActive);
+    boton.classList.toggle('active', this.isActive);
+    boton.textContent = this.isActive ? 'Listo' : 'Editar';
+  }
+};
+const boton = document.getElementById('editToggle'), zona = document.querySelector('.edit-hotzone');
+let ocultar = null;
+const mostrar = () => { clearTimeout(ocultar); boton.classList.add('show'); };
+const esconder = () => { ocultar = setTimeout(() => { if (!editor.isActive) boton.classList.remove('show'); }, 400); };
+[zona, boton].forEach((el) => { el.addEventListener('mouseenter', mostrar); el.addEventListener('mouseleave', esconder); });
+boton.addEventListener('click', () => editor.toggleEditMode());
+zona.addEventListener('click', () => editor.toggleEditMode());
+addEventListener('keydown', (e) => {
+  if ((e.key === 'e' || e.key === 'E') && !e.target.isContentEditable) editor.toggleEditMode();
+  if (e.key === 'Escape' && editor.isActive) editor.toggleEditMode();
+  if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+    e.preventDefault();
+    if (editor.isActive) editor.toggleEditMode();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html' }));
+    a.download = 'presentacion.html'; a.click();
+  }
+});
+</script>
+</body>
+</html>
