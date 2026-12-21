@@ -30,6 +30,7 @@ Hackathon de mentorías · 21-12-2026 · Demo antes de las 15:00
 | 12:45 | 3 prototipos de artículo, uno por tema, con fotos reales del Drive y datos de la propuesta y de la convocatoria Quick Wins | Mostrar el blog funcionando con la estructura de 12 partes | `blog/prototipos/` |
 | 12:45 | Las fotos de participantes quedan solo en la computadora (carpeta ignorada por Git) y `robots.txt` bloquea los prototipos | El repositorio es público y las fotos muestran a personas con nombre | `assets/images/blog/drive/.gitignore` |
 | 13:30 | 3 direcciones de diseño del artículo (A editorial, B informe de datos, C guía) y benchmark de diseño de 6 páginas con datos (Linear, Pew, Anthropic, Lead with AI, Miss Yera, Ramp) | El diseño era lo más débil; se elige uno con evidencia | `blog/prototipos/disenos.html`, `docs/blog/benchmark-diseno.md` |
+| 14:00 | Portada del blog v2 según 2 referencias y el video (galería de casos en acordeón, hero oscuro con foto, temas en acordeón, tarjetas). Sistema de publicación con IA y Drive (planificación 30 días antes, 1 artículo por semana). Paquete de 10 skills de diseño para Lolita | Rediseño pedido por Anthony; el ritmo de publicación se apoya en HubSpot, Ahrefs y el estudio GEO | `blog/prototipos/blog-v2.html`, `docs/blog/sistema-ia-drive.md` |
 
 ---
 
