@@ -61,12 +61,27 @@
 - Copiar el bloque `Course` de `docs/geo/schema-para-equipo.md` en `cursos.html`.
 - Confirmar los nombres de archivo `desarrollos.html` y `cursos.html`, porque ya están en `sitemap.xml` y `llms.txt`.
 
+## Lo que salió del Drive de Andrés (revisado el 21-12-2026)
+Carpeta "HACKATHON MENTORIAS". Solo dos carpetas tienen archivos. Las demás están vacías: Preguntas frecuentes, Datos de contacto autorizados, Público objetivo, Temarios y contenidos, Materiales de clase y 05_Contenido_y_Recursos.
+
+| Fuente | Qué aporta | Dónde se usó |
+|---|---|---|
+| "Consultoría de IA - Propuesta ejecutiva original" (carpeta 06_Información_para_la_Web / Servicios y propuesta de valor) | Precios de la asesoría: USD 1.200 al mes, o USD 11.400 al año (USD 950 al mes) con el diseño de un agente de IA personalizado incluido. También los 5 componentes de la asesoría. | `asesorias.html`: nueva condición "Inversión", respuestas a "¿Qué incluye la asesoría?" y "¿Cuánto cuesta la asesoría?", precios en los datos estructurados. `llms.txt`. |
+| "Quickwins-Edition-Two - Convocatoria 2026.pdf" (04_Cursos_y_Mentorías / Cursos que ha dictado) | Programa Quick Wins de la UEES (Centro Eureka): al menos 1 automatización por participante, 2 meses, 5 fases. Casos reales de la cohorte I (2025). Andrés figura como capacitador. | `blog/caso-quick-wins.html`: sección con casos reales. `servicios.html`: pregunta "¿Hay casos reales de este método?". `llms.txt`. |
+| Carpeta "QuickWins 2 - Entrega de diplomas" (compartida aparte) | Fotos de la entrega de diplomas, con nombres de personas. | No se usaron: hace falta el permiso de las personas que aparecen. |
+
 ## Lo que hay que confirmar con Andrés (no inventar)
-- Precios publicables. La propuesta ejecutiva dice USD 1.200 al mes o USD 11.400 al año, pero la web muestra planes Base, Pro y Estratégico sin precio. Por ahora la web dice "se cotiza".
-- Retorno: la web decía "3 meses" y en la entrevista dijo "3 a 6 meses". Usé "entre 3 y 6 meses" en los textos nuevos.
-- Testimonios en video y permiso para usar logos y nombres de clientes.
-- La cifra de 30 a 60 % de reducción de tiempo operativo ya estaba en la web; conviene que la respalde con un caso.
-- Modalidad de la asesoría (presencial o remota): la redacté como "se acuerda con cada empresa".
+- **Precios:** ya publicados, según la propuesta. Falta saber a cuál de los planes Base, Pro o Estratégico corresponden USD 1.200 y USD 11.400, porque la propuesta describe una sola asesoría con modalidad mensual o anual.
+- **"Una solución por persona":** ✅ confirmado. La convocatoria de Quick Wins lo garantiza: al menos 1 automatización funcional por participante.
+- **Retorno:** la web decía "3 meses" y en la entrevista dijo "3 a 6 meses". Usé "entre 3 y 6 meses". El Drive no lo aclara.
+- **Testimonios en video, logos y nombres de clientes:** no hay en el Drive.
+- **Fotos de Quick Wins:** permiso para publicar la foto grupal de la entrega de diplomas.
+- **La cifra de 30 a 60 % de reducción de tiempo operativo** ya estaba en la web; conviene respaldarla con un caso.
+- **Modalidad de la asesoría:** la propuesta no dice si es presencial o remota; quedó "se acuerda con cada empresa".
+
+## Skills instaladas para este trabajo
+- De `google/skills`: `google-analytics-admin-api-basics`, `google-analytics-data-api-basics`, `finding-google-skills`, `retrieving-developer-knowledge`. El resto del repositorio (unas 250 skills) es de Google Cloud, Ads y Android, y no sirve para esta web.
+- De `agricidaniel/claude-seo`, encontradas con `find-skills` (más de 36.000 estrellas en GitHub): `seo`, `seo-geo`, `seo-schema`, `seo-audit`, `seo-technical`, `seo-content`, `seo-page`, `seo-local`, `seo-sitemap`, `seo-agentic`, `seo-images` y `seo-plan`.
 
 ## Decisiones tomadas
 - El informe GEM queda fuera del trabajo de GEO, por indicación del equipo. No se tocó su página ni se incluyó en `sitemap.xml` ni en `llms.txt`.

@@ -11,7 +11,7 @@
 - [Alfabetización en IA para Equipos](https://andresbarriga.com/servicios.html#servicio-alfabetizacion): 6 horas, presencial in-house, hasta 15 personas. Herramientas de IA con mayor impacto, prompts, extracción de información de documentos y uso ético.
 - [Curso Ejecutivo: Gestión Aplicada a la IA](https://andresbarriga.com/servicios.html#servicio-curso-ejecutivo): 9 horas, presencial in-house, para jefaturas (hasta 15 personas). Vibe coding, bases de Python, análisis de datos con IA, automatizaciones con macros y RPA, y una solución sobre un problema real del área.
 - [Aceleración de IA Aplicada por Áreas](https://andresbarriga.com/servicios.html#servicio-aceleracion): 3 meses, presencial y remoto, hasta 10 personas de un área. Soluciones implementadas con acompañamiento de consultores e informe final de retorno de la inversión, estimado entre 3 y 6 meses.
-- [Asesoría Estratégica en IA](https://andresbarriga.com/asesorias.html): acompañamiento continuo a la gerencia con planes Base, Pro y Estratégico para decidir qué IA adoptar, priorizar iniciativas y desarrollar agentes de IA.
+- [Asesoría Estratégica en IA](https://andresbarriga.com/asesorias.html): acompañamiento continuo a la gerencia con planes Base, Pro y Estratégico para decidir qué IA adoptar, priorizar iniciativas y desarrollar agentes de IA. Modalidad mensual: USD 1.200 al mes; programa anual: USD 11.400 (USD 950 al mes) con el diseño de un agente de IA personalizado incluido.
 - [Desarrollos a medida](https://andresbarriga.com/desarrollos.html): soluciones de IA construidas por los mentores del programa (chatbots internos, reportes automáticos, dashboards, RPA, asistentes documentales).
 - [Cursos cortos](https://andresbarriga.com/cursos.html): cápsulas en video de 30 a 60 minutos para seguir aprendiendo después de una capacitación.
 
@@ -19,6 +19,7 @@
 - Capacitación que termina en una solución funcionando, no en una encuesta de satisfacción.
 - Retorno medido en horas ahorradas al mes frente a la inversión.
 - Método AI Champion en 6 pasos: detectar, priorizar, diseñar, construir, medir y escalar.
+- Capacitador de Quick Wins, el programa de adopción de IA del Centro de Emprendimiento Eureka de la UEES: cada participante construye al menos una automatización con IA en dos meses.
 - Quick Wins habituales: chatbots internos, reportes automáticos, dashboards ejecutivos, RPA operativos y asistentes documentales.
 
 ## Más información
