@@ -147,6 +147,24 @@
         ],
         "createdAt": "2026-12-21T18:35:23.806Z",
         "reason": "Agent: el borde superior de .ruta es la línea de tiempo; los puntos van sobre ella a propósito y cada hito ya tiene 1.1rem de relleno superior"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototipos/servicio-secciones.html"
+        ],
+        "createdAt": "2026-12-21T19:38:27.033Z",
+        "reason": "Agent: falso positivo; .fit tiene padding clamp(28px,5vw,64px) y la barra .proto se rellena con su .wrap interno (10px y 20-64px), verificado en el navegador"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "prototipos/servicio-secciones.html"
+        ],
+        "createdAt": "2026-12-21T19:38:27.275Z",
+        "reason": "Agent: #FBF8F4 es el papel de la marca de Andrés Barriga, el mismo de las páginas de servicio"
       }
     ]
   }
