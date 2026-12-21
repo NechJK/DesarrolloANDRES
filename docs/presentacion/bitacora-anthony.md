@@ -33,6 +33,7 @@ Hackathon de mentorías · 21-12-2026 · Demo antes de las 15:00
 | 14:00 | Portada del blog v2 según 2 referencias y el video (galería de casos en acordeón, hero oscuro con foto, temas en acordeón, tarjetas). Sistema de publicación con IA y Drive (planificación 30 días antes, 1 artículo por semana). Paquete de 10 skills de diseño para Lolita | Rediseño pedido por Anthony; el ritmo de publicación se apoya en HubSpot, Ahrefs y el estudio GEO | `blog/prototipos/blog-v2.html`, `docs/blog/sistema-ia-drive.md` |
 | 14:15 | Análisis: la galería del video se replica solo como vitrina de casos del blog; cruce con GEO/SEO (texto en HTML, enlaces descriptivos, LCP, CLS, JSON-LD Blog). En el Drive no hay documento de errores; se usó la auditoría del repo | Que el diseño nuevo no perjudique a buscadores ni a las IA | `docs/blog/galeria-geo-seo.md` |
 | 14:25 | Acordeón con animación al abrir y cerrar; sección de preguntas frecuentes al final con marcado FAQPage (respuestas tomadas de servicios y asesorías); 6 fotos nuevas del Drive para que ninguna se repita en la portada | Respuestas citables por IA y más variedad visual | `blog/prototipos/blog-v2.html` |
+| 14:35 | Documentación completa de la Persona 2: objetivos y plazos, cómo se hizo el GEO y el SEO, qué se conseguirá con el blog, impacto de las preguntas frecuentes, código aplicado, qué es de prueba y plan de ejecución | Explicar el trabajo y cómo se ejecutará de verdad | `docs/documentacion-persona2.md` |
 
 ---
 
