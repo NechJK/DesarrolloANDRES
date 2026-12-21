@@ -84,6 +84,15 @@ Rama: `persona3-tienda-cursos`. Para verla: `python3 -m http.server 8090` dentro
 - Revisado en móvil (375 px): sin desbordes horizontales y botones de al menos 40 px en tienda, pago, pedidos y las tres cápsulas.
 - Pendiente: probar el lado PHP del formulario (esta máquina no tiene PHP) y decidir si esta rama se sube.
 
+## Avance 9: filtro de leads en contacto y pruebas en Trayectoria (rama local `integracion-demo`)
+
+- **Formulario de contacto con 5 preguntas de lista cerrada:** qué busca, tamaño, papel en la decisión, presupuesto y plazo. El servidor las valida y calcula un puntaje de 0 a 100: caliente (65 o más), tibio (35 a 64) o frío (menos de 35). Se guarda en la consulta y en `demo/ver-consultas.sh`.
+- **Nadie es rechazado:** si el perfil apunta a aprender por cuenta propia (presupuesto menor a $500 y solo explorando, o busca cursos), aparece un aviso que sugiere las cápsulas desde $5, y igual puede enviar.
+- **Trayectoria:** sección "Lo que cambió en las organizaciones" con los resultados medidos de Quick Wins. Las citas de empresas **no se inventan**: se agregan en `assets/js/testimonios.js` solo con autorización de quien las dijo.
+- Corregido el texto cortado "IA/p>" en la biografía.
+- Aviso de privacidad actualizado (versión 2.1) con los datos nuevos y el puntaje.
+- **Sin probar:** el lado PHP de esto (esta máquina no tiene PHP).
+
 ## Pendiente
 - Enlazar `desarrollos.html` y `cursos.html` en el menú de las demás páginas.
 - Confirmar el rol de cada integrante del equipo (hoy dice "Equipo de desarrollo").

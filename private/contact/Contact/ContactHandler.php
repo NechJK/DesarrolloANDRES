@@ -37,6 +37,6 @@ final class ContactHandler
         $session['sent'] = ['token' => $token, 'fingerprint' => $fingerprint, 'until' => $now + 900];
         $session['receipt_until'] = $now + 300;
         unset($session['csrf'], $session['csrf_until'], $session['csrf_issued']);
-        return [200, ['success' => true]];
+        return [200, ['success' => true, 'perfil' => $inquiry->profile()]];
     }
 }

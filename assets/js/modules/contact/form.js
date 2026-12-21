@@ -38,6 +38,15 @@
     const defaultLabel = button.textContent;
     let csrf = '';
     prefillSolution(form);
+    // Aviso amable (no bloquea): si el perfil apunta a aprender por cuenta propia, se sugieren los cursos.
+    const hint = form.querySelector('#fit-hint');
+    function updateHint() {
+      if (!hint) return;
+      const v = name => (form.elements.namedItem(name) || {}).value || '';
+      const low = v('presupuesto') === 'menos-500' && (v('plazo') === 'explorando' || v('rol') === 'investiga');
+      hint.hidden = !(low || (v('tipo') === 'curso'));
+    }
+    form.addEventListener('change', updateHint);
     let pending = false;
 
     function message(text, error) {

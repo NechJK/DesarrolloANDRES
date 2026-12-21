@@ -20,6 +20,13 @@ final class FileInquiryMailer implements InquiryMailer
             'empresa' => $inquiry->company,
             'area' => Inquiry::AREAS[$inquiry->area],
             'solucion' => $inquiry->solution,
+            'busca' => Inquiry::TIPOS[$inquiry->type],
+            'tamano' => Inquiry::TAMANOS[$inquiry->size],
+            'rol' => Inquiry::ROLES[$inquiry->role],
+            'presupuesto' => Inquiry::PRESUPUESTOS[$inquiry->budget],
+            'plazo' => Inquiry::PLAZOS[$inquiry->timing],
+            'puntaje' => $inquiry->score(),
+            'perfil' => $inquiry->profile(),
             'necesidad' => $inquiry->need,
             'privacidad' => 'accepted-v1',
         ];

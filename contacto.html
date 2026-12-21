@@ -136,6 +136,48 @@
                            <option value="otra">Otra área</option>
                         </select></label>
                         <small id="error-area" data-error-for="area"></small>
+                        <label for="contact-type"><span>¿Qué busca?</span><select id="contact-type" name="tipo" aria-describedby="error-type" required>
+                           <option value="" selected disabled>Elige lo que más se parece</option>
+                           <option value="capacitacion">Capacitación para mi equipo</option>
+                           <option value="asesoria">Asesoría estratégica en IA</option>
+                           <option value="desarrollo">Un desarrollo a medida</option>
+                           <option value="curso">Aprender yo mismo (cursos)</option>
+                           <option value="otro">Otra cosa</option>
+                        </select></label>
+                        <small id="error-type" data-error-for="tipo"></small>
+                        <label for="contact-size"><span>Tamaño de la empresa</span><select id="contact-size" name="tamano" aria-describedby="error-size" required>
+                           <option value="" selected disabled>Elige un rango</option>
+                           <option value="1-10">1 a 10 personas</option>
+                           <option value="11-50">11 a 50 personas</option>
+                           <option value="51-200">51 a 200 personas</option>
+                           <option value="200+">Más de 200 personas</option>
+                        </select></label>
+                        <small id="error-size" data-error-for="tamano"></small>
+                        <label for="contact-role"><span>Su papel en la decisión</span><select id="contact-role" name="rol" aria-describedby="error-role" required>
+                           <option value="" selected disabled>Elige una opción</option>
+                           <option value="decide">Decido yo o con mi equipo directivo</option>
+                           <option value="recomienda">Recomiendo a quien decide</option>
+                           <option value="investiga">Estoy investigando por mi cuenta</option>
+                        </select></label>
+                        <small id="error-role" data-error-for="rol"></small>
+                        <label for="contact-budget"><span>Presupuesto aproximado</span><select id="contact-budget" name="presupuesto" aria-describedby="error-budget" required>
+                           <option value="" selected disabled>Elige un rango</option>
+                           <option value="menos-500">Menos de $500</option>
+                           <option value="500-2000">$500 a $2.000</option>
+                           <option value="2000-10000">$2.000 a $10.000</option>
+                           <option value="mas-10000">Más de $10.000</option>
+                           <option value="no-se">Aún no lo sé</option>
+                        </select></label>
+                        <small id="error-budget" data-error-for="presupuesto"></small>
+                        <label for="contact-timing"><span>¿Cuándo quiere empezar?</span><select id="contact-timing" name="plazo" aria-describedby="error-timing" required>
+                           <option value="" selected disabled>Elige un plazo</option>
+                           <option value="este-mes">Este mes</option>
+                           <option value="1-3-meses">En 1 a 3 meses</option>
+                           <option value="mas-3-meses">En más de 3 meses</option>
+                           <option value="explorando">Solo estoy explorando</option>
+                        </select></label>
+                        <small id="error-timing" data-error-for="plazo"></small>
+                        <p class="fit-hint" id="fit-hint" role="status" hidden>Por lo que nos cuenta, quizá le sirva más empezar con una cápsula de 30 a 60 minutos desde $5. <a href="cursos.html" data-barba-prevent="all">Ver los cursos</a>. Si prefiere, puede enviar su consulta igualmente.</p>
                         <label for="contact-need"><span>¿Qué necesita resolver?</span><textarea id="contact-need" name="necesidad" rows="5" maxlength="5000" placeholder="Por ejemplo: armamos a mano el reporte semanal de ventas y nos toma 6 horas." aria-describedby="message-help error-need" required></textarea></label>
                         <small id="error-need" data-error-for="necesidad"></small>
                         <input type="hidden" name="solucion" value="">

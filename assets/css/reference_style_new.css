@@ -10749,3 +10749,24 @@ h5 {
 
 .contact-form select:invalid { color: rgba(234, 224, 213, .66); }
 .contact-form select option { color: var(--brand-black); background: #FFFFFF; }
+
+/* ===== PRUEBAS Y TESTIMONIOS (trayectoria) ===== */
+.proof { max-width: 1100px; margin: 7rem auto 5rem; padding: 0 1.5rem; text-align: center; }
+.proof-kicker { display: block; font-size: .8rem; letter-spacing: .28em; color: #5E503F; margin-bottom: 1rem; }
+.proof h3 { font-size: clamp(2rem, 4.5vw, 3.4rem); line-height: 1.05; margin: 0 0 1rem; }
+.proof-intro { max-width: 46rem; margin: 0 auto 2.5rem; color: #5E503F; }
+.proof-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; text-align: left; }
+.proof-grid li { padding: 1.6rem; border-radius: 1.6rem; background: #fff; border: 1px solid rgba(94,80,63,.2); }
+.proof-grid strong { display: block; font-size: 2.6rem; font-weight: 450; line-height: 1; color: #22333B; }
+.proof-area { display: block; margin: .6rem 0 .8rem; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: #5E503F; }
+.proof-grid p { margin: 0; font-size: 1rem; line-height: 1.45; }
+.proof-quotes:not(:empty) { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 1rem; text-align: left; }
+.proof-quote { margin: 0; padding: 1.8rem; border-radius: 1.6rem; background: #22333B; color: #EAE0D5; }
+.proof-quote p { margin: 0 0 1rem; font-size: 1.15rem; line-height: 1.4; }
+.proof-quote cite { font-style: normal; font-size: .9rem; color: #C6AC8F; }
+.proof-source { margin-top: 1.5rem; font-size: .85rem; color: #5E503F; }
+
+/* Aviso de ajuste en el formulario de contacto */
+.fit-hint { margin: 0 0 1rem; padding: .9rem 1.1rem; border-radius: 1rem; border: 1px solid rgba(198,172,143,.5); background: rgba(198,172,143,.12); font-size: .95rem; line-height: 1.45; }
+.fit-hint[hidden] { display: none; }
+.fit-hint a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
