@@ -14,9 +14,9 @@ Hackathon andresbarriga.com · 21-12-2026 · Presentación: `docs/presentacion/p
 | 6 a 8 | Solución, plan y equipo | Lolita | 1 min 30 s |
 | 9 | Diseño y formulario seguro | Lolita | 40 s |
 | 10 | GEO, SEO y blog | Anthony | 40 s |
-| 11 y 12 | Desarrollos, cursos y la prueba | Jun Kun | 1 min |
+| 11 y 12 | Desarrollos, cursos y la prueba | Jin Kun | 1 min |
 | 13 y 14 | Resultados y metas | Anthony | 1 min |
-| 15 y 16 | Lo que falta y cierre | Jun Kun | 40 s |
+| 15 y 16 | Lo que falta y cierre | Jin Kun | 40 s |
 | Demo | Recorrido en vivo | Los tres | 3 min |
 
 ---
@@ -24,7 +24,7 @@ Hackathon andresbarriga.com · 21-12-2026 · Presentación: `docs/presentacion/p
 ## Anthony
 
 **Lámina 1 · Portada**
-> Buenas tardes. Somos Lolita, Jun Kun y Anthony. Nuestro reto fue uno solo: que la inteligencia artificial y los gerentes encuentren a Andrés Barriga.
+> Buenas tardes. Somos Lolita, Jin Kun y Anthony. Nuestro reto fue uno solo: que la inteligencia artificial y los gerentes encuentren a Andrés Barriga.
 
 **Lámina 2 · El cliente**
 > Andrés es consultor de IA en Ecuador. Sus capacitaciones no terminan en una encuesta: terminan en una solución funcionando. Además asesora a la gerencia y facilitó un taller con récord Guinness.
@@ -45,7 +45,7 @@ Hackathon andresbarriga.com · 21-12-2026 · Presentación: `docs/presentacion/p
 > ¿Funcionó? El SEO técnico pasó de 1 a 8 de 8. Y la claridad para un gerente pasó de 6 a 10 de 12. Esa segunda prueba es un indicador: una sola IA leyó las páginas y respondió seis preguntas de un gerente.
 
 **Lámina 14 · Metas a 90 días**
-> No prometemos que una IA cite a Andrés. Prometemos medirlo: 20 consultas de control en 4 asistentes, los días 0, 30, 60 y 90. La meta es que 12 de 20 lo mencionen con datos correctos. *(Le da la palabra a Jun Kun.)*
+> No prometemos que una IA cite a Andrés. Prometemos medirlo: 20 consultas de control en 4 asistentes, los días 0, 30, 60 y 90. La meta es que 12 de 20 lo mencionen con datos correctos. *(Le da la palabra a Jin Kun.)*
 
 **En la demo:** abre el blog, muestra la galería de casos y entra a un servicio desde un artículo.
 
@@ -64,7 +64,7 @@ Hackathon andresbarriga.com · 21-12-2026 · Presentación: `docs/presentacion/p
 > Lo hicimos en un día y en cuatro etapas. Primero guardamos una copia de la web publicada, para comparar. Después cada uno trabajó en su propia rama, sin tocar los archivos de los demás. Construimos y medimos durante el día. Y al cierre unimos las tres partes y las auditamos.
 
 **Lámina 8 · Cómo nos dividimos**
-> Yo me encargué del diseño, el inicio, las páginas de servicio y el formulario. Anthony, de que los buscadores y las IA lo encuentren, y del blog. Jun Kun, de Desarrollos, los cursos y el pago de demostración.
+> Yo me encargué del diseño, el inicio, las páginas de servicio y el formulario. Anthony, de que los buscadores y las IA lo encuentren, y del blog. Jin Kun, de Desarrollos, los cursos y el pago de demostración.
 
 **Lámina 9 · Diseño y formulario seguro**
 > El correo de Andrés ya no queda expuesto. El formulario bloquea bots con tres defensas: un token por sesión, un campo trampa y un límite de intentos. Y cada servicio tiene su página, con un autodiagnóstico para que el gerente vea si es para su equipo. *(Le da la palabra a Anthony.)*
@@ -77,7 +77,7 @@ Hackathon andresbarriga.com · 21-12-2026 · Presentación: `docs/presentacion/p
 
 ---
 
-## Jun Kun
+## Jin Kun
 
 **Lámina 11 · Desarrollos y cursos**
 > Yo construí la parte que vende. Una calculadora donde el gerente ve cuántas horas y cuánto dinero le cuesta una tarea repetitiva. Tres cápsulas interactivas con pago de demostración. Y cada solicitud recibe un puntaje de 100, para saber a quién llamar primero.
@@ -103,7 +103,7 @@ Hackathon andresbarriga.com · 21-12-2026 · Presentación: `docs/presentacion/p
 
 1. **Anthony:** blog → galería de casos → entra a un servicio.
 2. **Lolita:** autodiagnóstico → formulario de 3 pasos → mensaje de confirmación.
-3. **Jun Kun:** calculadora → cápsula → bandeja de pedidos.
+3. **Jin Kun:** calculadora → cápsula → bandeja de pedidos.
 
 ## Antes de empezar
 

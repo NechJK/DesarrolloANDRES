@@ -57,6 +57,7 @@ Abrir http://localhost:8000. Con la demo encendida, `demo/probar-bot.sh` simula 
 
 ## Documentación
 
+- [Esquema: propuesta, componentes y cómo se construye](docs/esquema.md)
 - [Argumento de GEO y SEO](docs/argumento-geo-seo.md)
 - [Avances de la tienda y los cursos](docs/avances.md)
 - [Arquitectura](docs/ARQUITECTURA.md) y [formulario de contacto](docs/CONTACTO-API.md)

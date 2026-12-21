@@ -120,7 +120,7 @@ Espaciado entre letras: titulares con `-.035em` a `-.075em`; pastillas en mayús
 - Barra superior `.nav-bar` dentro del `header`: crédito a la izquierda (`.btn-left-top`) y enlaces.
 - El enlace de la página actual lleva `.active`.
 - ⚠️ El botón de menú es un `<div>`, no un `<button>`: no se alcanza con el teclado ni lo anuncia un lector de pantalla.
-- ⚠️ El HTML del menú está **copiado a mano en cada página**. Si se cambia una clase, hay que cambiarla en todas, incluidas las páginas de Anthony y Jun Kun.
+- ⚠️ El HTML del menú está **copiado a mano en cada página**. Si se cambia una clase, hay que cambiarla en todas, incluidas las páginas de Anthony y Jin Kun.
 
 ### Pie
 - `.footer-rounded-div` (curva de transición) → `.footer-wrap.theme-dark` → `footer.section.footer` con parallax de Locomotive (`data-scroll-speed="-4"`).

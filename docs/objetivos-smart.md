@@ -107,7 +107,7 @@ No hay un archivo de rúbrica en el Drive ni en el correo. Se usa la del plan de
 | Respuesta al reto | Tabla antes/después de los hallazgos del sitio | 🟢 Tabla de SEO técnico y prueba de claridad listas en este documento | Las 20 consultas "antes" a las IA |
 | Funcionamiento | Recorrido en vivo: tienda, pedido, curso, pago demo y bot rechazado | 🟡 La tienda, los cursos y el pago están en `persona3-tienda-cursos`; GEO en `persona2-geo` | Rama de la Persona 1 (inicio y formulario); juntar las tres ramas y recorrerlas |
 | Viabilidad | Mismo HTML y PHP que usa Andrés; guía de cómo se usa y se publica | 🟡 Todo es HTML estático, sin dependencias nuevas | La guía corta de publicación |
-| Claridad y colaboración | Los tres suben cambios con su cuenta y los tres exponen | 🟡 Jun Kun ya subió; Anthony tiene 4 commits locales | Subir `persona2-geo`; primer commit de la Persona 1 |
+| Claridad y colaboración | Los tres suben cambios con su cuenta y los tres exponen | 🟡 Jin Kun ya subió; Anthony tiene 4 commits locales | Subir `persona2-geo`; primer commit de la Persona 1 |
 
 **Entregables:**
 

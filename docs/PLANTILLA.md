@@ -1,6 +1,6 @@
 # Plantilla base: cómo usarla en tus páginas
 
-Para Anthony (Persona 2) y Jun Kun (Persona 3). Lo mantiene Lolita (Persona 1).
+Para Anthony (Persona 2) y Jin Kun (Persona 3). Lo mantiene Lolita (Persona 1).
 Los estilos están al final de `assets/css/reference_style_new.css`, en la sección **PLANTILLA BASE**.
 El detalle del sistema de diseño está en `docs/DESIGN.md`.
 
@@ -83,7 +83,7 @@ Copia el pie de `index.html` (desde `<div class="footer-rounded-div"` hasta `</f
 
 ## Formulario de contacto desde tu página
 
-- **Jun Kun:** para el botón "Quiero algo así", enlaza a `contacto.html?solucion=<identificador>`, por ejemplo `contacto.html?solucion=reporte-automatico`. El formulario rellena el campo "necesidad" con ese valor. *(Formato por confirmar entre los dos.)*
+- **Jin Kun:** para el botón "Quiero algo así", enlaza a `contacto.html?solucion=<identificador>`, por ejemplo `contacto.html?solucion=reporte-automatico`. El formulario rellena el campo "necesidad" con ese valor. *(Formato por confirmar entre los dos.)*
 - No hace falta incluir el script del formulario en tu página: si alguien llega a contacto desde ella, el JS compartido lo carga solo.
 
 ## Foco y accesibilidad (ya incluido)

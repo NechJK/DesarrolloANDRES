@@ -37,8 +37,8 @@ No las cambies de nombre: ya están en `sitemap.xml`, `llms.txt`, los menús y l
 | `/gracias.html` | Tuya (nueva) | **No** va en el sitemap; aquí se cuenta cada solicitud enviada |
 | `/api/` | Tuya (nueva) | Bloqueada en `robots.txt` |
 | `/servicios.html`, `/asesorias.html`, `/trayectoria.html`, `/blog/` | Anthony | En el sitemap |
-| `/desarrollos.html`, `/cursos.html`, `/curso-*.html` | Jun Kun | En el sitemap (los cursos se agregan al juntar) |
-| `/pago.html`, `/gracias-compra.html`, `/pedidos.html` | Jun Kun | Bloqueadas en `robots.txt` |
+| `/desarrollos.html`, `/cursos.html`, `/curso-*.html` | Jin Kun | En el sitemap (los cursos se agregan al juntar) |
+| `/pago.html`, `/gracias-compra.html`, `/pedidos.html` | Jin Kun | Bloqueadas en `robots.txt` |
 
 Si creas una página nueva o cambias un nombre, avísame para actualizar `sitemap.xml`, `robots.txt` y `llms.txt`.
 
@@ -57,10 +57,10 @@ En `index.html` va el bloque con esos tres. Está en el documento de contexto qu
 | Dirección | Quién la usa | Qué debe hacer tu formulario |
 |---|---|---|
 | `contacto.html?servicio=alfabetizacion` · `curso-ejecutivo` · `aceleracion` · `asesoria` | Anthony, en los botones de servicios y asesorías | Preseleccionar el servicio en el campo "necesidad" |
-| `contacto.html?solucion=<nombre>` | Jun Kun, si su botón "Quiero algo así" pasa al contacto | Preseleccionar la solución |
+| `contacto.html?solucion=<nombre>` | Jin Kun, si su botón "Quiero algo así" pasa al contacto | Preseleccionar la solución |
 | `contacto.html?origen=blog-ai-champions` (u otro artículo) | Anthony, en los botones del blog | Guardar de qué artículo vino la persona |
 
-Hoy la tienda de Jun Kun usa su propio formulario de pedidos, que se guarda en el navegador. Acuerden entre ustedes si queda así o si pasa a tu contacto.
+Hoy la tienda de Jin Kun usa su propio formulario de pedidos, que se guarda en el navegador. Acuerden entre ustedes si queda así o si pasa a tu contacto.
 
 ### 4. Los campos que necesita la medición
 Para contar **solicitudes calificadas**, cada envío debe guardar:
@@ -101,7 +101,7 @@ Revísalo antes de rehacer el formulario: puede ahorrarte la mitad del trabajo.
 ## Cómo lo juntamos
 1. Trabajas en tu rama `persona1-diseno` y haces commits locales.
 2. Antes de subir, revisamos juntos tu trabajo con esta lista (ver abajo).
-3. Si todo cuadra, cada uno sube su rama y juntamos en `main`: primero la tuya, porque tiene la plantilla; después la de Jun Kun y la mía.
+3. Si todo cuadra, cada uno sube su rama y juntamos en `main`: primero la tuya, porque tiene la plantilla; después la de Jin Kun y la mía.
 4. Recorremos la web completa en local y repetimos la prueba de claridad.
 
 ### Lista de revisión de tu rama
