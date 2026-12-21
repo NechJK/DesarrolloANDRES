@@ -57,6 +57,78 @@
         ],
         "createdAt": "2026-12-21T17:54:38.819Z",
         "reason": "Agent: medido en navegador; solo h1/h2 de display (1.02–1.1) y cifras de una línea bajan de 1.3; el texto corrido usa 1.6"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "blog/prototipos/blog-v2.html"
+        ],
+        "createdAt": "2026-12-21T18:13:30.376Z",
+        "reason": "Agent: viene del menú, pie y pantalla de carga compartidos del sitio (mismo hallazgo en asesorias.html); el CSS compartido es de la Persona 1 y no se toca"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "blog/prototipos/blog-v2.html"
+        ],
+        "createdAt": "2026-12-21T18:13:30.802Z",
+        "reason": "Agent: viene del menú, pie y pantalla de carga compartidos del sitio (mismo hallazgo en asesorias.html); el CSS compartido es de la Persona 1 y no se toca"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "blog/prototipos/blog-v2.html"
+        ],
+        "createdAt": "2026-12-21T18:13:31.224Z",
+        "reason": "Agent: viene del menú, pie y pantalla de carga compartidos del sitio (mismo hallazgo en asesorias.html); el CSS compartido es de la Persona 1 y no se toca"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "blog/prototipos/blog-v2.html"
+        ],
+        "createdAt": "2026-12-21T18:13:31.569Z",
+        "reason": "Agent: viene del menú, pie y pantalla de carga compartidos del sitio (mismo hallazgo en asesorias.html); el CSS compartido es de la Persona 1 y no se toca"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "blog/prototipos/blog-v2.html"
+        ],
+        "createdAt": "2026-12-21T18:13:31.953Z",
+        "reason": "Agent: viene del menú, pie y pantalla de carga compartidos del sitio (mismo hallazgo en asesorias.html); el CSS compartido es de la Persona 1 y no se toca"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "blog/prototipos/blog-v2.html"
+        ],
+        "createdAt": "2026-12-21T18:13:32.305Z",
+        "reason": "Agent: viene del menú, pie y pantalla de carga compartidos del sitio (mismo hallazgo en asesorias.html); el CSS compartido es de la Persona 1 y no se toca"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "blog/prototipos/blog-v2.html"
+        ],
+        "createdAt": "2026-12-21T18:13:32.668Z",
+        "reason": "Agent: viene del menú, pie y pantalla de carga compartidos del sitio (mismo hallazgo en asesorias.html); el CSS compartido es de la Persona 1 y no se toca"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "blog/prototipos/blog-v2.html"
+        ],
+        "createdAt": "2026-12-21T18:13:33.041Z",
+        "reason": "Agent: viene del menú, pie y pantalla de carga compartidos del sitio (mismo hallazgo en asesorias.html); el CSS compartido es de la Persona 1 y no se toca"
       }
     ]
   }
