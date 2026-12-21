@@ -65,10 +65,36 @@
     form.addEventListener('change', updateHint);
     let pending = false;
 
-    function message(text, error) {
+    // Formulario en 3 pasos: cada "Siguiente" valida solo los campos de su paso.
+    const steps = Array.from(form.querySelectorAll('.form-step'));
+    const dots = Array.from(form.querySelectorAll('[data-step-dot]'));
+    let current = 0;
+    function go(n) {
+      current = Math.max(0, Math.min(steps.length - 1, n));
+      steps.forEach((step, i) => { step.hidden = i !== current; });
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('is-current', i === current);
+        dot.classList.toggle('is-done', i < current);
+        if (i === current) dot.setAttribute('aria-current', 'step'); else dot.removeAttribute('aria-current');
+      });
+      const legend = steps[current] && steps[current].querySelector('legend');
+      if (legend) { legend.tabIndex = -1; legend.focus({ preventScroll: true }); }
+    }
+    function stepValid(n) {
+      const fields = Array.from(steps[n].querySelectorAll('input, select, textarea'));
+      for (const field of fields) if (!field.checkValidity()) { field.reportValidity(); return false; }
+      return true;
+    }
+    form.querySelectorAll('[data-next]').forEach(b => b.addEventListener('click', () => { if (stepValid(current)) go(current + 1); }));
+    form.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => go(current - 1)));
+    form.addEventListener('keydown', event => { // Enter en un campo de texto = "Siguiente", no enviar
+      if (event.key === 'Enter' && current < steps.length - 1 && event.target.tagName === 'INPUT') { event.preventDefault(); if (stepValid(current)) go(current + 1); }
+    });
+
+    function message(text, error, soft) {
       status.textContent = text;
-      status.className = 'contact-form__status' + (error ? ' is-error' : '');
-      if (error) status.focus();
+      status.className = 'contact-form__status' + (error ? (soft ? ' is-offline' : ' is-error') : '');
+      if (error && !soft) status.focus();
     }
     async function token() {
       const { response, data } = await request({ method: 'GET' });
@@ -77,9 +103,10 @@
     }
     // Block submission even before this deferred script runs; only enable after server handshake.
     button.disabled = true;
-    token().then(() => { button.disabled = false; message('', false); }).catch(error => message(error.message, true));
+    token().then(() => { button.disabled = false; message('', false); }).catch(error => message(error.message, true, error.message === OFFLINE));
     form.addEventListener('submit', async event => {
       event.preventDefault();
+      if (current < steps.length - 1) { if (stepValid(current)) go(current + 1); return; }
       if (pending || !form.reportValidity()) return;
       pending = true;
       button.disabled = true;
@@ -101,6 +128,8 @@
             if (error) error.textContent = text;
           });
           if (response.status === 403) { csrf = ''; await token(); }
+          const bad = form.querySelector('[aria-invalid="true"]'); // lleva al paso del primer campo con error
+          if (bad) { const at = steps.findIndex(step => step.contains(bad)); if (at >= 0) go(at); }
           throw new Error(data.message || 'No se pudo completar el envío.');
         }
         try {
@@ -110,6 +139,7 @@
         } catch (_) { /* Browser storage is optional; never store form values. */ }
         saveToTray(form, data);
         form.reset();
+        go(0);
         window.location.assign('gracias.html');
       } catch (error) {
         message(error.name === 'AbortError' ? 'No pudimos confirmar el envío. Puedes reintentar sin cambiar los datos; si el servidor ya lo aceptó, no lo duplicará durante 15 minutos.' : error.message, true);
