@@ -34,6 +34,7 @@ Hackathon de mentorías · 21-12-2026 · Demo antes de las 15:00
 | 14:15 | Análisis: la galería del video se replica solo como vitrina de casos del blog; cruce con GEO/SEO (texto en HTML, enlaces descriptivos, LCP, CLS, JSON-LD Blog). En el Drive no hay documento de errores; se usó la auditoría del repo | Que el diseño nuevo no perjudique a buscadores ni a las IA | `docs/blog/galeria-geo-seo.md` |
 | 14:25 | Acordeón con animación al abrir y cerrar; sección de preguntas frecuentes al final con marcado FAQPage (respuestas tomadas de servicios y asesorías); 6 fotos nuevas del Drive para que ninguna se repita en la portada | Respuestas citables por IA y más variedad visual | `blog/prototipos/blog-v2.html` |
 | 14:35 | Documentación completa de la Persona 2: objetivos y plazos, cómo se hizo el GEO y el SEO, qué se conseguirá con el blog, impacto de las preguntas frecuentes, código aplicado, qué es de prueba y plan de ejecución | Explicar el trabajo y cómo se ejecutará de verdad | `docs/documentacion-persona2.md` |
+| 14:50 | El blog usa el sistema de diseño del sitio: mismo menú (con "Blog" añadido), portada oscura de asesorías con el título "Blog", pantalla de carga y pie de página. El contenido del blog va debajo, con clases renombradas para no chocar con el CSS compartido | Que el blog se sienta parte de la web | `blog/prototipos/blog-v2.html` |
 
 ---
 
