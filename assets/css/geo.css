@@ -23,7 +23,7 @@
 #sobre-mi-page .home-intro.about-menu-section .about-guinness-flip__face--back .about-timeline-content h4 {white-space: normal;}
 
 /* Resumen para gerentes (servicios y asesorías) */
-.geo-outcome { margin: 1.2em 0 0; padding: 1em 1.2em; border-left: 3px solid var(--color-highlight, #C6AC8F); background: rgba(198, 172, 143, .12); border-radius: .4em; }
+.geo-outcome { margin: 1.2em 0 0; padding: 1em 1.2em; border: 1px solid rgba(198, 172, 143, .45); background: rgba(198, 172, 143, .12); border-radius: .4em; }
 .geo-outcome strong { display: block; font-size: .75em; letter-spacing: .06em; text-transform: uppercase; opacity: .7; margin-bottom: .35em; }
 .geo-outcome p { margin: 0; }
 

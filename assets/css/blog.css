@@ -25,7 +25,7 @@ h2 { font-weight: 450; font-size: clamp(1.45rem, 3vw, 1.9rem); line-height: 1.2;
 h3 { font-weight: 450; font-size: 1.2rem; margin: 1.8rem 0 .5rem; }
 .blog-lead { font-size: 1.2rem; color: var(--deep); margin: 0 0 1.4rem; }
 .blog-meta { font-size: .88rem; color: var(--brown); border-top: 1px solid rgba(10,9,8,.12); border-bottom: 1px solid rgba(10,9,8,.12); padding: .7rem 0; margin-bottom: 2rem; }
-.blog-summary { background: var(--cream); border-left: 4px solid var(--khaki); padding: 1.1rem 1.3rem; border-radius: .4rem; margin: 1.5rem 0 2rem; }
+.blog-summary { background: var(--cream); border: 1px solid rgba(198, 172, 143, .6); padding: 1.1rem 1.3rem; border-radius: .4rem; margin: 1.5rem 0 2rem; }
 .blog-summary strong { display: block; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--brown); margin-bottom: .3rem; }
 .blog-summary p { margin: 0; }
 ol, ul { padding-left: 1.3rem; }
