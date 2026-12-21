@@ -5,6 +5,8 @@ User-agent: *
 Allow: /
 Disallow: /pago.html
 Disallow: /gracias-compra.html
+Disallow: /pedidos.html
+Disallow: /gracias.html
 Disallow: /api/
 
 # Asistentes y buscadores de IA (permitidos de forma explícita)
