@@ -48,6 +48,15 @@
         ],
         "createdAt": "2026-12-21T17:52:30.367Z",
         "reason": "Agent: falso positivo; .cases tiene padding clamp(1.6rem,4vw,3rem) y .close lleva la foto a sangre a propósito (referencia Corporatex); su texto tiene padding propio"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "blog/prototipos/blog-v2.html"
+        ],
+        "createdAt": "2026-12-21T17:54:38.819Z",
+        "reason": "Agent: medido en navegador; solo h1/h2 de display (1.02–1.1) y cifras de una línea bajan de 1.3; el texto corrido usa 1.6"
       }
     ]
   }
