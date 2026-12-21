@@ -2,10 +2,11 @@
 (function () {
   var cursos = window.AB_CURSOS;
   var pedido = new URLSearchParams(location.search).get('curso');
+  var esPack = pedido === 'pack';
   var id = Object.keys(cursos).includes(pedido) ? pedido : 'prompt';
-  var curso = cursos[id];
+  var curso = esPack ? AB_PACK : cursos[id];
   // Complemento: el recomendado o, si ya lo tiene, otra cápsula que le falte.
-  var extraId = [curso.con].concat(Object.keys(cursos)).find(function (c) { return c !== id && !AB_ACCESOS.tiene(c); });
+  var extraId = esPack ? undefined : [curso.con].concat(Object.keys(cursos)).find(function (c) { return c !== id && !AB_ACCESOS.tiene(c); });
   var form = document.getElementById('pago-form');
   var boton = form.querySelector('[type=submit]');
   var error = document.getElementById('pago-error');
@@ -39,7 +40,7 @@
       boton.disabled = extra.disabled = false;
       pintar();
       if (!aprobado) { error.hidden = false; return; }
-      var comprados = extra.checked && extraId ? [id, extraId] : [id];
+      var comprados = esPack ? Object.keys(cursos) : extra.checked && extraId ? [id, extraId] : [id];
       AB_ACCESOS.agregar(comprados);
       $('pago-codigo').textContent = 'DEMO-' + String(Date.now()).slice(-6);
       comprados.forEach(function (c, i) {

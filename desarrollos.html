@@ -17,7 +17,7 @@
       </script>
       <meta name="viewport" content="width=device-width, initial-scale=1">
       <title>Desarrollos con IA para empresas • Andrés Barriga</title>
-      <meta name="description" content="Automatizaciones con IA para empresas en Ecuador: registros, certificados, reportes, nómina y contabilidad, hechas por el equipo de mentores de Andrés Barriga."/>
+      <meta name="description" content="Automatizaciones con IA para empresas en Ecuador: registros, certificados, reportes, nómina y contabilidad, hechas por el equipo de desarrollo de Andrés Barriga."/>
       <link rel="preload" as="font" href="assets/fonts/NeueMontreal-Regular.otf" type="font/otf" crossorigin="anonymous">
       <link href="assets/css/vendor/normalize.css?v=20261030T140000" rel="stylesheet">
       <link href="assets/css/vendor/locomotive-scroll.css?v=20261030T140000" rel="stylesheet">
@@ -112,27 +112,32 @@
             </header>
             <section class="section td-seccion" data-scroll-section>
                <div class="container">
-                  <div class="td-intro">
-                     <p class="td-rotulo">Casos reales</p>
-                     <h2>Siete tareas que dejaron de hacerse a mano</h2>
-                     <p>Se construyeron en Quick Wins, un programa de tres meses en la UEES. Los ocho proyectos del programa sumaron 1.525 horas al año de ahorro medido. Las horas de abajo son el potencial si cada solución se extiende.</p>
+                  <div class="td-calc" id="calculadora">
+                     <form id="calc-form">
+                        <h2>¿Cuánto te cuesta esa tarea repetitiva?</h2>
+                        <label>Personas que la hacen <output id="calc-personas">3</output><input type="range" name="personas" min="1" max="30" value="3"></label>
+                        <label>Horas por semana de cada una <output id="calc-horas">4</output><input type="range" name="horas" min="1" max="40" value="4"></label>
+                        <label>Costo de una hora de trabajo <output id="calc-costo">$6</output><input type="range" name="costo" min="3" max="50" value="6"></label>
+                     </form>
+                     <div class="td-calc-total" aria-live="polite">
+                        <p>Tu equipo le dedica</p>
+                        <p class="td-cifra"><span id="calc-anual">576</span><small>horas al año</small></p>
+                        <p>Eso equivale a <strong id="calc-dinero">$3.456</strong> en sueldos.</p>
+                        <button class="td-btn" type="button" data-pedido="Automatizar una tarea repetitiva" data-calculo>Quiero recuperar esas horas</button>
+                        <p class="td-meta">Cálculo con 48 semanas de trabajo. Cuánto se puede ahorrar se define al revisar tu proceso.</p>
+                     </div>
                   </div>
+               </div>
+            </section>
+            <section class="section td-seccion" data-scroll-section>
+               <div class="container">
+                  <div class="td-intro"><p class="td-rotulo">Casos reales</p><h2>Siete tareas que dejaron de hacerse a mano</h2><p>Se construyeron en Quick Wins, un programa de tres meses en la UEES. Los ocho proyectos sumaron 1.525 horas al año de ahorro medido. Las horas de abajo son el potencial si cada solución se extiende.</p></div>
+                  <ul class="td-grid">
+                     <li class="td-card"><p class="td-cifra">1.260<small>horas al año de potencial</small></p><h3>Registro de estudiantes por materia</h3><p>Registra a los estudiantes en cada materia sin digitarlos uno por uno, y reduce los errores en procesos de mucho volumen.</p><p class="td-meta">Medicina</p><button class="td-btn" type="button" data-pedido="Registro de estudiantes por materia" aria-label="Quiero algo así: Registro de estudiantes por materia">Quiero algo así</button></li>
+                     <li class="td-card"><p class="td-cifra">980<small>horas al año de potencial</small></p><h3>Correos y certificados de cursos</h3><p>Genera y envía correos y certificados con mínima supervisión.</p><p class="td-meta">Educación continua</p><button class="td-btn" type="button" data-pedido="Correos y certificados de cursos" aria-label="Quiero algo así: Correos y certificados de cursos">Quiero algo así</button></li>
+                     <li class="td-card"><p class="td-cifra">850<small>horas al año de potencial</small></p><h3>Certificados para docentes</h3><p>Emite certificados docentes más rápido y ordena un trámite que dependía de varias áreas.</p><p class="td-meta">Posgrado</p><button class="td-btn" type="button" data-pedido="Certificados para docentes" aria-label="Quiero algo así: Certificados para docentes">Quiero algo así</button></li>
+                  </ul>
                   <ul class="td-casos">
-                     <li class="td-caso">
-                        <div class="td-horas">1.260 h<small>potencial al año</small><div class="td-barra" aria-hidden="true"><span style="width:100.0%"></span></div></div>
-                        <div><p class="td-area">Medicina</p><h3>Registro de estudiantes por materia</h3><p>Registra a los estudiantes en cada materia sin digitarlos uno por uno, y reduce los errores en procesos de mucho volumen.</p></div>
-                        <button class="td-btn td-btn--borde" type="button" data-pedido="Registro de estudiantes por materia" aria-label="Quiero algo así: Registro de estudiantes por materia">Quiero algo así</button>
-                     </li>
-                     <li class="td-caso">
-                        <div class="td-horas">980 h<small>potencial al año</small><div class="td-barra" aria-hidden="true"><span style="width:77.8%"></span></div></div>
-                        <div><p class="td-area">Educación continua</p><h3>Correos y certificados de cursos</h3><p>Genera y envía correos y certificados con mínima supervisión.</p></div>
-                        <button class="td-btn td-btn--borde" type="button" data-pedido="Correos y certificados de cursos" aria-label="Quiero algo así: Correos y certificados de cursos">Quiero algo así</button>
-                     </li>
-                     <li class="td-caso">
-                        <div class="td-horas">850 h<small>potencial al año</small><div class="td-barra" aria-hidden="true"><span style="width:67.5%"></span></div></div>
-                        <div><p class="td-area">Posgrado</p><h3>Certificados para docentes</h3><p>Emite certificados docentes más rápido y ordena un trámite que dependía de varias áreas.</p></div>
-                        <button class="td-btn td-btn--borde" type="button" data-pedido="Certificados para docentes" aria-label="Quiero algo así: Certificados para docentes">Quiero algo así</button>
-                     </li>
                      <li class="td-caso">
                         <div class="td-horas">448 h<small>potencial al año</small><div class="td-barra" aria-hidden="true"><span style="width:35.6%"></span></div></div>
                         <div><p class="td-area">Educación continua</p><h3>Reportes de satisfacción</h3><p>Convierte las encuestas de cada curso en un reporte automático, listo para tomar decisiones.</p></div>
@@ -167,14 +172,15 @@
                   </ul>
                </div>
             </section>
-            <section class="section td-seccion" data-scroll-section>
+            <section class="section td-seccion td-seccion--noche" data-scroll-section>
                <div class="container">
-                  <div class="td-intro"><h2>Quién lo desarrolla y cómo</h2><p>Desarrolla el equipo de mentores de IA que trabaja con Andrés Barriga. Andrés se dedica a la asesoría y la capacitación.</p></div>
+                  <div class="td-intro"><h2>Quién lo desarrolla y cómo</h2><p>Lo construye el equipo de desarrollo de Andrés Barriga.</p></div>
                   <ol class="td-pasos">
                      <li><strong>Nos muestras la tarea</strong><p>Vemos cómo se hace hoy, cuánto tarda y qué datos usa.</p></li>
                      <li><strong>Probamos una primera versión</strong><p>La usas con casos reales y dices qué falta.</p></li>
                      <li><strong>Medimos el ahorro</strong><p>Comparamos las horas de antes y después para que puedas mostrar el resultado.</p></li>
                   </ol>
+                  <div class="td-pack"><div><h2>¿Qué tarea quieres dejar de hacer?</h2><p>Cuéntala en dos pasos. El equipo la revisa antes de proponerte algo.</p></div><button class="td-btn" type="button" data-pedido="Desarrollo a medida">Contar mi caso</button></div>
                </div>
             </section>
             <div class="footer-rounded-div" data-scroll-section>
@@ -237,21 +243,32 @@
       <script defer src="assets/js/premium_animations.js?v=20261030T160000"></script>
       <dialog class="td-dialogo" id="pedido" aria-labelledby="pedido-titulo">
          <form id="pedido-form">
-            <h2 id="pedido-titulo">Cuéntanos qué necesitas</h2>
+            <p class="td-paso" id="pedido-paso">Paso 1 de 2</p>
+            <h2 id="pedido-titulo">Cuéntanos la tarea</h2>
             <p>Interés: <span id="pedido-interes"></span></p>
             <input type="hidden" name="interes">
-            <label class="td-campo">Nombre<input name="nombre" autocomplete="name" maxlength="100" required></label>
-            <label class="td-campo">Correo<input name="correo" type="email" autocomplete="email" maxlength="254" required></label>
-            <label class="td-campo">Empresa<input name="empresa" autocomplete="organization" maxlength="100" required></label>
-            <label class="td-campo">¿Qué tarea les quita más tiempo?<textarea name="necesidad" maxlength="2000" required></textarea></label>
-            <label class="td-trampa" aria-hidden="true">No llenar<input name="web" tabindex="-1" autocomplete="off"></label>
-            <p>Demo: tus datos quedan solo en este navegador.</p>
-            <div class="td-acciones"><button class="td-btn" type="submit">Enviar pedido</button><button class="td-btn td-btn--borde" type="button" data-cerrar>Cancelar</button></div>
+            <div data-paso="1">
+               <label class="td-campo">¿Qué tarea quieres automatizar?<textarea name="necesidad" minlength="30" maxlength="2000" placeholder="Cada viernes copiamos las ventas de tres hojas a un reporte…" required></textarea><small>Describe quién la hace y con qué frecuencia.</small></label>
+               <label class="td-campo">¿Cuántas horas por semana les toma?<select name="horas" required><option value="">Elige una opción</option><option>Menos de 5</option><option>De 5 a 15</option><option>De 16 a 40</option><option>Más de 40</option></select></label>
+               <label class="td-campo">¿Con qué la hacen hoy? (opcional)<input name="herramientas" maxlength="200" placeholder="Excel, correo, un sistema propio…"></label>
+               <div class="td-acciones"><button class="td-btn" type="button" id="pedido-seguir">Seguir</button><button class="td-btn td-btn--borde" type="button" data-cerrar>Cancelar</button></div>
+            </div>
+            <div data-paso="2" hidden>
+               <div class="td-dos"><label class="td-campo">Nombre<input name="nombre" autocomplete="name" maxlength="100" required></label>
+               <label class="td-campo">Empresa<input name="empresa" autocomplete="organization" maxlength="100" required></label></div>
+               <label class="td-campo">Correo del trabajo<input name="correo" type="email" autocomplete="email" maxlength="254" required></label>
+               <label class="td-campo">¿Cuál es tu papel en esta decisión?<select name="rol" required><option value="">Elige una opción</option><option>Yo decido</option><option>Recomiendo a quien decide</option><option>Solo estoy averiguando</option></select></label>
+               <div class="td-dos"><label class="td-campo">¿Para cuándo?<select name="plazo" required><option value="">Elige una opción</option><option>Este mes</option><option>En los próximos 3 meses</option><option>Sin fecha</option></select></label>
+               <label class="td-campo">¿Hay presupuesto?<select name="presupuesto" required><option value="">Elige una opción</option><option>Ya está aprobado</option><option>Hay que aprobarlo</option><option>Todavía no</option></select></label></div>
+               <label class="td-trampa" aria-hidden="true">No llenar<input name="web" tabindex="-1" autocomplete="off"></label>
+               <p>Demo: tus datos quedan solo en este navegador.</p>
+               <div class="td-acciones"><button class="td-btn" type="submit">Enviar pedido</button><button class="td-btn td-btn--borde" type="button" id="pedido-volver">Volver</button></div>
+            </div>
          </form>
          <div id="pedido-listo" hidden>
             <h2 tabindex="-1">Pedido registrado</h2>
-            <p>En la versión final, este pedido llegará al equipo. En la demo no se envió ningún correo.</p>
-            <button class="td-btn" type="button" data-cerrar>Cerrar</button>
+            <p>El equipo revisará tu tarea y te escribirá al correo que dejaste. En esta demo no se envió ningún correo.</p>
+            <div class="td-acciones"><button class="td-btn" type="button" data-cerrar>Cerrar</button><a class="td-btn td-btn--borde" href="pedidos.html" data-barba-prevent="all">Ver la bandeja del equipo (demo)</a></div>
          </div>
       </dialog>
       <script defer src="assets/js/tienda.js"></script>

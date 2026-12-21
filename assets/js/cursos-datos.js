@@ -28,6 +28,8 @@ window.AB_CURSOS = {
     "por": "Aprende a pedir bien antes de construir tu app."
   }
 };
+// Las tres cápsulas juntas. Precio ficticio, como los demás.
+window.AB_PACK = { titulo: 'Las tres cápsulas', precio: 18 };
 // Recuerda en este navegador qué cápsulas se "compraron" en la demo.
 window.AB_ACCESOS = {
   lista: function () { try { return JSON.parse(localStorage.getItem('ab-accesos')) || []; } catch (e) { return []; } },
