@@ -17,65 +17,13 @@
          <aside>
             <label for="progreso"><span id="progreso-texto">0 de 6 lecciones completas</span></label>
             <progress class="td-progreso" id="progreso" max="6" value="0"></progress>
-            <ol class="td-lecciones">
-            <li><button type="button" data-ir="0"><span>1. Qué vas a registrar</span><small>6 min</small></button></li>
-            <li><button type="button" data-ir="1"><span>2. Diseña tu tabla</span><small>8 min</small></button></li>
-            <li><button type="button" data-ir="2"><span>3. Pídele a la IA que la construya</span><small>9 min</small></button></li>
-            <li><button type="button" data-ir="3"><span>4. Clasifica tus movimientos</span><small>8 min</small></button></li>
-            <li><button type="button" data-ir="4"><span>5. Lee tu resumen del mes</span><small>7 min</small></button></li>
-            <li><button type="button" data-ir="5"><span>6. Arma tu plataforma</span><small>7 min</small></button></li>
-            </ol>
+            <ol class="td-lecciones" id="menu"></ol>
          </aside>
-         <div class="td-panel">
-         <article class="td-leccion" data-leccion="0">
-<h2 tabindex="-1">Qué vas a registrar</h2>
-<p>Una contabilidad sencilla responde tres preguntas: cuánto entró, cuánto salió y qué falta cobrar.</p><p>Haz una lista de los comprobantes del último mes: facturas, recibos y transferencias. Con eso alcanza para empezar.</p><p><strong>Importante:</strong> esta cápsula te ayuda a ordenar tus registros. Las declaraciones y los impuestos revísalos con tu contador.</p>
-         </article>
-         <article class="td-leccion" data-leccion="1" hidden>
-<h2 tabindex="-1">Diseña tu tabla</h2>
-<p>Usa una fila por movimiento y siempre las mismas columnas.</p><div class="td-ejemplo"><strong>Columnas para empezar</strong>Fecha, tipo (ingreso o gasto), categoría, detalle, valor, estado (pagado o pendiente)</div><p>Define pocas categorías. Con seis u ocho es más fácil comparar meses.</p>
-         </article>
-         <article class="td-leccion" data-leccion="2" hidden>
-<h2 tabindex="-1">Pídele a la IA que la construya</h2>
-<p>Describe la tabla y las fórmulas que necesitas. Pide también los pasos para instalarla.</p><div class="td-ejemplo"><strong>Ejemplo</strong>Crea una hoja de cálculo para registrar ingresos y gastos con estas columnas: fecha, tipo, categoría, detalle, valor y estado. Agrega una hoja de resumen por mes. Dame las fórmulas y los pasos uno por uno.</div>
-         </article>
-         <article class="td-leccion" data-leccion="3" hidden>
-<h2 tabindex="-1">Clasifica tus movimientos</h2>
-<p>La IA puede sugerir la categoría de cada gasto a partir del detalle. Dale tu lista de categorías y pide que marque los casos dudosos.</p><div class="td-ejemplo"><strong>Ejemplo</strong>Clasifica estos gastos usando solo mis categorías. Si no estás seguro, escribe "revisar".</div><p><strong>Cuidado:</strong> antes de pegar datos, borra nombres, números de cuenta e identificaciones.</p>
-         </article>
-         <article class="td-leccion" data-leccion="4" hidden>
-<h2 tabindex="-1">Lee tu resumen del mes</h2>
-<p>Compara el resumen con el saldo de tu banco. Si no coinciden, busca primero movimientos repetidos o sin fecha.</p><p>Luego pregúntate: ¿qué gasto creció más?, ¿quién me debe pagar esta semana?</p>
-         </article>
-         <article class="td-leccion" data-leccion="5" hidden>
-<h2 tabindex="-1">Arma tu plataforma</h2>
-<p>Llena los campos con los datos de tu negocio y copia el pedido en tu IA.</p>
-<form id="armador">
-<label class="td-campo">Mi negocio<input name="Mi negocio" placeholder="Vendo… y tengo… clientes al mes"></label>
-<label class="td-campo">Categorías<textarea name="Categorías" placeholder="Ventas, arriendo, sueldos, insumos…"></textarea></label>
-<label class="td-campo">Quiero ver cada mes<input name="Quiero ver cada mes" placeholder="Total de ingresos, gastos y cuentas por cobrar"></label>
-<label class="td-campo">Herramienta<input name="Herramienta" placeholder="Hoja de cálculo de Google"></label>
-</form>
-<div class="td-ejemplo"><strong>Tu pedido</strong><div class="td-salida" id="salida" aria-live="polite">Empieza por el primer campo.</div></div>
-<button class="td-btn td-btn--borde" type="button" id="copiar">Copiar</button>
-         </article>
-         <div id="bloqueo" hidden>
-            <h2 tabindex="-1">Esta lección es parte de la cápsula</h2>
-            <p>Compra la cápsula por $8 para abrir las 6 lecciones.</p>
-            <a class="td-btn" href="pago.html?curso=contabilidad">Comprar cápsula</a>
-         </div>
-         <div id="final" hidden>
-            <h2 tabindex="-1">Terminaste la cápsula</h2>
-            <p>Ya tienes algo hecho por ti. Pruébalo hoy con una tarea real.</p>
-            <h3 id="sigue-titulo">Tu siguiente paso</h3>
-            <div class="td-sigue" id="sigue"></div>
-            <p>¿Quieres llevar esto a tu equipo? <a href="asesorias.html">Conoce las asesorías para empresas</a>.</p>
-         </div>
-         <div class="td-acciones" id="avance"><button class="td-btn" type="button" id="completar">Completar y seguir</button></div>
-         </div>
+         <div class="td-panel" id="panel"><noscript>Esta cápsula necesita JavaScript para funcionar.</noscript></div>
       </div>
    </main>
    <script defer src="assets/js/cursos-datos.js"></script>
+   <script defer src="assets/js/cursos-contenido.js"></script>
    <script defer src="assets/js/curso.js"></script>
 </body>
 </html>

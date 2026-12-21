@@ -17,65 +17,13 @@
          <aside>
             <label for="progreso"><span id="progreso-texto">0 de 6 lecciones completas</span></label>
             <progress class="td-progreso" id="progreso" max="6" value="0"></progress>
-            <ol class="td-lecciones">
-            <li><button type="button" data-ir="0"><span>1. Elige un problema pequeño</span><small>8 min</small></button></li>
-            <li><button type="button" data-ir="1"><span>2. Dibuja las pantallas</span><small>10 min</small></button></li>
-            <li><button type="button" data-ir="2"><span>3. Pide la primera versión</span><small>12 min</small></button></li>
-            <li><button type="button" data-ir="3"><span>4. Pruébala como tu cliente</span><small>10 min</small></button></li>
-            <li><button type="button" data-ir="4"><span>5. Corrige un error a la vez</span><small>10 min</small></button></li>
-            <li><button type="button" data-ir="5"><span>6. Escribe tu pedido completo</span><small>10 min</small></button></li>
-            </ol>
+            <ol class="td-lecciones" id="menu"></ol>
          </aside>
-         <div class="td-panel">
-         <article class="td-leccion" data-leccion="0">
-<h2 tabindex="-1">Elige un problema pequeño</h2>
-<p>Una buena primera app hace una sola cosa. Busca una tarea que repites cada semana y que hoy llevas en papel o por chat.</p><div class="td-ejemplo"><strong>Muy grande</strong>Una app para manejar toda mi empresa.</div><div class="td-ejemplo"><strong>Buen tamaño</strong>Una app para anotar pedidos y ver cuáles faltan entregar.</div>
-         </article>
-         <article class="td-leccion" data-leccion="1" hidden>
-<h2 tabindex="-1">Dibuja las pantallas</h2>
-<p>Toma una hoja y dibuja dos o tres pantallas. Escribe qué ve la persona y qué puede tocar.</p><div class="td-ejemplo"><strong>Ejemplo</strong>Pantalla 1: lista de pedidos pendientes. Pantalla 2: formulario para un pedido nuevo.</div>
-         </article>
-         <article class="td-leccion" data-leccion="2" hidden>
-<h2 tabindex="-1">Pide la primera versión</h2>
-<p>Cuéntale a la IA el problema, las pantallas y los datos que guarda. Pide una versión simple, que funcione en el celular.</p><div class="td-ejemplo"><strong>Ejemplo</strong>Crea una app web sencilla para anotar pedidos. Tiene una lista de pendientes y un formulario con cliente, producto y fecha. Guarda los datos en el navegador.</div>
-         </article>
-         <article class="td-leccion" data-leccion="3" hidden>
-<h2 tabindex="-1">Pruébala como tu cliente</h2>
-<p>Úsala con tres casos reales. Después intenta romperla: deja campos vacíos, escribe textos largos y cierra la página a la mitad.</p><p>Anota cada falla en una línea: qué hiciste, qué esperabas y qué pasó.</p>
-         </article>
-         <article class="td-leccion" data-leccion="4" hidden>
-<h2 tabindex="-1">Corrige un error a la vez</h2>
-<p>Pasa a la IA una falla por mensaje. Si pides cinco cambios juntos, no sabrás cuál rompió algo.</p><div class="td-ejemplo"><strong>Ejemplo</strong>Al guardar un pedido sin fecha, la lista desaparece. Esperaba un aviso. Corrige solo eso.</div>
-         </article>
-         <article class="td-leccion" data-leccion="5" hidden>
-<h2 tabindex="-1">Escribe tu pedido completo</h2>
-<p>Llena los campos y copia el resultado en la herramienta de IA que uses.</p>
-<form id="armador">
-<label class="td-campo">Problema<input name="Problema" placeholder="Pierdo pedidos porque los anoto en…"></label>
-<label class="td-campo">Quién la usa<input name="Quién la usa" placeholder="Yo y dos personas de ventas"></label>
-<label class="td-campo">Pantallas<textarea name="Pantallas" placeholder="1. Lista de pendientes. 2. Pedido nuevo."></textarea></label>
-<label class="td-campo">Datos que guarda<input name="Datos que guarda" placeholder="Cliente, producto, fecha y estado"></label>
-</form>
-<div class="td-ejemplo"><strong>Tu pedido</strong><div class="td-salida" id="salida" aria-live="polite">Empieza por el primer campo.</div></div>
-<button class="td-btn td-btn--borde" type="button" id="copiar">Copiar</button>
-         </article>
-         <div id="bloqueo" hidden>
-            <h2 tabindex="-1">Esta lección es parte de la cápsula</h2>
-            <p>Compra la cápsula por $10 para abrir las 6 lecciones.</p>
-            <a class="td-btn" href="pago.html?curso=app">Comprar cápsula</a>
-         </div>
-         <div id="final" hidden>
-            <h2 tabindex="-1">Terminaste la cápsula</h2>
-            <p>Ya tienes algo hecho por ti. Pruébalo hoy con una tarea real.</p>
-            <h3 id="sigue-titulo">Tu siguiente paso</h3>
-            <div class="td-sigue" id="sigue"></div>
-            <p>¿Quieres llevar esto a tu equipo? <a href="asesorias.html">Conoce las asesorías para empresas</a>.</p>
-         </div>
-         <div class="td-acciones" id="avance"><button class="td-btn" type="button" id="completar">Completar y seguir</button></div>
-         </div>
+         <div class="td-panel" id="panel"><noscript>Esta cápsula necesita JavaScript para funcionar.</noscript></div>
       </div>
    </main>
    <script defer src="assets/js/cursos-datos.js"></script>
+   <script defer src="assets/js/cursos-contenido.js"></script>
    <script defer src="assets/js/curso.js"></script>
 </body>
 </html>

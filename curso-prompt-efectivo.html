@@ -17,79 +17,13 @@
          <aside>
             <label for="progreso"><span id="progreso-texto">0 de 6 lecciones completas</span></label>
             <progress class="td-progreso" id="progreso" max="6" value="0"></progress>
-            <ol class="td-lecciones">
-            <li><button type="button" data-ir="0"><span>1. Por qué la IA responde cualquier cosa</span><small>4 min</small></button></li>
-            <li><button type="button" data-ir="1"><span>2. Define un solo objetivo</span><small>5 min</small></button></li>
-            <li><button type="button" data-ir="2"><span>3. Da el contexto que falta</span><small>5 min</small></button></li>
-            <li><button type="button" data-ir="3"><span>4. Pide un formato y pon límites</span><small>6 min</small></button></li>
-            <li><button type="button" data-ir="4"><span>5. Revisa y ajusta</span><small>4 min</small></button></li>
-            <li><button type="button" data-ir="5"><span>6. Arma tu propio prompt</span><small>6 min</small></button></li>
-            </ol>
+            <ol class="td-lecciones" id="menu"></ol>
          </aside>
-         <div class="td-panel">
-         <article class="td-leccion" data-leccion="0">
-<h2 tabindex="-1">Por qué la IA responde cualquier cosa</h2>
-<video controls preload="metadata" playsinline poster="assets/images/cursos/ejemplo-clase.jpg" src="assets/videos/cursos/ejemplo-clase.mp4"></video>
-<p><small>Video de ejemplo. La clase final se grabará después.</small></p>
-<p>La IA completa lo que falta en tu pedido. Si no dices para quién es, qué datos usar o qué formato quieres, lo adivina.</p>
-<p>Un buen prompt tiene cuatro partes: <strong>objetivo, contexto, formato y límites</strong>. En esta cápsula armas una a una y al final las unes.</p>
-         </article>
-         <article class="td-leccion" data-leccion="1" hidden>
-<h2 tabindex="-1">Define un solo objetivo</h2>
-<p>Escribe qué quieres recibir, no solo el tema. Pide una cosa por prompt: si mezclas tres pedidos, los tres salen a medias.</p>
-<div class="td-ejemplo"><strong>Antes</strong>Dame ideas para mejorar la productividad.</div>
-<div class="td-ejemplo"><strong>Después</strong>Propón cinco formas de reducir el tiempo que mi equipo de compras dedica a comparar cotizaciones.</div>
-<p><strong>Practica:</strong> piensa en una tarea de esta semana y complétala: "Necesito que me entregues…".</p>
-         </article>
-         <article class="td-leccion" data-leccion="2" hidden>
-<h2 tabindex="-1">Da el contexto que falta</h2>
-<p>Cuéntale a la IA lo que le contarías a una persona nueva en el equipo: quién eres, para quién es el trabajo y qué datos debe usar.</p>
-<div class="td-ejemplo"><strong>Antes</strong>Resume este informe.</div>
-<div class="td-ejemplo"><strong>Después</strong>Resume este informe financiero para la gerencia, que tiene cinco minutos para leerlo antes de aprobar el presupuesto.</div>
-<p><strong>Cuidado:</strong> no pegues datos personales ni información confidencial de tu empresa.</p>
-         </article>
-         <article class="td-leccion" data-leccion="3" hidden>
-<h2 tabindex="-1">Pide un formato y pon límites</h2>
-<p>El formato dice cómo se ve la respuesta: tabla, lista, correo. Los límites dicen hasta dónde llega: extensión, tono y qué no debe hacer.</p>
-<div class="td-ejemplo"><strong>Antes</strong>Explica cómo la IA mejora la operación.</div>
-<div class="td-ejemplo"><strong>Después</strong>Explícalo en una tabla de tres columnas: proceso, mejora y riesgo. Máximo cinco filas. Si no tienes un dato, escribe "sin dato".</div>
-<p>Pedirle que diga "sin dato" ayuda a que invente menos, pero igual debes revisar.</p>
-         </article>
-         <article class="td-leccion" data-leccion="4" hidden>
-<h2 tabindex="-1">Revisa y ajusta</h2>
-<p>La primera respuesta es un borrador. Revisa tres cosas: ¿cumple el objetivo?, ¿los datos son correctos?, ¿se puede usar tal cual?</p>
-<p>Si algo falla, corrige una parte del prompt a la vez. Así sabes qué cambio funcionó.</p>
-<div class="td-ejemplo"><strong>Ejemplo de ajuste</strong>Mantén la tabla, pero cambia los ejemplos por casos de una empresa de 20 personas.</div>
-         </article>
-         <article class="td-leccion" data-leccion="5" hidden>
-<h2 tabindex="-1">Arma tu propio prompt</h2>
-<p>Llena los campos con una tarea real. Tu prompt se arma abajo.</p>
-<form id="armador">
-<label class="td-campo">Objetivo<input name="Objetivo" placeholder="Redacta un correo para…"></label>
-<label class="td-campo">Contexto<textarea name="Contexto" placeholder="Trabajo en… El correo es para…"></textarea></label>
-<label class="td-campo">Formato<input name="Formato" placeholder="Tres párrafos cortos con un asunto"></label>
-<label class="td-campo">Límites<input name="Límites" placeholder="Máximo 120 palabras, tono cordial"></label>
-</form>
-<div class="td-ejemplo"><strong>Tu prompt</strong><div class="td-salida" id="salida" aria-live="polite">Empieza por el primer campo.</div></div>
-<button class="td-btn td-btn--borde" type="button" id="copiar">Copiar</button>
-         </article>
-         <div id="bloqueo" hidden>
-            <h2 tabindex="-1">Esta lección es parte de la cápsula</h2>
-            <p>Compra la cápsula por $5 para abrir las 6 lecciones.</p>
-            <a class="td-btn" href="pago.html?curso=prompt">Comprar cápsula</a>
-         </div>
-         <div id="final" hidden>
-            <h2 tabindex="-1">Terminaste la cápsula</h2>
-            <p>Ya tienes algo hecho por ti. Pruébalo hoy con una tarea real.</p>
-            <h3 id="sigue-titulo">Tu siguiente paso</h3>
-            <div class="td-sigue" id="sigue"></div>
-            <p>¿Quieres llevar esto a tu equipo? <a href="asesorias.html">Conoce las asesorías para empresas</a>.</p>
-         </div>
-         <div class="td-acciones" id="avance"><button class="td-btn" type="button" id="completar">Completar y seguir</button></div>
-         </div>
+         <div class="td-panel" id="panel"><noscript>Esta cápsula necesita JavaScript para funcionar.</noscript></div>
       </div>
    </main>
    <script defer src="assets/js/cursos-datos.js"></script>
+   <script defer src="assets/js/cursos-contenido.js"></script>
    <script defer src="assets/js/curso.js"></script>
 </body>
 </html>
