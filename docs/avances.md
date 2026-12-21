@@ -75,6 +75,15 @@ Rama: `persona3-tienda-cursos`. Para verla: `python3 -m http.server 8090` dentro
 - **Prueba para romperlo:** recorrido de las tres cápsulas con clics al azar, textos con HTML, cantidades negativas y datos guardados dañados. Resultado: 0 errores, 0 inyecciones; las lecciones bloqueadas siguen bloqueadas.
 - Duración de cada cápsula sin cambios (30, 45 y 60 min).
 
+## Avance 8: portadas ilustradas e integración con el trabajo de la Persona 1 (rama local `integracion-demo`)
+
+- Contabilidad y crear una app usan ahora una ilustración propia en la tarjeta de cursos y en el resumen del pago.
+- Se unió la rama de la Persona 1 (formulario seguro, privacidad, plantilla) con la de la tienda: no hubo archivos en conflicto.
+- Inicio: sin Google Analytics ni Google Fonts, idioma español, un solo `og:locale`, imagen con URL completa y favicon propio.
+- Cursos y Desarrollos: el pie ya no muestra un correo; lleva a "Pedir una consultoría" (contacto).
+- Revisado en móvil (375 px): sin desbordes horizontales y botones de al menos 40 px en tienda, pago, pedidos y las tres cápsulas.
+- Pendiente: probar el lado PHP del formulario (esta máquina no tiene PHP) y decidir si esta rama se sube.
+
 ## Pendiente
 - Enlazar `desarrollos.html` y `cursos.html` en el menú de las demás páginas.
 - Confirmar el rol de cada integrante del equipo (hoy dice "Equipo de desarrollo").
