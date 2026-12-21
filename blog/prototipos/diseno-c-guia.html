@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="no-js">
 <head>
+<script>document.documentElement.classList.replace("no-js","js");</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
@@ -71,6 +72,43 @@ th { font-weight:400; color:var(--brown); font-size:.82rem; }
   .step { padding-left:3.4rem; }
 }
 .ilus { background:#FFF3D6; color:#5E503F; font-size:.85rem; padding:.55rem 1.5rem; border-bottom:1px solid rgba(10,9,8,.1); }
+
+/* ---------- Animaciones ---------- */
+:root { --ease: cubic-bezier(.22,1,.36,1); }
+.js .intro > * { opacity:0; transform:translateY(18px); animation:up .9s var(--ease) forwards; }
+.js .intro > :nth-child(1) { animation-delay:.05s; }
+.js .intro > :nth-child(2) { animation-delay:.15s; }
+.js .intro > :nth-child(3) { animation-delay:.3s; }
+.js .intro > :nth-child(4) { animation-delay:.45s; }
+@keyframes up { to { opacity:1; transform:none; } }
+.quick .nums div { transition:background .3s; }
+.quick .nums div:hover { background:rgba(255,255,255,.35); }
+.js .reveal { opacity:0; transform:translateY(28px); transition:opacity .8s var(--ease), transform .8s var(--ease); }
+.js .reveal.in { opacity:1; transform:none; }
+.js .step::before { transform:scale(.4); opacity:0; transition:transform .6s var(--ease) .1s, opacity .4s .1s; }
+.js .step.in::before { transform:scale(1); opacity:1; }
+.js .step::after { transform:scaleY(0); transform-origin:top; transition:transform 1.2s var(--ease) .35s; }
+.js .step.in::after { transform:scaleY(1); }
+.js .step .out { opacity:0; transform:translateX(-10px); transition:opacity .6s .45s, transform .6s var(--ease) .45s; }
+.js .step.in .out { opacity:1; transform:none; }
+.js .step figure img { clip-path:inset(0 0 100% 0); transition:clip-path 1.1s var(--ease) .2s; }
+.js .step.in figure img { clip-path:inset(0 0 0 0); }
+.js .step tbody tr { opacity:0; transform:translateY(8px); transition:opacity .5s, transform .5s var(--ease); }
+.js .step.in tbody tr { opacity:1; transform:none; }
+.js .step.in tbody tr:nth-child(1) { transition-delay:.3s; }
+.js .step.in tbody tr:nth-child(2) { transition-delay:.45s; }
+.js .step.in tbody tr:nth-child(3) { transition-delay:.6s; }
+.check li::after { content:""; position:absolute; left:.33rem; top:.92rem; width:.35rem; height:.6rem; border:solid var(--cream); border-width:0 2px 2px 0; transform:rotate(45deg) scale(0); transition:transform .35s var(--ease); }
+.check li::before { transition:background .3s; }
+.check li.ok::before { background:var(--deep); }
+.check li.ok::after { transform:rotate(45deg) scale(1); }
+.btn { transition:transform .25s var(--ease), background .25s; }
+.btn:hover { transform:translateY(-2px); background:var(--cream); }
+.progress { position:fixed; top:0; left:0; height:3px; width:100%; background:var(--khaki); transform:scaleX(0); transform-origin:left; z-index:10; }
+@media (prefers-reduced-motion: reduce) {
+  .js .intro > *, .js .reveal, .js .step::before, .js .step::after, .js .step .out, .js .step figure img, .js .step tbody tr { animation:none !important; transition:none !important; opacity:1 !important; transform:none !important; clip-path:none !important; }
+  .check li::after, .btn, .progress { transition:none !important; }
+}
 </style>
 </head>
 <body>
@@ -78,7 +116,9 @@ th { font-weight:400; color:var(--brown); font-size:.82rem; }
 <div class="ilus">Datos sintéticos de ejemplo: las cifras de horas, porcentajes y participantes son ilustrativas hasta que Andrés entregue las medidas reales.</div>
 <header class="nav"><a class="brand" href="../../index.html">Andrés Barriga · Consultor de IA</a><nav><a href="../../servicios.html">Servicios</a><a href="../../asesorias.html">Asesorías</a><a href="../index.html">Blog</a><a href="../../contacto.html">Contacto</a></nav></header>
 
+<div class="progress" aria-hidden="true"></div>
 <main>
+  <div class="intro">
   <p class="crumbs"><a href="../index.html">Blog</a> / Quick Wins por área</p>
   <h1>¿Qué automatizaciones construyen los colaboradores en un programa Quick Wins?</h1>
   <p class="meta">Andrés Barriga, MBA · 21 de diciembre de 2026 · 5 min de lectura</p>
@@ -92,6 +132,7 @@ th { font-weight:400; color:var(--brown); font-size:.82rem; }
     </div>
   </section>
 
+  </div>
   <ol class="steps">
     <li class="step">
       <h2>Detectar un problema real del área</h2>
@@ -127,7 +168,7 @@ th { font-weight:400; color:var(--brown); font-size:.82rem; }
     </li>
   </ol>
 
-  <section class="check" aria-labelledby="check-t">
+  <section class="check reveal" aria-labelledby="check-t">
     <h2 id="check-t">¿Su empresa está lista? Revise estos 4 puntos</h2>
     <ul>
       <li>Hay colaboradores con un problema real y ganas de resolverlo.</li>
@@ -137,10 +178,40 @@ th { font-weight:400; color:var(--brown); font-size:.82rem; }
     </ul>
   </section>
 
-  <section class="cta">
+  <section class="cta reveal">
     <div><h2>Lleve Quick Wins a un área de su empresa</h2><p>3 meses hasta tener soluciones funcionando. <a class="link" href="../../contacto.html?servicio=aceleracion&amp;origen=blog-quick-wins-c">O solicite una conversación</a></p></div>
     <a class="btn" href="../../servicios.html#servicio-aceleracion">Ver la aceleración</a>
   </section>
 </main>
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Cifras que cuentan
+  document.querySelectorAll('.quick b').forEach(function(el){
+    var m = el.textContent.match(/^(\d+)(.*)$/); if(!m || reduce) return;
+    var end = +m[1], rest = m[2], t0 = null, dur = 1200;
+    el.textContent = '0' + rest;
+    setTimeout(function(){ requestAnimationFrame(function tick(t){
+      t0 = t0 || t; var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(end * e) + rest; if (p < 1) requestAnimationFrame(tick);
+    }); }, 600);
+  });
+  // Pasos y bloques que aparecen al bajar
+  var items = document.querySelectorAll('.step, .reveal');
+  if (!('IntersectionObserver' in window) || reduce) { items.forEach(function(i){ i.classList.add('in'); }); }
+  else {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target);
+        if (e.target.classList.contains('check')) e.target.querySelectorAll('li').forEach(function(li,i){ setTimeout(function(){ li.classList.add('ok'); }, 350 + i*280); });
+      }
+    }); }, { threshold: .2, rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function(i){ io.observe(i); });
+  }
+  if (reduce) document.querySelectorAll('.check li').forEach(function(li){ li.classList.add('ok'); });
+  // Barra de progreso de lectura
+  var bar = document.querySelector('.progress');
+  addEventListener('scroll', function(){ var h = document.documentElement; bar.style.transform = 'scaleX(' + (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) + ')'; }, { passive: true });
+})();
+</script>
 </body>
 </html>
