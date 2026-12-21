@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es" class="no-js">
 <head>
-<script>document.documentElement.classList.replace("no-js","js");</script>
+<script src="../../assets/js/js-class.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
@@ -72,7 +72,7 @@
 .cases-head { display:flex; justify-content:space-between; align-items:flex-end; gap:1rem; margin-bottom:2rem; }
 .cases-head h2 { font-weight:400; font-size:clamp(1.8rem,3.4vw,2.6rem); line-height:1.1; letter-spacing:-.015em; margin:0; max-width:18ch; }
 .gallery { display:flex; gap:.8rem; height:clamp(340px,42vw,480px); }
-.card { position:relative; flex:1 1 0; min-width:0; border-radius:1rem; overflow:hidden; cursor:pointer; background:var(--ink); transition:flex-grow .7s var(--ease); border:0; padding:0; text-align:left; color:var(--cream); font:inherit; }
+.card { position:relative; flex:1 1 0; box-shadow:none; contain:paint; min-width:0; border-radius:1rem; overflow:hidden; cursor:pointer; background:var(--ink); transition:flex-grow .7s var(--ease); border:0; padding:0; text-align:left; color:var(--cream); font:inherit; }
 .card img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:blur(7px) saturate(.85); transform:scale(1.08); transition:filter .7s var(--ease), transform .9s var(--ease); }
 .card.is-active { flex-grow:2.6; cursor:default; }
 .card.is-active img { filter:none; transform:scale(1); }
@@ -512,76 +512,8 @@ footer { padding:2rem 0; font-size:.85rem; color:var(--brown); }
       <script defer src="../../assets/js/vendor/locomotive-scroll.min.js?v=20261030T140000"></script>
       <script defer src="../../assets/js/reference_index_new.js?v=20261030T140000"></script>
       <script defer src="../../assets/js/premium_animations.js?v=20261030T160000"></script>
-<script>
-(function(){
-  var cards = document.querySelectorAll('.card');
-  function activate(c){ cards.forEach(function(x){ var on = x === c; x.classList.toggle('is-active', on); }); }
-  cards.forEach(function(c){
-    c.addEventListener('mouseenter', function(){ if (matchMedia('(hover:hover)').matches) activate(c); });
-    c.addEventListener('focus', function(){ activate(c); });
-    c.addEventListener('click', function(e){ if (!c.classList.contains('is-active')) { e.preventDefault(); activate(c); } });
-  });
-  // Acordeones: altura y contenido se animan por separado; se puede interrumpir a mitad de camino
-  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var EASE = 'cubic-bezier(.33,1,.68,1)';
-  document.querySelectorAll('.bv2 .acc').forEach(function(group){
-    var items = [].slice.call(group.querySelectorAll('details'));
-    function toggle(d, open){
-      var inner = d.querySelector('.inner');
-      if (still || !inner.animate) { d.open = open; return; }
-      var from = d.open ? inner.getBoundingClientRect().height : 0;
-      if (d._anim) { d._anim.cancel(); }
-      d.classList.toggle('is-open', open);
-      if (open) { d.open = true; }
-      var to = open ? inner.scrollHeight : 0;
-      var dur = Math.min(620, Math.max(380, Math.abs(to - from) * 2.2));
-      d._anim = inner.animate([{height: from + 'px'}, {height: to + 'px'}], {duration: dur, easing: EASE});
-      [].forEach.call(inner.children, function(c, i){
-        c.animate(open
-          ? [{opacity: 0, transform: 'translateY(-8px)'}, {opacity: 1, transform: 'none'}]
-          : [{opacity: 1}, {opacity: 0}],
-          {duration: open ? dur * .8 : dur * .45, delay: open ? 90 + i * 60 : 0, easing: EASE, fill: 'both'});
-      });
-      d._anim.onfinish = function(){ if (!open) d.open = false; d._anim = null; };
-    }
-    items.forEach(function(d){
-      d.classList.toggle('is-open', d.open);
-      d.querySelector('summary').addEventListener('click', function(e){
-        e.preventDefault();
-        var opening = !d.classList.contains('is-open');
-        if (opening) items.forEach(function(o){ if (o !== d && o.classList.contains('is-open')) toggle(o, false); });
-        toggle(d, opening);
-      });
-    });
-  });
-})();
-</script>
    
-<script>
-(function(){
-  var t=document.querySelector('.fs-track'); if(!t) return;
-  var prev=document.querySelector('.fs-prev'), next=document.querySelector('.fs-next');
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function paso(){ var li=t.querySelector('li'); return li ? li.getBoundingClientRect().width+16 : t.clientWidth*.8; }
-  function estado(){ prev.parentNode.hidden=t.scrollWidth<=t.clientWidth+2; prev.disabled=t.scrollLeft<=2; next.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-2; }
-  prev.addEventListener('click',function(){ t.scrollBy({left:-paso(),behavior:reduce?'auto':'smooth'}); });
-  next.addEventListener('click',function(){ t.scrollBy({left:paso(),behavior:reduce?'auto':'smooth'}); });
-  t.addEventListener('scroll',estado,{passive:true}); window.addEventListener('resize',estado); estado();
-})();
-</script>
 
-<script>
-(function(){
-  var v=document.querySelector('.bv-video-media video'), b=document.querySelector('.bv-video-btn'); if(!v||!b) return;
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches, manual=false;
-  function sync(){ var on=!v.paused; b.setAttribute('aria-pressed',on); b.setAttribute('aria-label', on?'Pausar video':'Reproducir video'); }
-  function play(){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
-  b.addEventListener('click',function(){ manual=true; if(v.paused) play(); else v.pause(); });
-  v.addEventListener('play',sync); v.addEventListener('pause',sync);
-  if(!reduce && 'IntersectionObserver' in window){
-    new IntersectionObserver(function(es){ es.forEach(function(e){ if(manual) return; if(e.isIntersecting) play(); else v.pause(); }); },{threshold:.5}).observe(v);
-  }
-})();
-</script>
+<script defer src="../../assets/js/blog-v2.js?v=20261221a"></script>
 </body>
 </html>
