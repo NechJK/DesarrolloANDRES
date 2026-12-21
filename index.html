@@ -1,0 +1,667 @@
+<!DOCTYPE html><!--  This site was created by -->
+<html lang="en">
+   <head>
+      <meta charset="utf-8"/>
+      <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
+      <meta http-equiv="Pragma" content="no-cache"/>
+      <meta http-equiv="Expires" content="0"/>
+      <script>
+      // Evita que el navegador salte de forma nativa al #ancla de la URL
+      // antes de que Locomotive Scroll tome el control: ese salto nativo
+      // deja el scroll congelado en esa posición en cuanto Locomotive activa
+      // su overflow:hidden, y ya no se puede subir ni bajar después. Se
+      // guarda el hash y se limpia de la URL; initInitialHashScroll() lo
+      // aplica a mano una vez que Locomotive está listo.
+      if (window.location.hash) {
+        window.__pendingHash = window.location.hash;
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      </script>
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>Andrés Barriga • Consultor de IA</title>
+      <meta name="description" content="Ayudando a Gerentes a desarrollar el potencial de la IA en sus organizaciones."/>
+      <meta property="og:title" content="Andrés Barriga • Consultor de IA"/>
+      <meta property="og:description" content="Ayudando a Gerentes a desarrollar el potencial de la IA en sus organizaciones."/>
+      <meta property="og:image" content="assets/images/reference-dennis/gallery/Imagen_1_web.jpg"/>
+      <meta property="og:site_name" content="Andrés Barriga"/>
+                              <meta property="og:locale" content="es"/>
+      <meta property="og:type" content="website"/>      <meta property="twitter:title" content="Andrés Barriga • Consultor de IA"/>
+      <meta property="twitter:description" content="Ayudando a Gerentes a desarrollar el potencial de la IA en sus organizaciones."/>
+      <meta property="twitter:image" content="assets/images/reference-dennis/gallery/Imagen_1_web.jpg"/>
+      <meta name="twitter:card" content="summary_large_image"/>
+      <meta name="google" content="notranslate"/>
+      <meta property="og:locale" content="en"/>
+      <link rel="canonical" href="https://andresbarriga.com"/>
+
+      <link rel="preload" as="font" href="assets/fonts/NeueMontreal-Regular.otf" type="font/otf" crossorigin="anonymous">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300&amp;display=swap" rel="stylesheet">
+
+      <link href="assets/css/vendor/normalize.css?v=20261030T140000" rel="stylesheet">      <link href="assets/css/vendor/locomotive-scroll.css?v=20261030T140000" rel="stylesheet">      <link href="assets/css/vendor/styleguide.css?v=20261030T140000" rel="stylesheet">      <link href="assets/css/reference_components.css?v=20261030T140000" rel="stylesheet">      <link href="assets/css/reference_style_new.css?v=20261030T140000" rel="stylesheet">      <link href="assets/css/premium_animations.css?v=20261030T160000" rel="stylesheet">
+            <!-- Global site tag (gtag.js) - Google Analytics -->
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-SGWQQRQ15Y"></script>
+		<script>
+         window.dataLayer = window.dataLayer || [];
+         function gtag(){dataLayer.push(arguments);}
+         gtag('js', new Date());
+         gtag('set', 'page', window.location.pathname);
+         gtag('send', 'pageview');
+         
+         gtag('config', 'G-SGWQQRQ15Y');
+		</script>
+      
+   </head>
+
+    <body data-barba="wrapper">
+        <div class="no-scroll-overlay"></div>
+        <div class="loading-container">
+            <div class="loading-screen">
+                <div class="rounded-div-wrap top">
+                    <div class="rounded-div"></div>
+                </div>
+                <div class="loading-words loading-words--premium" aria-label="Cargando">
+                    <div class="premium-loader" aria-hidden="true">
+                        <div class="premium-loader__stage">
+                            <div class="premium-loader__halo"></div>
+                            <div class="premium-loader__particles"></div>
+                            <div class="premium-loader__rotor">
+                                <div class="premium-loader__art">
+                                    <img src="assets/images/brand/insignia.webp" alt="" width="800" height="516" decoding="async">
+                                </div>
+                                <div class="premium-loader__glint">
+                                    <img src="assets/images/brand/insignia.webp" alt="" width="800" height="516" decoding="async">
+                                </div>
+                                <div class="premium-loader__orbit"></div>
+                                <div class="premium-loader__border-light"></div>
+                            </div>
+                        </div>
+                        <p class="premium-loader__caption">Loading</p>
+                        <div class="premium-loader__points" aria-hidden="true">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="rounded-div-wrap bottom">
+                    <div class="rounded-div"></div>
+                </div>
+            </div>
+        </div>
+        <main class="main" id="home" data-barba="container" data-barba-namespace="home" >
+                    <div class="mouse-pos-list-image no-select">
+                <div class="mouse-pos-list-image-bounce overlay">
+                    <div class="float-image-wrap">
+                                                <li class="mouse-pos-list-image-inner development interaction visible">
+                            <div class="overlay overlay-image lazy" style="background-color: #F1F1F1; background-position: center center; background-repeat: no-repeat; background-size: cover;" data-bg="assets/images/reference-dennis/gallery/Imagen_2_web.jpg"></div>                        </li>
+                                                <li class="mouse-pos-list-image-inner design development interaction visible">
+                            <div class="overlay overlay-image lazy" style="background-color: #E0D9D1; background-position: center center; background-repeat: no-repeat; background-size: cover;" data-bg="assets/images/reference-dennis/gallery/Imagen_3_web.jpg"></div>                        </li>
+                                                <li class="mouse-pos-list-image-inner design development interaction visible">
+                            <div class="overlay overlay-image lazy" style="background-color: #48494A; background-position: center center; background-repeat: no-repeat; background-size: cover;" data-bg="assets/images/reference-dennis/gallery/Imagen_4_web.jpg"></div>                        </li>
+                                                <li class="mouse-pos-list-image-inner design development interaction visible">
+                            <div class="overlay overlay-image lazy" style="background-color: #101010; background-position: center center; background-repeat: no-repeat; background-size: cover;" data-bg="assets/images/reference-dennis/gallery/Imagen_5_web.jpg"></div>                        </li>
+                                            </div>
+                </div>
+            </div>
+            <div class="mouse-pos-list-btn no-select"></div>
+            <div class="mouse-pos-list-span no-select"><p>View</p></div>
+                                                            <div class="btn btn-hamburger">
+                <div class="btn-click magnetic" data-strength="50" data-strength-text="25">
+                    <div class="btn-fill"></div>
+                    <div class="btn-text">
+                        <div class="btn-bars"></div>
+                        <span class="btn-text-inner">Menu</span>
+                    </div>
+                </div>
+            </div>
+            <div class="overlay fixed-nav-back"></div>
+            <div class="fixed-nav theme-dark">
+                <div class="fixed-nav-rounded-div">
+                    <div class="rounded-div-wrap">
+                        <div class="rounded-div"></div>
+                    </div>
+                </div>
+                <div class="fixed-nav-inner">
+                    <div class="row nav-row">
+                        <h5>Navegación</h5>
+                        <div class="stripe"></div>
+                        <ul class="links-wrap">
+                            <li class="btn btn-link active">
+                                <a href="#home" class="btn-click magnetic js-section-link" data-strength="24" data-strength-text="12">
+                                <span class="btn-text">
+                                    <span class="btn-text-inner">Inicio</span>
+                                </span>
+                                </a>
+                            </li>
+                            <li class="btn btn-link">
+                                <a href="trayectoria.html" class="btn-click magnetic" data-strength="24" data-strength-text="12">
+                                <span class="btn-text">
+                                    <span class="btn-text-inner">Trayectoria</span>
+                                </span>
+                                </a>
+                            </li>
+                            <li class="btn btn-link">
+                                <a href="servicios.html" class="btn-click magnetic" data-strength="24" data-strength-text="12">
+                                <span class="btn-text">
+                                    <span class="btn-text-inner">Servicios</span>
+                                </span>
+                                </a>
+                            </li>
+                            <li class="btn btn-link">
+                                <a href="asesorias.html" class="btn-click magnetic" data-strength="24" data-strength-text="12">
+                                <span class="btn-text">
+                                    <span class="btn-text-inner">Asesorías</span>
+                                </span>
+                                </a>
+                            </li>
+                            <li class="btn btn-link">
+                                <a href="contacto.html" class="btn-click magnetic" data-strength="24" data-strength-text="12">
+                                <span class="btn-text">
+                                    <span class="btn-text-inner">Contacto</span>
+                                </span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="row social-row">
+                        <div class="stripe"></div>
+                        <div class="socials">
+                            <h5>Redes sociales</h5>
+                            <ul class="social-icons">
+                                <li class="btn btn-link btn-link-external">
+                                    <a href="https://www.instagram.com/andresbarrigag/" target="_blank" class="btn-click magnetic" data-strength="20" data-strength-text="10">
+                                        <span class="btn-text">
+                                            <span class="btn-text-inner" aria-label="Instagram">
+                                                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1.2"></circle></svg>
+                                            </span>
+                                        </span>
+                                    </a>
+                                </li>
+                                <li class="btn btn-link btn-link-external">
+                                    <a href="https://www.linkedin.com/in/andresbarrigag/" target="_blank" class="btn-click magnetic" data-strength="20" data-strength-text="10">
+                                        <span class="btn-text">
+                                            <span class="btn-text-inner" aria-label="LinkedIn">
+                                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9.5V18"></path><path d="M6.5 6.5v.1"></path><path d="M11 18v-8.5"></path><path d="M11 13.2c0-2.6 1.4-4 3.5-4 2 0 3 1.4 3 3.8v5"></path></svg>
+                                            </span>
+                                        </span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="main-wrap" data-scroll-container><header class="section home-header theme-dark" data-scroll-section>
+   <div class="home-hero-particles" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+   </div>
+   <div class="overlay personal-image no-select once-in" data-scroll data-scroll-speed="-3" data-scroll-position="top">
+      <img fetchpriority="high" decoding="async" src="assets/images/reference-dennis/gallery/Imagen_6_web.webp" alt="" width="1600" height="900">
+   </div>
+   <div class="nav-bar">
+    <div class="credits-top">
+        <div class="btn btn-link btn-left-top">
+            <a href="https://andresbarriga.com" class="btn-click magnetic" data-strength="20" data-strength-text="10">
+            <span class="btn-text">
+                <div class="credit"><span>©</span></div><div class="cbd"><span class="code-by">Adopción IA</span></div>
+            </span>
+            </a>
+        </div>
+        <div class="btn btn-link">
+            <a href="gem-hostinger-20260722T224451Z-1-001/gem-hostinger/index.html" class="btn-click magnetic" data-strength="20" data-strength-text="10">
+            <span class="btn-text">
+                <span class="btn-text-inner">GEM 2026</span>
+            </span>
+            </a>
+        </div>
+    </div>
+    <ul class="links-wrap">
+        <li class="btn btn-link">
+            <a href="trayectoria.html" class="btn-click magnetic" data-strength="20" data-strength-text="10">
+            <span class="btn-text">
+                <span class="btn-text-inner">Trayectoria</span>
+            </span>
+            </a>
+        </li>
+        <li class="btn btn-link">
+            <a href="servicios.html" class="btn-click magnetic" data-strength="20" data-strength-text="10">
+            <span class="btn-text">
+                <span class="btn-text-inner">Servicios</span>
+            </span>
+            </a>
+        </li>
+        <li class="btn btn-link">
+            <a href="asesorias.html" class="btn-click magnetic" data-strength="20" data-strength-text="10">
+            <span class="btn-text">
+                <span class="btn-text-inner">Asesorías</span>
+            </span>
+            </a>
+        </li>
+        <li class="btn btn-link">
+            <a href="contacto.html" class="btn-click magnetic" data-strength="20" data-strength-text="10">
+            <span class="btn-text">
+                <span class="btn-text-inner">Contacto</span>
+            </span>
+            </a>
+        </li>
+        <li class="btn btn-link btn-menu">
+            <div class="btn-click magnetic" data-strength="20" data-strength-text="10">
+                <div class="btn-text">
+                    <span class="btn-text-inner">Menu</span>
+                </div>
+            </div>
+        </li>
+    </ul>
+</div>   <div class="container once-in once-in-secondary">
+      <div class="row">
+         <div class="flex-col fade-in animate">
+            <div class="header- ove-h4" data-scroll data-scroll-speed="1"></div>
+            <h4><span>Consultor de Estrategia</span> e Innovación Digital.</h4>
+         </div>
+      </div>
+   </div>
+   <div class="big-name">
+      <div class="name-h1" data-scroll data-scroll-direction="horizontal" data-scroll-speed="1" data-scroll-position="top">
+         <div class="name-wrap">
+            <h1 class="no-select once-in once-in-secondary">Andrés Barriga Gonzaga<span class="spacer">•</span></h1>
+         </div>
+      </div>
+   </div>
+   <div class="white-block"></div>
+</header>
+<section class="section home-intro home-body-intro" data-scroll-section>
+   <div class="container medium">
+      <div class="row">
+         <div class="flex-col fade-in animate">
+            <h5 class="split-intro-title split-intro-title--highlight" data-split-lines="Desarrollo|AI Champions|en organizaciones">Desarrollo AI Champions en organizaciones</h5>
+            <p class="intro-lead fade-in animate">Profesionales capaces de detectar problemas, automatizar procesos, liderar innovación y desarrollar soluciones con inteligencia artificial desde su propia área de especialidad.</p>
+            <div class="intro-audience-grid">
+               <div class="intro-audience-item">
+                  <div class="intro-audience-icon" aria-hidden="true">
+                     <img src="assets/images/reference-dennis/gerentes_reference.webp" alt="" width="256" height="256" decoding="async" loading="lazy">
+                  </div>
+                  <h5>Para gerentes</h5>
+                  <p>Crear capacidad organizacional, reducir carga operativa y generar retorno medible.</p>
+               </div>
+               <div class="intro-audience-item">
+                  <div class="intro-audience-icon" aria-hidden="true">
+                     <img src="assets/images/reference-dennis/equipos_reference.webp" alt="" width="256" height="256" decoding="async" loading="lazy">
+                  </div>
+                  <h5>Para equipos</h5>
+                  <p>Volverse un talento clave usando IA para resolver problemas reales.</p>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+   <section class="reveal-section" id="reveal" data-ai-scroll-reveal aria-label="Experiencias de AI Champions">
+               <figure class="panel">
+                  <div class="media">
+                     <img loading="lazy" decoding="async" src="assets/images/carousel/biomar.webp" alt="Equipo de Biomar en una sesión de innovación con IA" width="1600" height="900">
+                  </div>
+                  <figcaption class="caption">
+                     <span class="num">01 / 05</span>
+                     <h3>Innovación aplicada con equipos</h3>
+                  </figcaption>
+               </figure>
+               <figure class="panel incoming">
+                  <div class="media">
+                     <img loading="lazy" decoding="async" src="assets/images/carousel/docencia_imagen.webp" alt="Andrés Barriga en actividad de docencia" width="1600" height="900">
+                  </div>
+                  <figcaption class="caption">
+                     <span class="num">02 / 05</span>
+                     <h3>Conocimiento que se convierte en acción</h3>
+                  </figcaption>
+               </figure>
+               <figure class="panel incoming">
+                  <div class="media">
+                     <img class="img-frame-faces" loading="lazy" decoding="async" src="assets/images/carousel/expoplaza.webp" alt="Conferencia y encuentro profesional en Expoplaza" width="1600" height="1200">
+                  </div>
+                  <figcaption class="caption">
+                     <span class="num">03 / 05</span>
+                     <h3>Ideas que conectan y movilizan</h3>
+                  </figcaption>
+               </figure>
+               <figure class="panel incoming">
+                  <div class="media">
+                     <img loading="lazy" decoding="async" src="assets/images/carousel/GEM.webp" alt="Participación en una experiencia relacionada con GEM" width="1280" height="854">
+                  </div>
+                  <figcaption class="caption">
+                     <span class="num">04 / 05</span>
+                     <h3>Emprendimiento con visión de futuro</h3>
+                  </figcaption>
+               </figure>
+               <figure class="panel incoming">
+                  <div class="media">
+                     <img class="img-frame-faces" loading="lazy" decoding="async" src="assets/images/carousel/record_guiness.webp" alt="Experiencia vinculada a un récord Guinness" width="1280" height="1280">
+                  </div>
+                  <figcaption class="caption">
+                     <span class="num">05 / 05</span>
+                     <h3>Impacto que trasciende fronteras</h3>
+                  </figcaption>
+               </figure>
+               <div class="progress" aria-hidden="true"></div>
+   </section>
+</section>
+<section class="section work-grid large-work-grid focus-accordion-section" data-scroll-section>
+   <div class="container">
+      <div class="grid-sub-title">
+         <div class="flex-col">
+            <h5>Transformación con IA</h5>
+         </div>
+      </div>
+      <ul class="work-items focus-accordion">
+         <li class="focus-accordion-item focus-accordion-item--enfoque visible">
+            <div class="stripe animate"></div>
+            <button class="row focus-accordion-trigger" type="button" aria-expanded="false">
+               <div class="flex-col">
+                  <h4><span>Enfoque</span></h4>
+               </div>
+               <div class="flex-col">
+                  <p>Adopción aplicada</p>
+               </div>
+            </button>
+            <div class="focus-accordion-panel">
+               <div class="focus-panel-inner">
+                  <div class="focus-panel-copy">
+                     <p class="no-blur">La IA genera <span class="focus-blue">verdadero valor</span> cuando las personas que conocen el negocio aprenden a detectar ineficiencias para diseñar y construir soluciones.</p>
+                  </div>
+                  <div class="focus-panel-grid">
+                     <article>
+                        <span class="focus-card-number">01</span>
+                        <h5>De dependencia operativa</h5>
+                        <strong>a capacidad organizacional</strong>
+                        <p class="no-blur"><span class="focus-note-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 19v-1.2c0-1.7-1.4-3.1-3.1-3.1H7.1C5.4 14.7 4 16.1 4 17.8V19"></path><circle cx="10" cy="8" r="3"></circle><path d="M20 19v-1.1c0-1.5-.9-2.7-2.3-3.1"></path><path d="M16.7 5.2a3 3 0 0 1 0 5.6"></path></svg></span><span>Equipos más autónomos,<br>menos dependencia.</span></p>
+                     </article>
+                     <article>
+                        <span class="focus-card-number">02</span>
+                        <h5>De tareas repetitivas</h5>
+                        <strong>a automatizaciones y soluciones</strong>
+                        <p class="no-blur"><span class="focus-note-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3z"></path></svg></span><span>Más valor generado,<br>menos tareas que no escalan.</span></p>
+                     </article>
+                  </div>
+               </div>
+            </div>
+         </li>
+
+         <li class="focus-accordion-item focus-accordion-item--method visible">
+            <div class="stripe animate"></div>
+            <button class="row focus-accordion-trigger" type="button" aria-expanded="false">
+               <div class="flex-col">
+                  <h4><span>El Método</span></h4>
+               </div>
+               <div class="flex-col">
+                  <p>IA champion</p>
+               </div>
+            </button>
+            <div class="focus-accordion-panel">
+               <div class="focus-panel-inner">
+                  <div class="focus-panel-copy">
+                     <p class="no-blur">Convertir problemas operativos en <span class="focus-blue">soluciones prácticas con IA.</span></p>
+                  </div>
+                  <ol class="focus-method-list">
+                     <li><span>01</span><strong>Detectar</strong><p>Identificar problemas, cuellos de botella y tareas repetitivas dentro de cada área.</p></li>
+                     <li><span>02</span><strong>Priorizar</strong><p>Seleccionar oportunidades de bajo riesgo y alto impacto para avanzar con claridad.</p></li>
+                     <li><span>03</span><strong>Diseñar</strong><p>Traducir el problema en una solución clara, útil y adoptable por el equipo.</p></li>
+                     <li><span>04</span><strong>Construir</strong><p>Desarrollar prototipos funcionales con IA, automatizaciones y asistentes internos.</p></li>
+                     <li><span>05</span><strong>Medir</strong><p>Estimar ahorro, productividad, reducción de errores y retorno de inversión.</p></li>
+                     <li><span>06</span><strong>Escalar</strong><p>Lograr que más áreas repliquen soluciones y construyan innovación continua.</p></li>
+                  </ol>
+               </div>
+            </div>
+         </li>
+
+         <li class="focus-accordion-item focus-accordion-item--quickwins visible">
+            <div class="stripe animate"></div>
+            <button class="row focus-accordion-trigger" type="button" aria-expanded="false">
+               <div class="flex-col">
+                  <h4><span>Quickwins</span></h4>
+               </div>
+               <div class="flex-col">
+                  <p>Problemas con valor</p>
+               </div>
+            </button>
+            <div class="focus-accordion-panel">
+               <div class="focus-panel-inner">
+                  <div class="focus-panel-copy">
+                     <p class="no-blur">Problemas que se convierten en valor</p>
+                     <p class="no-blur">Soluciones administrativas y operativas con IA para acelerar decisiones, reducir trabajo manual y crear sistemas internos más inteligentes.</p>
+                  </div>
+                  <ol class="focus-quickwins-list">
+                     <li>
+                        <span class="quickwin-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5h16v11H8.5L4 20.5v-15z"></path><path d="M8 10.5h.1"></path><path d="M12 10.5h.1"></path><path d="M16 10.5h.1"></path></svg></span>
+                        <span class="quickwin-number">01</span>
+                        <strong class="no-blur">Chatbots internos</strong>
+                        <p class="no-blur">Atención y soporte automatizado para equipos.</p>
+                        <em aria-hidden="true">→</em>
+                     </li>
+                     <li>
+                        <span class="quickwin-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5h8l4 4V20.5H6z"></path><path d="M14 3.5v4h4"></path><path d="M9 12h6"></path><path d="M9 15.5h6"></path></svg></span>
+                        <span class="quickwin-number">02</span>
+                        <strong class="no-blur">Reportes automáticos</strong>
+                        <p class="no-blur">Información lista y confiable para decidir más rápido.</p>
+                        <em aria-hidden="true">→</em>
+                     </li>
+                     <li>
+                        <span class="quickwin-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 18v-5"></path><path d="M12 18V7"></path><path d="M18 18v-9"></path><path d="M4 20h16"></path></svg></span>
+                        <span class="quickwin-number">03</span>
+                        <strong class="no-blur">Dashboards ejecutivos</strong>
+                        <p class="no-blur">Métricas claras y en tiempo real para mejor visibilidad.</p>
+                        <em aria-hidden="true">→</em>
+                     </li>
+                     <li>
+                        <span class="quickwin-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="8" width="12" height="9" rx="2"></rect><path d="M12 8V5"></path><path d="M9 5h6"></path><path d="M9.5 12h.1"></path><path d="M14.5 12h.1"></path><path d="M10 15h4"></path><path d="M4 12h2"></path><path d="M18 12h2"></path></svg></span>
+                        <span class="quickwin-number">04</span>
+                        <strong class="no-blur">RPAs operativos</strong>
+                        <p class="no-blur">Automatización de procesos repetitivos y de alto volumen.</p>
+                        <em aria-hidden="true">→</em>
+                     </li>
+                     <li>
+                        <span class="quickwin-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6z"></path><path d="M14 3.5v4h4"></path><circle cx="11" cy="14" r="2.5"></circle><path d="m13 16 2.2 2.2"></path></svg></span>
+                        <span class="quickwin-number">05</span>
+                        <strong class="no-blur">Asistentes documentales</strong>
+                        <p class="no-blur">Búsqueda inteligente y extracción de información en segundos.</p>
+                        <em aria-hidden="true">→</em>
+                     </li>
+                  </ol>
+               </div>
+            </div>
+         </li>
+         <div class="stripe last animate"></div>
+      </ul>
+   </div>
+</section>
+<section class="section services-section" id="servicios" data-scroll-section>
+   <div class="container">
+      <div class="services-heading">
+         <h2>Servicios</h2>
+         <div class="services-heading__meta">
+            <span aria-hidden="true"></span>
+            <p>Presencial in-house</p>
+         </div>
+      </div>
+      <div class="services-grid services-folder-grid">
+         <article class="service-card" id="servicio-alfabetizacion">
+            <span class="service-card__flip">
+               <span class="service-card__face service-card__face--back">
+                  <span class="service-card__media">
+                     <img src="assets/images/services/servicios_imagen_1.webp" alt="Sesión presencial de alfabetización en inteligencia artificial" loading="lazy" width="1280" height="1280" decoding="async">
+                  </span>
+                  <span class="service-card__top">
+                     <span class="service-card__title-wrap">
+                        <h3>Alfabetización</h3>
+                        <span class="service-card__eyebrow">Punto de partida</span>
+                     </span>
+                  </span>
+                  <ul class="service-card__features">
+                     <li>Casos aplicados a la realidad del equipo</li>
+                     <li>Hasta 15 personas</li>
+                  </ul>
+                  <a class="service-card__button" href="servicios.html?view=full&amp;v=20260722" data-full-page-services data-barba-prevent="self">Ver más</a>
+               </span>
+            </span>
+         </article>
+         <article class="service-card" id="servicio-curso-ejecutivo">
+            <span class="service-card__flip">
+               <span class="service-card__face service-card__face--back">
+                  <span class="service-card__media">
+                     <img src="assets/images/services/servicios_imagen_2.webp" alt="Equipo participante de un curso ejecutivo de inteligencia artificial" loading="lazy" width="960" height="1280" decoding="async">
+                  </span>
+                  <span class="service-card__top">
+                     <span class="service-card__title-wrap">
+                        <h3>Curso Ejecutivo</h3>
+                        <span class="service-card__eyebrow">Nivel ejecutivo</span>
+                     </span>
+                  </span>
+                  <ul class="service-card__features">
+                     <li>Dirección de herramientas</li>
+                     <li>Hasta 15 personas</li>
+                  </ul>
+                  <a class="service-card__button" href="servicios.html?view=full&amp;v=20260722" data-full-page-services data-barba-prevent="self">Ver más</a>
+               </span>
+            </span>
+         </article>
+         <article class="service-card" id="servicio-aceleracion">
+            <span class="service-card__flip">
+               <span class="service-card__face service-card__face--back">
+                  <span class="service-card__media">
+                     <img src="assets/images/services/servicios_imagen_3.webp" alt="Equipo en un programa de aceleración con inteligencia artificial" loading="lazy" width="1280" height="960" decoding="async">
+                  </span>
+                  <span class="service-card__top">
+                     <span class="service-card__title-wrap">
+                        <h3>Aceleración</h3>
+                        <span class="service-card__eyebrow">Alto impacto · ROI en 3 meses</span>
+                     </span>
+                  </span>
+                  <ul class="service-card__features">
+                     <li>Identificación y desarrollo de soluciones</li>
+                     <li>Hasta 10 personas</li>
+                  </ul>
+                  <a class="service-card__button" href="servicios.html?view=full&amp;v=20260722" data-full-page-services data-barba-prevent="self">Ver más</a>
+               </span>
+            </span>
+         </article>
+      </div>
+   </div>
+</section>
+                                <div class="footer-rounded-div" data-scroll-section>
+                    <div class="rounded-div-wrap">
+                        <div class="rounded-div"></div>
+                    </div>
+                </div>
+<div class="footer-wrap footer-footer-wrap theme-dark" data-scroll-section>
+    <footer
+        class="section footer" 
+        data-scroll 
+        data-scroll-speed="-4" 
+        data-scroll-position="bottom"
+    >
+                  <div class="container medium">
+                     <div class="row"><div class="flex-col"><h2><span>Colaboremos juntos</span></h2></div></div>
+                     <div class="row">
+                        <div class="flex-col">
+                           <div class="stripe"></div>
+                           <div class="btn-fixed">
+                              <div class="btn btn-round" data-scroll data-scroll-speed="-1" data-scroll-direction="horizontal" data-scroll-position="bottom" data-scroll-offset="-50%, 0">
+                                 <a href="contacto.html" class="btn-click magnetic" data-strength="100" data-strength-text="50">
+                                    <div class="btn-fill"></div>
+                                    <span class="btn-text"><span class="btn-text-inner">Contacto</span></span>
+                                 </a>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                     <div class="row">
+                        <div class="flex-col">
+                           <div class="btn btn-normal"><a href="mailto:consultoria@andresbarriga.com" class="btn-click magnetic" data-strength="25" data-strength-text="15"><div class="btn-fill"></div><span class="btn-text"><span class="btn-text-inner change">consultoria@andresbarriga.com</span></span></a></div>
+                        </div>
+                     </div>
+                  </div>
+<div class="container no-padding">
+            <div class="row bottom-footer">
+                <div class="flex-col">
+                    <div class="credits">
+                        <h5>Version</h5>
+                        <p>2026</p>
+                    </div>
+
+                    <div class="time">
+                        <h5>Local time</h5>
+                        <p>
+                            <span id="timeSpan">Quito, Ecuador</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex-col">
+                    <div class="socials">
+                        <h5>Redes sociales</h5>
+
+                        <ul class="social-icons">
+                            <li class="btn btn-link btn-link-external">
+                                <a 
+                                    href="https://www.instagram.com/andresbarrigag/" 
+                                    target="_blank" 
+                                    class="btn-click magnetic" 
+                                    data-strength="20" 
+                                    data-strength-text="10"
+                                >
+                                    <span class="btn-text">
+                                        <span class="btn-text-inner" aria-label="Instagram">
+                                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1.2"></circle></svg>
+                                        </span>
+                                    </span>
+                                </a>
+                            </li>
+
+                            <li class="btn btn-link btn-link-external">
+                                <a 
+                                    href="https://www.linkedin.com/in/andresbarrigag/" 
+                                    target="_blank" 
+                                    class="btn-click magnetic" 
+                                    data-strength="20" 
+                                    data-strength-text="10"
+                                >
+                                    <span class="btn-text">
+                                        <span class="btn-text-inner" aria-label="LinkedIn">
+                                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9.5V18"></path><path d="M6.5 6.5v.1"></path><path d="M11 18v-8.5"></path><path d="M11 13.2c0-2.6 1.4-4 3.5-4 2 0 3 1.4 3 3.8v5"></path></svg>
+                                        </span>
+                                    </span>
+                                </a>
+                            </li>
+                        </ul>
+
+                        <div class="stripe"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="overlay overlay-gradient"></div>
+</div>
+            </div>
+        </main>
+        <script defer src="assets/js/vendor/jquery-3.5.1.min.js?v=20261030T140000"></script>
+        <script defer src="assets/js/vendor/js.cookie.min.js?v=20261030T140000"></script>
+        <script defer src="assets/js/vendor/gsap.min.js?v=20261030T140000"></script> 
+        <script defer src="assets/js/vendor/ScrollTrigger.min.js?v=20261030T140000"></script>
+        <!-- <script src="https://cdn.jsdelivr.net/npm/@barba/core"></script> -->
+        <!-- <script src="https://cdn.jsdelivr.net/npm/@barba/core@2.9.7"></script> -->
+        <script defer src="assets/js/vendor/barba.core.min.js?v=20261030T140000"></script>
+        <script defer src="assets/js/vendor/lazyload.min.js?v=20261030T140000"></script>
+        
+        <script defer src="assets/js/vendor/locomotive-scroll.min.js?v=20261030T140000"></script>        <script defer src="assets/js/reference_index_new.js?v=20261030T140000"></script>
+        <script defer src="assets/js/premium_animations.js?v=20261030T160000"></script>    </body>
+</html>

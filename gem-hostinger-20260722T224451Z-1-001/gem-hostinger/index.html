@@ -1,0 +1,1734 @@
+<!doctype html>
+<!-- GEM Ecuador 2025 · build v3 · 2026-06-10 18:47 -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GEM Ecuador 2025 | Del impulso a la consolidación</title>
+  <meta name="description" content="Lectura interactiva del informe GEM Ecuador 2025.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy:#050d1a; --navy-2:#081c33; --navy-3:#0c2747;
+      --blue:#1f5ea8; --blue-bright:#3d8bdd; --sky:#9ed2ff;
+      --mint:#54e09d; --green:#2e8b66; --amber:#f6a43a;
+      --red:#d73b45; --red-soft:#ff6870;
+      --ink:#0a1320; --muted:#51637a; --line:#dbe4ee; --soft:#f4f8fc; --white:#ffffff;
+      --radius:14px; --radius-lg:22px;
+      --grad-accent:linear-gradient(90deg,#3d8bdd,#54e09d);
+      --grad-accent-v:linear-gradient(160deg,#3d8bdd,#54e09d);
+      --shadow-sm:0 4px 16px rgba(8,40,74,.06);
+      --shadow-md:0 14px 44px rgba(8,40,74,.09);
+      --shadow-lg:0 28px 90px rgba(8,40,74,.14);
+      --font-display:'Sora',ui-sans-serif,system-ui,sans-serif;
+      --font-body:'Inter',ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+      font-family:var(--font-body);
+      color:var(--ink); background:var(--white);
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      text-rendering:optimizeLegibility; font-feature-settings:"kern" 1;
+    }
+    *{box-sizing:border-box;} html{scroll-behavior:smooth;}
+    body{
+      margin:0;min-width:320px;
+      background:linear-gradient(rgba(31,94,168,.035) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(31,94,168,.035) 1px,transparent 1px),var(--white);
+      background-size:56px 56px;font-variant-numeric:tabular-nums;overflow-x:hidden;
+    }
+    body::before{content:"";position:fixed;inset:0;pointer-events:none;
+      background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,.88) 40%,rgba(255,255,255,.96));z-index:-1;}
+    a{color:inherit;text-decoration:none;} button,input{font:inherit;} img{display:block;max-width:100%;height:auto;}
+    :focus-visible{outline:2px solid var(--blue-bright);outline-offset:3px;border-radius:4px;}
+    ::selection{background:var(--blue);color:#fff;}
+    ::-webkit-scrollbar{width:11px;}
+    ::-webkit-scrollbar-track{background:#eef3f9;}
+    ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#1f5ea8,#0c2747);border-radius:8px;border:2px solid #eef3f9;}
+
+    h1,h2,h3,h4{margin:0;font-family:var(--font-display);color:var(--navy);line-height:1.04;letter-spacing:-.015em;}
+
+    /* ===== PROGRESO DE LECTURA (barra superior) ===== */
+    .read-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:120;background:transparent;pointer-events:none;}
+    .read-progress span{display:block;width:0%;height:100%;background:var(--grad-accent);
+      box-shadow:0 0 12px rgba(84,224,157,.55);transition:width .15s linear;}
+
+    /* ===== TOPBAR ADAPTATIVA ===== */
+    .topbar{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;gap:18px;
+      min-height:72px;padding:12px clamp(18px,4vw,54px);
+      background:transparent;border-bottom:1px solid transparent;
+      transition:background .35s ease,border-color .35s ease,backdrop-filter .35s ease,min-height .3s ease;}
+    .topbar.scrolled{min-height:64px;background:rgba(255,255,255,.86);
+      backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);
+      border-bottom:1px solid rgba(215,224,234,.85);}
+    .brand{display:inline-flex;align-items:center;gap:11px;font-weight:800;font-family:var(--font-display);
+      color:#fff;white-space:nowrap;transition:color .35s ease;font-size:15px;}
+    .topbar.scrolled .brand{color:var(--navy);}
+    .brand-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;
+      color:#fff;background:linear-gradient(145deg,#1f5ea8,#0c2747);font-size:12px;font-weight:800;
+      box-shadow:0 6px 18px rgba(31,94,168,.35),inset 0 1px 0 rgba(255,255,255,.18);}
+    .nav-links{margin-left:auto;display:flex;align-items:center;gap:2px;}
+    .nav-links a{position:relative;display:inline-flex;align-items:center;min-height:36px;padding:0 13px;
+      color:rgba(234,243,255,.82);font-size:12.5px;font-weight:700;letter-spacing:.01em;
+      transition:color .25s;white-space:nowrap;}
+    .topbar.scrolled .nav-links a{color:var(--muted);}
+    .nav-links a::after{content:"";position:absolute;left:13px;right:13px;bottom:4px;height:2px;
+      border-radius:2px;background:var(--grad-accent);transform:scaleX(0);transform-origin:left;
+      transition:transform .28s cubic-bezier(.2,.8,.2,1);}
+    .nav-links a:hover,.nav-links a.active{color:#fff;}
+    .topbar.scrolled .nav-links a:hover,.topbar.scrolled .nav-links a.active{color:var(--navy);}
+    .nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1);}
+    .nav-cta{margin-left:8px;display:inline-flex;align-items:center;min-height:38px;padding:0 16px;
+      border-radius:999px;font-size:12.5px;font-weight:800;color:var(--navy);
+      background:#fff;box-shadow:0 4px 16px rgba(5,13,26,.25);transition:transform .2s,box-shadow .2s;}
+    .topbar.scrolled .nav-cta{background:var(--navy);color:#fff;box-shadow:0 6px 18px rgba(5,13,26,.22);}
+    .nav-cta:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(5,13,26,.3);}
+
+    /* HAMBURGER */
+    .hamburger{display:none;margin-left:auto;flex-direction:column;justify-content:center;gap:5px;
+      width:44px;height:44px;padding:10px;border:1px solid rgba(255,255,255,.25);border-radius:12px;
+      background:rgba(255,255,255,.08);cursor:pointer;transition:border-color .3s,background .3s;}
+    .topbar.scrolled .hamburger{border-color:var(--line);background:#fff;}
+    .hamburger span{display:block;width:100%;height:2px;border-radius:2px;background:#fff;
+      transition:transform .25s ease,opacity .2s ease,background .3s;}
+    .topbar.scrolled .hamburger span{background:var(--navy);}
+    .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+    .hamburger.open span:nth-child(2){opacity:0;}
+    .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+    /* MOBILE NAV */
+    .mobile-nav{display:none;position:fixed;inset:0;z-index:99;padding:96px clamp(18px,5vw,54px) 32px;
+      background:rgba(5,13,26,.94);backdrop-filter:blur(26px) saturate(160%);
+      -webkit-backdrop-filter:blur(26px) saturate(160%);
+      flex-direction:column;gap:8px;overflow-y:auto;}
+    .mobile-nav.open{display:flex;animation:fadeIn .25s ease both;}
+    @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+    .mobile-nav a{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;
+      border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);color:#eaf3ff;
+      font-weight:700;font-size:16px;font-family:var(--font-display);
+      transition:background .2s,border-color .2s,transform .2s;}
+    .mobile-nav a:hover{background:rgba(255,255,255,.07);border-color:rgba(158,210,255,.4);transform:translateX(4px);}
+    .mobile-nav a i{font-style:normal;color:var(--mint);font-size:13px;opacity:.7;}
+
+    /* ===== HERO CINEMATOGRÁFICO ===== */
+    .hero{position:relative;min-height:100svh;overflow:hidden;display:grid;align-items:center;
+      padding:clamp(110px,14vh,150px) clamp(20px,5vw,72px) clamp(60px,9vh,90px);
+      background:radial-gradient(120% 90% at 80% -10%,#10325c 0%,#081c33 42%,#050d1a 100%);color:#eaf3ff;}
+    .hero-img{position:absolute;inset:0;z-index:0;
+      background:url("assets/img/hero.png") center right/cover no-repeat;
+      opacity:.34;mix-blend-mode:luminosity;
+      -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 40%,rgba(0,0,0,.95) 78%);
+      mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 40%,rgba(0,0,0,.95) 78%);
+      animation:heroDrift 26s ease-in-out infinite alternate;}
+    @keyframes heroDrift{from{transform:scale(1.04) translate3d(-10px,0,0);}to{transform:scale(1.08) translate3d(14px,-8px,0);}}
+    .hero-aurora{position:absolute;inset:-20%;z-index:0;pointer-events:none;filter:blur(70px);opacity:.55;
+      background:radial-gradient(34% 38% at 24% 30%,rgba(61,139,221,.4),transparent 70%),
+        radial-gradient(28% 30% at 72% 64%,rgba(84,224,157,.22),transparent 70%),
+        radial-gradient(26% 30% at 86% 22%,rgba(31,94,168,.45),transparent 70%);
+      animation:aurora 18s ease-in-out infinite alternate;}
+    @keyframes aurora{from{transform:rotate(-2deg) scale(1);}to{transform:rotate(3deg) scale(1.12);}}
+    #heroParticles{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none;}
+    .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;z-index:2;
+      background:linear-gradient(180deg,transparent,rgba(5,13,26,.85));pointer-events:none;}
+    .hero-grid{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,430px);
+      gap:clamp(28px,5vw,72px);align-items:center;max-width:1240px;width:100%;margin:0 auto;}
+    .hero-eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;
+      padding:8px 16px;border:1px solid rgba(158,210,255,.3);border-radius:999px;
+      background:rgba(158,210,255,.07);backdrop-filter:blur(8px);
+      color:var(--sky);font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;
+      opacity:0;animation:riseSoft .8s ease .1s forwards;}
+    .hero-eyebrow .pulse-dot{width:7px;height:7px;border-radius:50%;background:var(--mint);
+      box-shadow:0 0 0 0 rgba(84,224,157,.6);animation:pulseDot 2.2s ease-out infinite;}
+    @keyframes pulseDot{0%{box-shadow:0 0 0 0 rgba(84,224,157,.55);}70%{box-shadow:0 0 0 9px rgba(84,224,157,0);}100%{box-shadow:0 0 0 0 rgba(84,224,157,0);}}
+    @keyframes riseSoft{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+    .hero-title{font-size:clamp(42px,6.4vw,84px);font-weight:800;color:#fff;max-width:820px;}
+    .ht-line{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.04em;}
+    .ht-line .w{display:inline-block;transform:translateY(115%);opacity:0;
+      animation:wordUp .85s cubic-bezier(.16,.84,.28,1) forwards;animation-delay:calc(.22s + var(--i)*.075s);}
+    @keyframes wordUp{to{transform:translateY(0);opacity:1;}}
+    .ht-grad .w{background:var(--grad-accent);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    .hero-sub{max-width:560px;color:rgba(219,232,248,.82);font-size:clamp(16px,1.55vw,19px);
+      line-height:1.7;margin:22px 0 0;opacity:0;animation:riseSoft .8s ease .85s forwards;}
+    .hero-sub strong{color:#fff;font-weight:700;}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;
+      opacity:0;animation:riseSoft .8s ease 1s forwards;}
+
+    /* BOTONES */
+    .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:48px;gap:9px;
+      padding:0 24px;border-radius:999px;border:1px solid transparent;cursor:pointer;overflow:hidden;
+      font-weight:800;font-size:14.5px;font-family:var(--font-body);
+      transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease;}
+    .btn:hover{transform:translateY(-3px);}
+    .btn:active{transform:translateY(-1px) scale(.98);}
+    .btn .arr{display:inline-block;transition:transform .25s cubic-bezier(.2,.8,.2,1);}
+    .btn:hover .arr{transform:translateX(4px);}
+    .btn-primary{color:#06121f;background:var(--grad-accent);box-shadow:0 8px 28px rgba(61,139,221,.4);}
+    .btn-primary::after{content:"";position:absolute;top:0;bottom:0;left:-80%;width:50%;
+      background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);
+      transform:skewX(-20deg);transition:left .55s ease;}
+    .btn-primary:hover::after{left:130%;}
+    .btn-primary:hover{box-shadow:0 14px 38px rgba(84,224,157,.42);}
+    .btn-ghost{color:#eaf3ff;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.28);
+      backdrop-filter:blur(8px);}
+    .btn-ghost:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.5);}
+    .btn-ghost.on-light{color:var(--navy);background:rgba(255,255,255,.7);border-color:var(--line);}
+    .btn-ghost.on-light:hover{border-color:var(--blue);background:#fff;}
+
+    /* MÉTRICAS HERO */
+    .hero-metrics{display:grid;gap:12px;opacity:0;animation:riseSoft .9s ease 1.1s forwards;}
+    .metric-tile{position:relative;padding:20px 22px;border-radius:var(--radius-lg);
+      background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.13);
+      backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);
+      box-shadow:0 18px 50px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.12);
+      transition:border-color .25s,transform .25s,box-shadow .25s;will-change:transform;}
+    .metric-tile::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+      background:linear-gradient(135deg,rgba(158,210,255,.35),transparent 40%,transparent 60%,rgba(84,224,157,.3));
+      -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+      -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:0;transition:opacity .3s;}
+    .metric-tile:hover::before{opacity:1;}
+    .metric-tile:hover{border-color:rgba(158,210,255,.32);}
+    .metric-value{display:flex;align-items:baseline;gap:5px;color:#fff;font-family:var(--font-display);
+      font-size:clamp(34px,3.6vw,50px);font-weight:800;line-height:.95;letter-spacing:-.02em;}
+    .metric-value.grad{background:var(--grad-accent);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    .metric-value.danger{color:var(--red-soft);}
+    .metric-value small{font-size:.42em;color:rgba(219,232,248,.6);-webkit-text-fill-color:rgba(219,232,248,.6);}
+    .metric-label{margin-top:8px;font-weight:800;color:#fff;font-size:14px;}
+    .metric-note{margin-top:4px;color:rgba(219,232,248,.66);font-size:12.5px;line-height:1.45;}
+    .metric-badge{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:999px;
+      font-size:10.5px;font-weight:800;letter-spacing:.02em;}
+    .metric-badge.red{background:rgba(255,104,112,.14);color:#ff9aa0;border:1px solid rgba(255,104,112,.3);}
+    .metric-badge.dim{background:rgba(158,210,255,.1);color:rgba(190,220,250,.85);border:1px solid rgba(158,210,255,.22);}
+
+    /* SCROLL CUE */
+    .scroll-cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:4;
+      display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(219,232,248,.55);
+      font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.14em;
+      opacity:0;animation:riseSoft 1s ease 1.7s forwards;}
+    .scroll-cue .mouse{width:22px;height:34px;border:2px solid rgba(219,232,248,.4);border-radius:12px;position:relative;}
+    .scroll-cue .mouse::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:7px;margin-left:-1.5px;
+      border-radius:3px;background:var(--mint);animation:wheel 1.8s ease-in-out infinite;}
+    @keyframes wheel{0%{transform:translateY(0);opacity:1;}70%{transform:translateY(11px);opacity:0;}100%{opacity:0;}}
+
+    /* ===== MARQUEE DE CIFRAS ===== */
+    .marquee{position:relative;overflow:hidden;background:linear-gradient(90deg,#071a30,#0a2342 50%,#071a30);
+      border-block:1px solid rgba(158,210,255,.14);padding:15px 0;}
+    .marquee::before,.marquee::after{content:"";position:absolute;top:0;bottom:0;width:90px;z-index:2;pointer-events:none;}
+    .marquee::before{left:0;background:linear-gradient(90deg,#071a30,transparent);}
+    .marquee::after{right:0;background:linear-gradient(270deg,#071a30,transparent);}
+    .marquee-track{display:flex;width:max-content;animation:marquee 34s linear infinite;}
+    .marquee:hover .marquee-track{animation-play-state:paused;}
+    @keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+    .marquee-group{display:flex;align-items:center;gap:0;white-space:nowrap;}
+    .marquee-group span{display:inline-flex;align-items:center;gap:10px;padding:0 26px;
+      color:#bcd9f7;font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;}
+    .marquee-group b{color:var(--mint);font-weight:900;}
+    .marquee-group i{font-style:normal;color:rgba(158,210,255,.4);font-size:10px;}
+
+    /* STRIP CONTEXTO */
+    .context-strip{background:var(--soft);border-bottom:1px solid var(--line);
+      padding:22px clamp(20px,5vw,72px);text-align:center;}
+    .context-strip p{margin:0 auto;max-width:860px;color:var(--navy);font-size:clamp(15px,1.6vw,18px);
+      line-height:1.6;font-weight:600;}
+    .context-strip em{font-style:normal;background:var(--grad-accent);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800;}
+
+    /* ===== SECCIONES ===== */
+    section{position:relative;padding:clamp(72px,10vw,120px) clamp(20px,5vw,72px);}
+    .wrap{max-width:1200px;margin:0 auto;}
+    .section-head{max-width:780px;margin-bottom:46px;}
+    .section-head.center{margin-left:auto;margin-right:auto;text-align:center;}
+    .section-head h2{font-size:clamp(30px,4.4vw,56px);font-weight:800;line-height:1.06;}
+    .section-head h2 .accent{background:var(--grad-accent-v);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    .section-head p{color:var(--muted);font-size:clamp(15px,1.6vw,19px);line-height:1.7;margin:14px 0 0;}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:16px;color:var(--blue);
+      font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;}
+    .section-bridge{text-align:center;color:var(--muted);font-size:15.5px;font-style:italic;
+      margin-top:42px;line-height:1.65;}
+
+    /* FILTRO */
+    .story-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(300px,1.05fr);gap:36px;align-items:start;}
+    .story-list{display:grid;gap:13px;}
+    .story-step{position:relative;display:grid;grid-template-columns:58px minmax(0,1fr);gap:16px;padding:22px;
+      border:1px solid var(--line);border-radius:var(--radius-lg);background:rgba(255,255,255,.86);
+      box-shadow:var(--shadow-sm);overflow:hidden;
+      transition:border-color .25s,transform .25s,box-shadow .25s;}
+    .story-step::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+      background:var(--grad-accent-v);transform:scaleY(0);transform-origin:top;transition:transform .35s cubic-bezier(.2,.8,.2,1);}
+    .story-step:hover{border-color:rgba(61,139,221,.35);transform:translateX(6px);box-shadow:var(--shadow-md);}
+    .story-step:hover::before{transform:scaleY(1);}
+    .step-num{font-family:var(--font-display);font-size:26px;font-weight:800;line-height:1;padding-top:2px;
+      background:var(--grad-accent-v);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    .story-step h3{font-size:18px;font-weight:800;margin-bottom:6px;line-height:1.25;}
+    .story-step p{margin:0;color:var(--muted);line-height:1.6;font-size:14px;}
+    .step-stats{display:flex;flex-direction:column;gap:6px;margin-top:11px;}
+    .step-stat{display:inline-block;padding:5px 12px;border-radius:999px;
+      background:rgba(215,59,69,.07);border:1px solid rgba(215,59,69,.16);color:var(--red);font-size:12px;font-weight:800;align-self:flex-start;}
+    .step-stat.blue{background:rgba(31,94,168,.06);border-color:rgba(31,94,168,.16);color:var(--blue);}
+
+    /* RADAR */
+    .radar-panel{position:sticky;top:88px;align-self:start;max-height:calc(100vh - 108px);min-height:520px;
+      padding:26px;border-radius:var(--radius-lg);color:#fff;
+      background:linear-gradient(165deg,#0a2342 0%,#050d1a 80%);
+      border:1px solid rgba(158,210,255,.16);
+      box-shadow:0 30px 90px rgba(6,21,37,.3),inset 0 1px 0 rgba(255,255,255,.08);
+      overflow-x:hidden;overflow-y:auto;scrollbar-width:none;}
+    .radar-panel::-webkit-scrollbar{display:none;}
+    .radar-panel h3{color:#fff;font-size:21px;margin-bottom:14px;}
+    .radar-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+    .radar-tab{min-height:38px;padding:8px 10px;border:1px solid rgba(255,255,255,.14);border-radius:10px;
+      background:rgba(255,255,255,.05);color:#eaf3ff;font-size:12px;font-weight:800;cursor:pointer;
+      transition:border-color .2s,background .2s,transform .2s,box-shadow .2s;}
+    .radar-tab:hover{border-color:rgba(158,210,255,.5);background:rgba(255,255,255,.1);transform:translateY(-1px);}
+    .radar-tab.active{border-color:transparent;background:var(--grad-accent);color:#06121f;
+      box-shadow:0 6px 18px rgba(61,139,221,.35);}
+    #radarCanvas{width:100%;max-width:470px;aspect-ratio:1;display:block;margin:0 auto;}
+    .radar-canvas-wrap{position:relative;isolation:isolate;}
+    .radar-tooltip{position:absolute;z-index:4;left:50%;top:50%;width:min(250px,calc(100% - 20px));
+      padding:14px 16px;border:1px solid rgba(255,255,255,.26);border-radius:16px;
+      background:rgba(255,255,255,.12);backdrop-filter:blur(28px) saturate(180%);
+      -webkit-backdrop-filter:blur(28px) saturate(180%);color:#fff;
+      box-shadow:0 8px 32px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.2);
+      opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.95);transition:opacity .2s,transform .2s;}
+    .radar-tooltip.show{opacity:1;transform:translate(-50%,-50%) scale(1);}
+    .radar-tooltip strong{display:block;margin-bottom:5px;font-size:13px;font-weight:900;color:#fff;}
+    .radar-tooltip p{margin:0 0 8px;color:rgba(219,232,248,.85);font-size:12px;line-height:1.45;}
+    .radar-tooltip .tip-values{display:grid;gap:4px;font-size:12px;font-weight:800;}
+    .radar-tooltip .tip-values span{display:flex;justify-content:space-between;gap:8px;
+      border-top:1px solid rgba(255,255,255,.14);padding-top:4px;color:rgba(219,232,248,.9);}
+    .radar-caption{min-height:54px;color:#cfe1f6;line-height:1.55;font-size:13px;}
+    .radar-legend{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 11px;}
+    .radar-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;
+      border:1px solid rgba(255,255,255,.13);border-radius:999px;color:#f4f8ff;font-size:12px;font-weight:800;background:rgba(255,255,255,.05);}
+    .radar-dot{width:8px;height:8px;border-radius:50%;background:var(--dot);
+      box-shadow:0 0 0 3px color-mix(in srgb,var(--dot),transparent 72%);}
+    .radar-readout.compact{display:block;padding:10px 13px;border:1px solid rgba(255,255,255,.1);
+      border-radius:10px;background:rgba(255,255,255,.04);color:rgba(219,232,248,.88);font-size:12px;line-height:1.5;}
+    .radar-source{margin-top:10px;color:rgba(219,232,248,.55);font-size:11px;line-height:1.45;}
+
+    /* PERSONAS */
+    .people-section{background:transparent;}
+    .people-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;margin-top:38px;}
+    .people-matrix{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(6px,1.1vw,13px);
+      padding:clamp(18px,4vw,40px);border:1px solid var(--line);border-radius:var(--radius-lg);
+      background:linear-gradient(180deg,#fff,#f6faff);box-shadow:var(--shadow-md);}
+    .person{--dx:0px;--dy:0px;--s:.92;position:relative;display:grid;place-items:center;aspect-ratio:1;
+      transform:translate3d(var(--dx),var(--dy),0) scale(var(--s));
+      animation:personBreathe 3.8s ease-in-out infinite alternate;will-change:transform;}
+    .person::before{content:"";position:absolute;top:4%;width:38%;aspect-ratio:1;border-radius:50%;background:#d9e2ec;}
+    .person i{position:absolute;bottom:6%;width:68%;height:58%;border-radius:999px 999px 28% 28%;background:#d9e2ec;}
+    .person.tea::before,.person.tea i{background:#36c98a;box-shadow:0 0 14px rgba(84,224,157,.3);}
+    .person.ebo::before,.person.ebo i{background:var(--blue);box-shadow:0 0 14px rgba(31,94,168,.3);}
+    .person:nth-child(3n){animation-delay:-.7s;} .person:nth-child(5n){animation-delay:-1.3s;}
+    @keyframes personBreathe{from{opacity:.72;filter:saturate(.85);}to{opacity:1;filter:saturate(1.25) drop-shadow(0 6px 14px rgba(8,40,74,.12));}}
+    .people-legend{display:grid;gap:12px;}
+    .legend-card{padding:22px 24px;border:1px solid var(--line);border-radius:var(--radius-lg);
+      background:rgba(255,255,255,.92);box-shadow:var(--shadow-sm);
+      transition:transform .25s,box-shadow .25s,border-color .25s;}
+    .legend-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:rgba(61,139,221,.3);}
+    .legend-card strong{display:flex;align-items:center;gap:10px;color:var(--navy);
+      font-family:var(--font-display);font-size:38px;line-height:1;font-weight:800;}
+    .legend-card span{display:block;margin-top:8px;color:var(--muted);font-weight:600;line-height:1.45;font-size:14px;}
+    .legend-dot{width:16px;height:16px;border-radius:5px;background:#36c98a;flex-shrink:0;}
+    .legend-dot.ebo{background:var(--blue);}
+
+    /* GÉNERO + FRACASO */
+    .gender-compact{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px;}
+    .gcc{padding:18px 20px;border-radius:var(--radius-lg);border:1px solid var(--line);background:#fff;
+      transition:transform .25s,box-shadow .25s;}
+    .gcc:hover{transform:translateY(-3px);box-shadow:var(--shadow-sm);}
+    .gcc.pos{background:linear-gradient(135deg,rgba(46,139,102,.06),rgba(84,224,157,.04));border-color:rgba(46,139,102,.22);}
+    .gcc.warn{background:linear-gradient(135deg,rgba(200,134,33,.06),rgba(246,164,58,.04));border-color:rgba(200,134,33,.24);}
+    .gcc.full{grid-column:1/-1;background:linear-gradient(135deg,rgba(215,59,69,.05),rgba(255,104,112,.03));border-color:rgba(215,59,69,.2);}
+    .gcc-num{font-family:var(--font-display);font-size:28px;font-weight:800;color:var(--navy);line-height:1;margin-bottom:5px;}
+    .gcc-label{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:5px;display:block;}
+    .gcc p{margin:0;color:var(--muted);font-size:13px;line-height:1.5;}
+
+    /* FIGURAS */
+    .fig-frame{margin:30px 0 0;border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;
+      background:#fff;box-shadow:var(--shadow-md);transition:box-shadow .3s,transform .3s;}
+    .fig-frame:hover{box-shadow:var(--shadow-lg);transform:translateY(-3px);}
+    .fig-frame img{width:100%;height:auto;display:block;}
+    .fig-frame figcaption{padding:14px 20px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);line-height:1.55;}
+    .fig-frame figcaption strong{color:var(--navy);}
+
+    /* MOTIVACIONES */
+    .motiv-section{background:linear-gradient(180deg,var(--soft),#fff);border-top:1px solid var(--line);}
+    .motiv-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);gap:34px;align-items:start;}
+    .motiv-bars{display:grid;gap:16px;}
+    .motiv-row{display:grid;gap:7px;}
+    .motiv-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;}
+    .motiv-label-txt{font-weight:700;color:var(--ink);font-size:14px;}
+    .motiv-pct-txt{font-family:var(--font-display);font-weight:800;color:var(--navy);font-size:15px;white-space:nowrap;}
+    .motiv-track{height:12px;border-radius:999px;background:rgba(8,40,74,.07);overflow:hidden;}
+    .motiv-fill{display:block;height:100%;width:0%;border-radius:inherit;position:relative;
+      transition:width 1.3s cubic-bezier(.2,.8,.2,1);}
+    .motiv-fill::after{content:"";position:absolute;inset:0;border-radius:inherit;
+      background:linear-gradient(90deg,transparent 60%,rgba(255,255,255,.35));}
+    .motiv-type{display:inline-block;padding:3px 9px;border-radius:999px;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.03em;margin-right:5px;}
+    .motiv-type.necesidad{background:rgba(215,59,69,.1);color:var(--red);}
+    .motiv-type.oportunidad{background:rgba(31,94,168,.09);color:var(--blue);}
+    .motiv-compare-card{padding:24px;border:1px solid var(--line);border-radius:var(--radius-lg);
+      background:#fff;box-shadow:var(--shadow-md);}
+    .motiv-compare-card h3{font-size:17px;font-weight:800;margin-bottom:9px;line-height:1.3;}
+    .motiv-compare-card > p{margin:0 0 15px;color:var(--muted);line-height:1.6;font-size:14px;}
+    .delta-grid{display:grid;gap:0;}
+    .delta-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:13px;}
+    .delta-row:first-child{border-top:none;}
+    .delta-row span:first-child{color:var(--ink);font-weight:700;}
+    .delta-val{font-weight:900;font-size:12px;padding:3px 9px;border-radius:999px;}
+    .delta-val.neg{background:rgba(215,59,69,.08);color:var(--red);}
+    .delta-val.pos{background:rgba(46,139,102,.09);color:var(--green);}
+    .motiv-source{margin-top:12px;color:var(--muted);font-size:12px;}
+
+    /* BRECHAS */
+    .bars-section{overflow:hidden;padding:0;}
+    .bars-dark{position:relative;background:radial-gradient(90% 100% at 20% 0%,#0a2342 0%,#050d1a 70%);
+      color:#fff;padding:clamp(72px,10vw,120px) clamp(20px,5vw,72px) clamp(48px,5vw,76px);}
+    .bars-dark::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+      background:radial-gradient(40% 36% at 82% 20%,rgba(61,139,221,.16),transparent 70%);}
+    .bars-light{background:var(--white);padding:clamp(40px,4vw,64px) clamp(20px,5vw,72px) clamp(72px,10vw,120px);}
+    .bar-grid{position:relative;display:grid;grid-template-columns:minmax(0,.88fr) minmax(300px,1.12fr);gap:36px;align-items:start;}
+    .callout-dark{padding:28px;border:1px solid rgba(158,210,255,.16);border-radius:var(--radius-lg);
+      background:rgba(255,255,255,.04);backdrop-filter:blur(10px);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.07);}
+    .callout-dark .eyebrow{color:var(--sky);}
+    .giant-number{color:#fff;font-family:var(--font-display);font-size:clamp(56px,8vw,104px);line-height:.9;font-weight:800;letter-spacing:-.02em;}
+    .giant-sub{color:var(--sky);font-size:16px;font-weight:800;margin-top:6px;}
+    .callout-dark > p{color:#cfe1f6;line-height:1.7;margin:12px 0 0;font-size:15px;}
+    .ebo-history{margin-top:20px;display:grid;gap:9px;}
+    .ebo-year-row{display:grid;gap:5px;}
+    .ebo-year-top{display:flex;justify-content:space-between;color:rgba(219,232,248,.88);font-size:12px;font-weight:800;}
+    .ebo-year-track{height:10px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;}
+    .ebo-year-fill{display:block;height:100%;border-radius:inherit;transition:width 1.3s cubic-bezier(.2,.8,.2,1);}
+    .ebo-drop-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;
+      background:rgba(255,104,112,.14);border:1px solid rgba(255,104,112,.3);color:#ff9aa0;font-size:12px;font-weight:900;margin-top:8px;}
+    .progress-list{display:grid;gap:18px;}
+    .progress-row{display:grid;gap:7px;}
+    .progress-top{display:flex;justify-content:space-between;gap:14px;color:#eaf3ff;font-weight:700;font-size:14.5px;}
+    .progress-top small{color:#9fb4cc;font-weight:800;font-size:12.5px;font-family:var(--font-display);}
+    .progress-track{height:14px;border-radius:999px;background:rgba(255,255,255,.09);overflow:hidden;position:relative;}
+    .progress-fill{display:block;height:100%;width:0%;border-radius:inherit;
+      background:var(--grad-accent);transition:width 1.4s cubic-bezier(.2,.8,.2,1);position:relative;z-index:1;}
+    .progress-fill.red{background:linear-gradient(90deg,#ff6870,#f6a43a);}
+    .progress-fill.amber{background:linear-gradient(90deg,#f6a43a,#ffd166);}
+    .progress-fill::after{content:"";position:absolute;inset:0;border-radius:inherit;
+      background:linear-gradient(180deg,rgba(255,255,255,.28),transparent 55%);}
+    .progress-ref-wrap{position:absolute;top:0;bottom:0;z-index:2;pointer-events:none;}
+    .progress-ref-line{width:2px;height:100%;background:rgba(255,255,255,.55);}
+    .progress-ref-label{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);
+      font-size:11px;font-weight:900;color:rgba(219,232,248,.7);white-space:nowrap;}
+    .insec-note{margin-top:18px;padding:14px 16px;border:1px solid rgba(255,166,72,.28);
+      border-radius:var(--radius);background:rgba(255,166,72,.06);color:rgba(255,196,126,.92);font-size:13px;line-height:1.6;}
+    .insec-note strong{color:#ffd166;}
+    .evidence-lead{text-align:center;font-size:12px;font-weight:900;text-transform:uppercase;
+      letter-spacing:.1em;color:var(--muted);margin-bottom:26px;}
+    .evidence-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+    .evidence-card{padding:16px;border:1px solid var(--line);border-radius:var(--radius-lg);background:#fff;
+      box-shadow:var(--shadow-sm);transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s;will-change:transform;}
+    .evidence-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:rgba(61,139,221,.3);}
+    .evidence-card img{width:100%;height:150px;object-fit:cover;background:var(--soft);
+      border:1px solid #edf2f7;border-radius:var(--radius);cursor:zoom-in;
+      transition:transform .25s ease,box-shadow .25s ease;}
+    .evidence-card img:hover{transform:scale(1.035);box-shadow:0 10px 28px rgba(31,94,168,.2);}
+    .evidence-card h3{font-size:16px;margin:14px 0 6px;font-weight:800;}
+    .evidence-card p{margin:0;color:var(--muted);line-height:1.55;font-size:13px;}
+
+    /* LIGHTBOX */
+    .lg-overlay{position:fixed;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;
+      background:rgba(5,13,26,.6);backdrop-filter:blur(24px) saturate(160%);
+      -webkit-backdrop-filter:blur(24px) saturate(160%);
+      opacity:0;pointer-events:none;transition:opacity .28s ease;}
+    .lg-overlay.open{opacity:1;pointer-events:all;}
+    .lg-panel{position:relative;max-width:min(92vw,1040px);max-height:88vh;
+      border-radius:22px;overflow:hidden;
+      background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.4);
+      box-shadow:0 36px 90px rgba(5,13,26,.4),inset 0 1px 0 rgba(255,255,255,.5);
+      backdrop-filter:blur(40px) saturate(180%);-webkit-backdrop-filter:blur(40px) saturate(180%);
+      transform:scale(.93) translateY(12px);transition:transform .3s cubic-bezier(.2,.8,.2,1);}
+    .lg-overlay.open .lg-panel{transform:scale(1) translateY(0);}
+    .lg-panel img{display:block;width:100%;max-height:80vh;object-fit:contain;border-radius:16px;}
+    .lg-close{position:absolute;top:12px;right:14px;width:34px;height:34px;border-radius:50%;
+      display:grid;place-items:center;cursor:pointer;font-size:18px;font-weight:900;
+      background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);
+      color:#fff;transition:background .18s,transform .18s;}
+    .lg-close:hover{background:rgba(255,255,255,.36);transform:rotate(90deg);}
+    .lg-hint{position:absolute;bottom:12px;left:0;right:0;text-align:center;
+      font-size:11px;font-weight:800;color:rgba(255,255,255,.6);
+      text-transform:uppercase;letter-spacing:.08em;pointer-events:none;}
+
+    /* MUNDO */
+    .world-section{background:radial-gradient(circle at 78% 18%,rgba(31,94,168,.12),transparent 30rem),
+      linear-gradient(180deg,#fff 0%,var(--soft) 100%);
+      border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;}
+    .world-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(300px,1.08fr);
+      gap:clamp(24px,5vw,64px);align-items:center;}
+    .world-copy h2{font-size:clamp(32px,4.4vw,58px);font-weight:800;margin-bottom:18px;}
+    .world-copy p{color:var(--muted);font-size:clamp(15px,1.6vw,18px);line-height:1.7;}
+    .world-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px;}
+    .world-stat{padding:16px;border:1px solid var(--line);border-radius:var(--radius-lg);
+      background:rgba(255,255,255,.85);box-shadow:var(--shadow-sm);transition:transform .25s,box-shadow .25s;}
+    .world-stat:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);}
+    .world-stat strong{display:block;color:var(--navy);font-family:var(--font-display);font-size:26px;line-height:1;font-weight:800;margin-bottom:8px;}
+    .world-stat span{color:var(--muted);font-size:12px;line-height:1.4;font-weight:700;}
+    .world-ranking{display:grid;gap:9px;margin-top:14px;}
+    .rank-card{display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:12px;
+      padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius);
+      background:rgba(255,255,255,.9);box-shadow:var(--shadow-sm);
+      transition:border-color .22s,box-shadow .22s,transform .22s;}
+    .rank-card:hover{border-color:rgba(61,139,221,.32);box-shadow:var(--shadow-md);transform:translateX(4px);}
+    .rank-pos{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;
+      color:#fff;background:var(--blue);font-weight:900;font-size:12px;}
+    .rank-card.is-ec{border-color:rgba(84,224,157,.5);background:linear-gradient(135deg,rgba(84,224,157,.07),rgba(61,139,221,.05));}
+    .rank-card.is-ec .rank-pos{background:var(--grad-accent-v);color:#06121f;}
+    .rank-card:first-child .rank-pos{background:var(--navy);}
+    .rank-country{color:var(--navy);font-weight:800;line-height:1.1;font-size:14px;}
+    .rank-note{color:var(--muted);font-size:11px;font-weight:700;margin-top:2px;}
+    .rank-tea{color:var(--blue);font-family:var(--font-display);font-size:19px;font-weight:800;white-space:nowrap;}
+    .sustain-strip{margin-top:20px;padding:15px 18px;border:1px solid rgba(46,139,102,.24);
+      border-radius:var(--radius-lg);background:rgba(46,139,102,.05);display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+    .sustain-score{font-family:var(--font-display);font-size:32px;font-weight:800;color:var(--green);line-height:1;}
+    .sustain-score small{font-size:.42em;color:var(--muted);}
+    .sustain-text p{margin:0;color:var(--muted);font-size:13px;line-height:1.5;}
+    .sustain-text strong{color:var(--navy);}
+
+    /* GLOBO */
+    .globe-shell{position:relative;display:grid;place-items:center;min-height:520px;
+      border:1px solid rgba(158,210,255,.18);border-radius:var(--radius-lg);
+      background:radial-gradient(95% 95% at 50% 0%,#0c2747 0%,#050d1a 75%);
+      box-shadow:0 28px 90px rgba(6,21,37,.26),inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden;}
+    .globe-shell::before{content:"";position:absolute;inset:-20%;
+      background:radial-gradient(circle at 50% 48%,rgba(31,94,168,.3),transparent 34%),
+        radial-gradient(circle at 78% 18%,rgba(84,224,157,.1),transparent 22%);pointer-events:none;}
+    #globeCanvas{position:relative;z-index:1;width:min(100%,460px);aspect-ratio:1;display:block;border-radius:50%;cursor:crosshair;}
+    .globe-caption{position:absolute;left:18px;right:18px;bottom:16px;z-index:2;
+      display:flex;justify-content:space-between;gap:14px;
+      color:rgba(234,243,255,.65);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;}
+    #globeCountryTip{position:absolute;z-index:5;padding:10px 14px;
+      border:1px solid rgba(255,255,255,.22);border-radius:12px;
+      background:rgba(5,13,26,.92);backdrop-filter:blur(14px);color:#eaf3ff;font-size:13px;
+      pointer-events:none;opacity:0;transition:opacity .15s;white-space:nowrap;
+      box-shadow:0 10px 30px rgba(0,0,0,.4);}
+    #globeCountryTip.show{opacity:1;}
+    #globeCountryTip strong{display:block;font-size:13px;font-weight:900;margin-bottom:3px;}
+    #globeCountryTip span{font-size:11px;color:var(--sky);}
+
+    /* DECISIONES */
+    .sim-counter{font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.07em;
+      color:var(--muted);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+    .sim-counter-pips{display:flex;gap:6px;}
+    .sim-pip{width:9px;height:9px;border-radius:50%;background:var(--line);transition:background .25s,transform .25s;}
+    .sim-pip.filled{background:var(--mint);transform:scale(1.2);box-shadow:0 0 8px rgba(84,224,157,.5);}
+    .sim-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;}
+    .sim-card{position:relative;text-align:left;min-height:152px;padding:22px 24px;
+      border:1px solid var(--line);border-radius:var(--radius-lg);background:#fff;
+      box-shadow:var(--shadow-sm);cursor:pointer;overflow:hidden;will-change:transform;
+      transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s;}
+    .sim-card::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;
+      background:linear-gradient(135deg,rgba(61,139,221,.06),rgba(84,224,157,.05));transition:opacity .3s;}
+    .sim-card:hover::before,.sim-card.selected::before{opacity:1;}
+    .sim-card:hover,.sim-card.selected{transform:translateY(-5px);border-color:rgba(61,139,221,.45);
+      box-shadow:0 22px 56px rgba(31,94,168,.16);}
+    .sim-card.seen{border-color:rgba(46,139,102,.4);}
+    .sim-card.seen::after{content:"✓";position:absolute;top:13px;right:16px;
+      width:22px;height:22px;display:grid;place-items:center;border-radius:50%;
+      font-size:12px;font-weight:900;color:#06121f;background:var(--mint);}
+    .sim-card b{color:var(--blue);text-transform:uppercase;font-size:11px;font-weight:900;letter-spacing:.06em;}
+    .sim-card h3{margin:8px 0 6px;font-size:21px;font-weight:800;position:relative;}
+    .sim-card p{margin:0;color:var(--muted);line-height:1.55;font-size:14px;position:relative;}
+    .verdict{display:none;margin-top:18px;padding:24px;border:1px solid rgba(31,94,168,.2);
+      border-radius:var(--radius-lg);background:linear-gradient(135deg,var(--soft),#fff);box-shadow:var(--shadow-sm);}
+    .verdict.show{display:block;animation:riseIn .32s cubic-bezier(.2,.8,.2,1) both;}
+    .verdict h4{color:var(--navy);font-size:17px;font-weight:800;margin:0 0 10px;}
+    .verdict p{margin:0 0 8px;color:var(--muted);font-size:14px;line-height:1.65;}
+    .verdict p:last-child{margin-bottom:0;}
+    .verdict-stat{display:inline-block;padding:4px 10px;border-radius:999px;
+      background:rgba(31,94,168,.08);color:var(--blue);font-size:12px;font-weight:900;margin:0 4px 4px 0;}
+    .verdict-stat.red{background:rgba(215,59,69,.08);color:var(--red);}
+    @keyframes riseIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+    /* CIERRE — FINAL CINEMATOGRÁFICO */
+    .cierre-section{position:relative;overflow:hidden;color:#eaf3ff;
+      background:radial-gradient(110% 90% at 50% -10%,#0c2747 0%,#081c33 45%,#050d1a 100%);}
+    .cierre-section::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+      background:radial-gradient(36% 30% at 18% 22%,rgba(61,139,221,.18),transparent 70%),
+        radial-gradient(30% 26% at 84% 70%,rgba(84,224,157,.1),transparent 70%);}
+    .cierre-section .section-head h2{color:#fff;}
+    .cierre-section .section-head p{color:rgba(219,232,248,.7);}
+    .cierre-section .eyebrow{color:var(--mint);}
+    .cierre-list{position:relative;display:grid;gap:13px;margin-top:30px;}
+    .cierre-item{display:grid;grid-template-columns:36px minmax(0,1fr);gap:16px;align-items:start;
+      padding:18px 20px;border:1px solid rgba(158,210,255,.14);border-radius:var(--radius-lg);
+      background:rgba(255,255,255,.045);backdrop-filter:blur(10px);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+      transition:border-color .25s,background .25s,transform .25s;}
+    .cierre-item:hover{border-color:rgba(84,224,157,.4);background:rgba(255,255,255,.07);transform:translateX(6px);}
+    .cierre-num{font-family:var(--font-display);font-size:22px;font-weight:800;line-height:1;
+      background:var(--grad-accent-v);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    .cierre-item p{margin:0;color:rgba(219,232,248,.78);font-size:15px;line-height:1.65;}
+    .cierre-item strong{color:#fff;}
+    .cierre-section .section-bridge{color:rgba(219,232,248,.65);position:relative;}
+    .cierre-actions{position:relative;display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;justify-content:center;}
+
+    /* QUIZ */
+    .quiz-section{background:linear-gradient(180deg,var(--soft),#fff);border-top:1px solid var(--line);}
+    .quiz-box{max-width:860px;margin:0 auto;padding:30px;border:1px solid var(--line);
+      border-radius:var(--radius-lg);background:#fff;box-shadow:var(--shadow-lg);}
+    .quiz-progress{height:7px;border-radius:999px;background:#e9eef5;overflow:hidden;margin-bottom:22px;}
+    .quiz-progress span{display:block;height:100%;width:0%;border-radius:inherit;
+      background:var(--grad-accent);transition:width .32s cubic-bezier(.2,.8,.2,1);}
+    .quiz-counter{color:var(--blue);font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.07em;margin-bottom:9px;}
+    .quiz-question{color:var(--navy);font-family:var(--font-display);font-size:clamp(18px,2.8vw,27px);line-height:1.28;font-weight:800;margin-bottom:18px;}
+    .quiz-step{animation:riseIn .3s cubic-bezier(.2,.8,.2,1) both;}
+    .quiz-options{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+    .quiz-option{min-height:52px;padding:12px 16px;text-align:left;border:1px solid var(--line);
+      border-radius:var(--radius);background:#fff;color:#203448;cursor:pointer;
+      transition:background .2s,border-color .2s,transform .2s;font-size:14px;line-height:1.45;}
+    .quiz-option:hover:not(:disabled){border-color:var(--blue-bright);background:#f2f7ff;transform:translateY(-2px);}
+    .quiz-option.correct{border-color:rgba(46,139,102,.7);background:rgba(46,139,102,.1);color:var(--navy);}
+    .quiz-option.wrong{border-color:rgba(215,59,69,.6);background:rgba(215,59,69,.07);color:#7a2930;animation:shake .35s ease;}
+    @keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-5px);}75%{transform:translateX(5px);}}
+    .quiz-option:disabled{cursor:default;}
+    .quiz-feedback{margin-top:12px;padding:12px 15px;border-radius:var(--radius);font-size:13px;line-height:1.6;display:none;}
+    .quiz-feedback.show{display:block;animation:riseIn .28s ease both;}
+    .quiz-feedback.correct-fb{background:rgba(46,139,102,.08);color:#1a6b4a;border:1px solid rgba(46,139,102,.2);}
+    .quiz-feedback.wrong-fb{background:rgba(215,59,69,.05);color:#842028;border:1px solid rgba(215,59,69,.18);}
+    .quiz-result{display:none;text-align:center;padding:30px;}
+    .quiz-result.show{display:block;animation:riseIn .4s ease both;}
+    .quiz-score{color:var(--navy);font-family:var(--font-display);font-size:72px;line-height:1;font-weight:800;
+      background:var(--grad-accent-v);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    .quiz-msg{color:var(--muted);line-height:1.7;max-width:560px;margin:13px auto 22px;}
+
+    /* PERSONA TOOLTIP */
+    #personTip{position:fixed;z-index:200;padding:13px 16px;border-radius:16px;
+      background:rgba(255,255,255,.2);backdrop-filter:blur(28px) saturate(180%);
+      -webkit-backdrop-filter:blur(28px) saturate(180%);
+      border:1px solid rgba(255,255,255,.55);
+      box-shadow:0 10px 36px rgba(8,40,74,.15),inset 0 1px 0 rgba(255,255,255,.65);
+      pointer-events:none;opacity:0;transition:opacity .15s;min-width:150px;max-width:190px;}
+    #personTip.show{opacity:1;}
+    #personTip .pt-title{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:900;
+      text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:5px;}
+    #personTip .pt-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+    #personTip .pt-stat{font-family:var(--font-display);font-size:24px;font-weight:800;color:var(--navy);line-height:1;margin-bottom:4px;}
+    #personTip .pt-desc{font-size:12px;color:var(--muted);line-height:1.45;}
+
+    /* FOOTER */
+    .footer{padding:40px clamp(20px,5vw,72px) 32px;color:var(--muted);
+      background:var(--white);font-size:13px;line-height:1.65;border-top:1px solid var(--line);}
+    .footer strong{color:var(--navy);}
+    .footer .src-link{color:var(--blue);font-weight:700;border-bottom:1px solid rgba(31,94,168,.3);
+      transition:color .2s,border-color .2s;}
+    .footer .src-link:hover{color:var(--navy);border-color:var(--navy);}
+    .logos{display:flex;flex-wrap:wrap;align-items:center;gap:28px;margin-top:24px;
+      padding-top:24px;border-top:3px solid var(--blue);}
+    .logos a{display:inline-flex;opacity:.92;transition:transform .22s,opacity .22s;}
+    .logos a:hover{transform:translateY(-3px);opacity:1;}
+    .logos img{max-height:36px;width:auto;object-fit:contain;}
+
+    /* BACK TO TOP */
+    .to-top{position:fixed;right:22px;bottom:22px;z-index:90;width:48px;height:48px;border-radius:50%;
+      display:grid;place-items:center;cursor:pointer;border:1px solid rgba(158,210,255,.3);
+      background:rgba(8,28,51,.85);backdrop-filter:blur(14px);color:var(--sky);font-size:18px;
+      box-shadow:0 12px 34px rgba(5,13,26,.35);
+      opacity:0;pointer-events:none;transform:translateY(14px);
+      transition:opacity .3s,transform .3s,background .25s;}
+    .to-top.show{opacity:1;pointer-events:all;transform:translateY(0);}
+    .to-top:hover{background:var(--navy-3);transform:translateY(-3px);}
+
+    /* REVEAL */
+    .reveal{opacity:0;transform:translateY(22px);filter:blur(5px);will-change:opacity,transform,filter;
+      transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1),filter .75s ease;
+      transition-delay:var(--rd,0s);}
+    .reveal.in{opacity:1;transform:translateY(0);filter:blur(0);}
+
+    /* RESPONSIVE */
+    @media(max-width:980px){
+      .nav-links,.nav-cta{display:none;} .hamburger{display:flex;}
+      .hero{min-height:auto;padding-top:110px;}
+      .hero-grid,.story-grid,.people-layout,.bar-grid,.world-grid{grid-template-columns:1fr;}
+      .radar-panel{position:relative;top:0;max-height:none;}
+      .evidence-grid,.sim-grid,.gender-compact,.motiv-layout{grid-template-columns:1fr 1fr;}
+      .globe-shell{min-height:440px;}
+      .scroll-cue{display:none;}
+    }
+    @media(max-width:680px){
+      .topbar{min-height:64px;} .brand span:last-child{display:none;}
+      .hero{padding-top:100px;}
+      .hero-title{font-size:clamp(36px,11vw,48px);}
+      .hero-sub{font-size:15px;line-height:1.6;}
+      .hero-grid{gap:24px;}
+      .hero-actions{margin-top:20px;}
+      .hero-metrics{grid-template-columns:1fr 1fr;gap:9px;}
+      .metric-tile{padding:15px 16px;}
+      .metric-value{font-size:32px;}
+      .metric-note{font-size:11.5px;}
+      .metric-badge{font-size:10px;line-height:1.35;}
+      .hero-metrics .metric-tile:nth-child(3){grid-column:1/-1;}
+      .evidence-grid,.sim-grid,.quiz-options,.gender-compact,.motiv-layout{grid-template-columns:1fr;}
+      .story-step{grid-template-columns:1fr;} .people-matrix{gap:5px;padding:13px;}
+      .legend-card strong{font-size:30px;} .world-stats{grid-template-columns:1fr;}
+      .globe-shell{min-height:360px;}
+      .globe-caption{position:relative;left:auto;right:auto;bottom:auto;width:100%;padding:0 16px 16px;flex-direction:column;text-align:center;}
+      .radar-controls{grid-template-columns:1fr;}
+      .marquee-group span{padding:0 18px;font-size:11.5px;}
+      .to-top{right:14px;bottom:14px;width:44px;height:44px;}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;
+        scroll-behavior:auto !important;transition-duration:.01ms !important;}
+      .person{transform:none;}
+      .ht-line .w{transform:none;opacity:1;animation:none;}
+      .hero-eyebrow,.hero-sub,.hero-actions,.hero-metrics,.scroll-cue{opacity:1;animation:none;}
+      .reveal{opacity:1;transform:none;filter:none;}
+      .marquee-track{animation:none;}
+    }
+  </style>
+</head>
+<body>
+  <div class="read-progress"><span id="readProgress"></span></div>
+
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#inicio"><span class="brand-mark">GEM</span><span>Ecuador 2025</span></a>
+    <nav class="nav-links" aria-label="Navegación">
+      <a href="#filtro">Diagnóstico</a>
+      <a href="#personas">Personas</a>
+      <a href="#motivaciones">Motivaciones</a>
+      <a href="#brechas">Brechas</a>
+      <a href="#mundo">Mundo</a>
+      <a href="#decisiones">Decisiones</a>
+      <a href="#cierre">Cierre</a>
+      <a href="#quiz">Quiz</a>
+    </nav>
+    <a class="nav-cta" href="https://uees.edu.ec/wp-content/uploads/2026/05/GEM-2025.pdf" target="_blank" rel="noopener">Informe PDF</a>
+    <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="#filtro">Diagnóstico <i>01</i></a>
+    <a href="#personas">100 personas <i>02</i></a>
+    <a href="#motivaciones">Por qué emprenden <i>03</i></a>
+    <a href="#brechas">Brechas del ecosistema <i>04</i></a>
+    <a href="#mundo">Ecuador en el mundo <i>05</i></a>
+    <a href="#decisiones">Palancas de acción <i>06</i></a>
+    <a href="#cierre">Lo que te llevas <i>07</i></a>
+    <a href="#quiz">Comprueba lo que aprendiste <i>08</i></a>
+  </nav>
+
+  <main>
+
+    <section class="hero" id="inicio">
+      <div class="hero-aurora" aria-hidden="true"></div>
+      <div class="hero-img" aria-hidden="true"></div>
+      <canvas id="heroParticles" aria-hidden="true"></canvas>
+      <div class="hero-grid">
+        <div>
+          <div class="hero-eyebrow"><span class="pulse-dot"></span>Informe GEM Ecuador 2025</div>
+          <h1 class="hero-title">
+            <span class="ht-line"><span class="w" style="--i:0">Ecuador</span> <span class="w" style="--i:1">emprende</span> <span class="w" style="--i:2">con</span> <span class="w" style="--i:3">fuerza.</span></span>
+            <span class="ht-line ht-grad"><span class="w" style="--i:4">El</span> <span class="w" style="--i:5">reto</span> <span class="w" style="--i:6">es</span> <span class="w" style="--i:7">consolidar.</span></span>
+          </h1>
+          <p class="hero-sub">El <strong>segundo país más emprendedor del mundo</strong> tiene una paradoja: cada año nacen miles de negocios, pero pocos sobreviven más de tres años.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#filtro">Explorar el diagnóstico <span class="arr">→</span></a>
+            <a class="btn btn-ghost" href="#cierre">Ver resumen</a>
+          </div>
+        </div>
+        <div class="hero-metrics">
+          <article class="metric-tile" data-tilt>
+            <div class="metric-value grad"><span data-count="29.63">0</span><small>%</small></div>
+            <div class="metric-label">TEA Ecuador 2025</div>
+            <div class="metric-note">2.º puesto mundial · 1.º en América Latina</div>
+            <span class="metric-badge dim">↓ era 33,37 % en 2024 · caída no necesariamente positiva</span>
+          </article>
+          <article class="metric-tile" data-tilt>
+            <div class="metric-value danger"><span data-count="6.52">0</span><small>%</small></div>
+            <div class="metric-label">EBO Ecuador 2025</div>
+            <div class="metric-note">Mínimo histórico: muchos negocios no pasan de la etapa temprana a la estabilidad.</div>
+            <span class="metric-badge red">↓ era 13,26 % en 2024</span>
+          </article>
+          <article class="metric-tile" data-tilt>
+            <div class="metric-value"><span data-count="4.5">0</span><small>×</small></div>
+            <div class="metric-label">Brecha de consolidación</div>
+            <div class="metric-note">Por cada negocio establecido hay 4,5 emprendimientos tempranos.</div>
+            <span class="metric-badge red">Brecha histórica: ratio crece cada año</span>
+          </article>
+        </div>
+      </div>
+      <div class="scroll-cue"><div class="mouse"></div>Desplázate</div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack">
+        <div class="marquee-group">
+          <span><b>TEA 29,63 %</b> 2.º mundial <i>✦</i></span>
+          <span><b>EBO 6,52 %</b> mínimo histórico <i>✦</i></span>
+          <span><b>91,5 %</b> emprende por necesidad <i>✦</i></span>
+          <span><b>50,6 %</b> no emprende por miedo al fracaso <i>✦</i></span>
+          <span><b>2,89/10</b> financiamiento · puesto 51/53 <i>✦</i></span>
+          <span><b>52,23 %</b> de la TEA son mujeres <i>✦</i></span>
+          <span><b>70 %</b> de la TEA opera sin RUC <i>✦</i></span>
+          <span><b>47,6 %</b> de la TEA usa o usará IA <i>✦</i></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="context-strip">
+      <p>En Ecuador, emprender no siempre significa detectar una oportunidad: muchas veces significa <em>no tener otra salida</em>.</p>
+    </div>
+
+    <section id="filtro">
+      <div class="wrap story-grid">
+        <div>
+          <div class="section-head">
+            <div class="eyebrow reveal">El diagnóstico</div>
+            <h2 class="reveal">La historia no termina cuando alguien <span class="accent">decide emprender</span>.</h2>
+            <p class="reveal">Cada paso revela un filtro que pocos negocios logran superar. El radar muestra qué tan preparado está el entorno para que un negocio sobreviva, crezca y se formalice.</p>
+          </div>
+          <div class="story-list">
+            <article class="story-step reveal" data-radar="intencion">
+              <div class="step-num">01</div>
+              <div>
+                <h3>La mayoría emprende por necesidad</h3>
+                <p>El mercado laboral empuja a emprender, no la vocación.</p>
+                <div class="step-stats">
+                  <span class="step-stat">91,5 % de la TEA emprende porque los empleos son escasos</span>
+                </div>
+              </div>
+            </article>
+            <article class="story-step reveal" data-radar="paradoja">
+              <div class="step-num">02</div>
+              <div>
+                <h3>El EBO cayó a la mitad en un año</h3>
+                <p>Nunca antes tan pocos negocios habían llegado a la etapa establecida.</p>
+                <div class="step-stats">
+                  <span class="step-stat">EBO 2024: 13,26 % → 2025: 6,52 % (−51 %)</span>
+                </div>
+              </div>
+            </article>
+            <article class="story-step reveal" data-radar="financiamiento">
+              <div class="step-num">03</div>
+              <div>
+                <h3>El dinero para crecer no llega cuando más falta</h3>
+                <p>El ecosistema financiero es el cuello de botella más crítico.</p>
+                <div class="step-stats">
+                  <span class="step-stat blue">Financiamiento: 2,89/10 · puesto 51 de 53 países</span>
+                </div>
+              </div>
+            </article>
+            <article class="story-step reveal" data-radar="ia">
+              <div class="step-num">04</div>
+              <div>
+                <h3>La IA genera expectativa, pero faltan los cimientos</h3>
+                <p>La TEA quiere adoptar IA, pero le falta infraestructura digital base.</p>
+                <div class="step-stats">
+                  <span class="step-stat blue">47,6 % de la TEA usa o usará IA</span>
+                </div>
+              </div>
+            </article>
+            <article class="story-step reveal" data-radar="capacidades">
+              <div class="step-num">05</div>
+              <div>
+                <h3>Las capacidades no se desarrollan solas</h3>
+                <p>El talento calificado abandona el negocio cuando aparece un empleo formal. Quienes se quedan no tienen acceso a las condiciones para innovar. El desafío no es la voluntad, son las condiciones habilitadoras.</p>
+                <div class="step-stats">
+                  <span class="step-stat">76 % de la TEA sin productos nuevos</span>
+                  <span class="step-stat blue">Con educación superior: 4,8 % innova · sin instrucción: 0 %</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+        <aside class="radar-panel reveal">
+          <h3>Radar comparativo GEM</h3>
+          <div class="radar-canvas-wrap">
+            <canvas id="radarCanvas" width="560" height="560" aria-label="Radar comparativo GEM"></canvas>
+            <div class="radar-tooltip" id="radarTooltip" role="status" aria-live="polite"></div>
+          </div>
+          <div class="radar-legend" id="radarLegend"></div>
+          <p class="radar-caption" id="radarCaption">Compara Ecuador con el promedio regional y Chile.</p>
+          <div class="radar-readout" id="radarReadout"></div>
+          <div class="radar-controls" style="margin-top:12px;margin-bottom:0">
+            <button class="radar-tab active" type="button" data-radar-mode="neci">NECI</button>
+            <button class="radar-tab" type="button" data-radar-mode="digital">Digitalización</button>
+            <button class="radar-tab" type="button" data-radar-mode="iaBarreras">Barreras IA</button>
+            <button class="radar-tab" type="button" data-radar-mode="iaUsos">Usos IA</button>
+          </div>
+          <p class="radar-source" id="radarSource">Fuente: GEM Ecuador 2025 · GEM Global 2025/2026.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="people-section" id="personas">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow reveal">100 adultos ecuatorianos</div>
+          <h2 class="reveal">La brecha se entiende <span class="accent">en segundos</span>.</h2>
+          <p class="reveal">Cada silueta representa el 1 % de la población adulta. Mueve el cursor sobre la matriz.</p>
+        </div>
+        <div class="people-layout">
+          <div class="people-matrix reveal" id="peopleMatrix" aria-hidden="true"></div>
+          <div class="people-legend">
+            <article class="legend-card reveal">
+              <strong><i class="legend-dot"></i>30</strong>
+              <span>en actividad emprendedora temprana (TEA 29,63 %)</span>
+            </article>
+            <article class="legend-card reveal">
+              <strong><i class="legend-dot ebo"></i>7</strong>
+              <span>con negocio establecido (EBO 6,52 %)</span>
+            </article>
+            <article class="legend-card reveal">
+              <strong>4,5×</strong>
+              <span>Por cada negocio que supera los 42 meses, hay 4,5 intentos activos.</span>
+            </article>
+          </div>
+        </div>
+        <div class="gender-compact reveal">
+          <div class="gcc pos">
+            <div class="gcc-num">52,23 %</div>
+            <span class="gcc-label">Mujeres en la TEA</span>
+            <p>Único país de la región donde la tasa femenina supera a la masculina.</p>
+          </div>
+          <div class="gcc warn">
+            <div class="gcc-num">3–42</div>
+            <span class="gcc-label">Meses críticos</span>
+            <p>Mayor mortalidad empresarial femenina en esa ventana por acceso limitado a capital y mentoría.</p>
+          </div>
+          <div class="gcc full">
+            <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
+              <div class="gcc-num" style="color:var(--red)">50,6 %</div>
+              <div>
+                <span class="gcc-label">No emprendería por miedo al fracaso</span>
+                <p>5 de cada 10 adultos que ven una oportunidad no actúan por temor a fallar. Es el freno cultural más extendido del ecosistema.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figure class="fig-frame reveal">
+          <img src="assets/img/figura-08.png"
+               alt="Perspectivas y actitudes hacia el emprendimiento en la población"
+               loading="lazy">
+          <figcaption>
+            <strong>Figura 8.</strong> El 82,29 % declara tener habilidades para emprender, pero el 50,58 % tiene miedo al fracaso y el 57,35 % percibe oportunidades sin actuar por ese mismo temor. Fuente: GEM Ecuador 2025.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="motiv-section" id="motivaciones">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow reveal">Por qué emprende Ecuador</div>
+          <h2 class="reveal">El 91,5 % emprende porque <span class="accent">los empleos son escasos</span>.</h2>
+          <p class="reveal">La TEA alta no es solo dinamismo: la mayoría emprende para sobrevivir.</p>
+        </div>
+        <div class="motiv-layout">
+          <div>
+            <div class="motiv-bars reveal" id="motivBars">
+              <div class="motiv-row">
+                <div class="motiv-top">
+                  <span class="motiv-label-txt"><span class="motiv-type necesidad">Necesidad</span>Ganarse la vida porque los empleos son escasos</span>
+                  <span class="motiv-pct-txt">91,5 %</span>
+                </div>
+                <div class="motiv-track"><span class="motiv-fill" data-pct="91.5" style="background:linear-gradient(90deg,#d73b45,#ff6870)"></span></div>
+              </div>
+              <div class="motiv-row">
+                <div class="motiv-top">
+                  <span class="motiv-label-txt"><span class="motiv-type oportunidad">Oportunidad</span>Generar riqueza</span>
+                  <span class="motiv-pct-txt">59,2 %</span>
+                </div>
+                <div class="motiv-track"><span class="motiv-fill" data-pct="59.2" style="background:linear-gradient(90deg,#1f5ea8,#3d8bdd)"></span></div>
+              </div>
+              <div class="motiv-row">
+                <div class="motiv-top">
+                  <span class="motiv-label-txt"><span class="motiv-type oportunidad">Oportunidad</span>Marcar diferencia en el mundo</span>
+                  <span class="motiv-pct-txt">51,1 %</span>
+                </div>
+                <div class="motiv-track"><span class="motiv-fill" data-pct="51.1" style="background:linear-gradient(90deg,#1f5ea8,#3d8bdd)"></span></div>
+              </div>
+              <div class="motiv-row">
+                <div class="motiv-top">
+                  <span class="motiv-label-txt"><span class="motiv-type oportunidad" style="background:rgba(246,164,58,.12);color:#b06f12">Legado</span>Tradición familiar</span>
+                  <span class="motiv-pct-txt">43,1 %</span>
+                </div>
+                <div class="motiv-track"><span class="motiv-fill" data-pct="43.1" style="background:linear-gradient(90deg,#c88621,#f6a43a)"></span></div>
+              </div>
+            </div>
+            <p class="motiv-source reveal">Fuente: GEM Ecuador 2025, Tabla 8 (motivaciones TEA).</p>
+          </div>
+          <div class="motiv-compare-card reveal">
+            <h3>Al consolidar, las aspiraciones bajan</h3>
+            <p>Al comparar TEA con negocios establecidos, las motivaciones de crecimiento caen notablemente.</p>
+            <div class="delta-grid">
+              <div class="delta-row"><span>Generar riqueza</span><span class="delta-val neg">−11,2 pp</span></div>
+              <div class="delta-row"><span>Marcar diferencia</span><span class="delta-val neg">−6,9 pp</span></div>
+              <div class="delta-row"><span>Tradición familiar</span><span class="delta-val pos">+6,0 pp</span></div>
+              <div class="delta-row"><span>Necesidad laboral</span><span class="delta-val neg">−0,7 pp</span></div>
+            </div>
+          </div>
+        </div>
+        <figure class="fig-frame reveal">
+          <img src="assets/img/figura-12.png"
+               alt="Motivaciones para emprender — Ecuador vs Promedio Regional"
+               loading="lazy">
+          <figcaption>
+            <strong>Figura 12.</strong> Ecuador supera el promedio regional en 9 puntos en "empleos escasos" (91,5 % vs 82,35 %), confirmando que la necesidad, y no la oportunidad, es el motor dominante. Fuente: GEM Ecuador 2025.
+          </figcaption>
+        </figure>
+        <p class="section-bridge reveal">Esa brecha entre querer consolidarse y poder hacerlo tiene causas concretas en el ecosistema.</p>
+      </div>
+    </section>
+
+    <section class="bars-section" id="brechas">
+      <div class="bars-dark">
+        <div class="wrap bar-grid">
+          <div class="callout-dark reveal">
+            <div class="eyebrow">Financiamiento</div>
+            <div class="giant-number">51<span style="font-size:.44em;color:var(--sky)">/53</span></div>
+            <div class="giant-sub">países GEM · solo financiamiento</div>
+            <p>El NECI general mejoró al puesto 42/53. Pero el financiamiento sigue siendo el cuello de botella más crítico del ecosistema.</p>
+            <div class="ebo-history">
+              <p style="color:var(--sky);font-size:11px;font-weight:900;margin:0 0 7px;text-transform:uppercase;letter-spacing:.06em">Evolución del EBO</p>
+              <div class="ebo-year-row">
+                <div class="ebo-year-top"><span>2024</span><span>13,26 %</span></div>
+                <div class="ebo-year-track"><span class="ebo-year-fill" data-w="100%" style="background:rgba(255,255,255,.32)"></span></div>
+              </div>
+              <div class="ebo-year-row">
+                <div class="ebo-year-top"><span>2025</span><span>6,52 %</span></div>
+                <div class="ebo-year-track"><span class="ebo-year-fill" data-w="49%" style="background:linear-gradient(90deg,#ff6870,#ff9aa0)"></span></div>
+              </div>
+              <span class="ebo-drop-badge">↓ −51 % en un año · mínimo histórico</span>
+            </div>
+            <div class="insec-note reveal">
+              <strong>Nuevo en 2025:</strong> la delincuencia y extorsión se volvió la tercera causa de cierre de negocios con <strong>13,12 %</strong>, sin precedente en el estudio.
+            </div>
+          </div>
+          <div class="progress-list reveal">
+            <div class="progress-row">
+              <div class="progress-top"><span>TEA Ecuador</span><small>29,63 %</small></div>
+              <div class="progress-track">
+                <span class="progress-fill" data-width="74%"></span>
+                <span class="progress-ref-wrap" style="left:55%"><div class="progress-ref-line"></div><span class="progress-ref-label">Región 22,2 %</span></span>
+              </div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-top"><span>EBO Ecuador</span><small>6,52 %</small></div>
+              <div class="progress-track">
+                <span class="progress-fill red" data-width="16%"></span>
+                <span class="progress-ref-wrap" style="left:19%"><div class="progress-ref-line"></div><span class="progress-ref-label">Región 7,6 %</span></span>
+              </div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-top"><span>Financiamiento</span><small>2,89/10</small></div>
+              <div class="progress-track">
+                <span class="progress-fill red" data-width="29%"></span>
+                <span class="progress-ref-wrap" style="left:32%"><div class="progress-ref-line"></div><span class="progress-ref-label">Región 3,23</span></span>
+              </div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-top"><span>TEA concentrada en consumo</span><small>83,18 %</small></div>
+              <div class="progress-track">
+                <span class="progress-fill amber" data-width="83%"></span>
+                <span class="progress-ref-wrap" style="left:67%"><div class="progress-ref-line"></div><span class="progress-ref-label">Región 67 %</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bars-light">
+        <div class="wrap">
+          <p class="evidence-lead reveal">Los datos del informe lo confirman</p>
+          <div class="evidence-grid">
+            <article class="evidence-card reveal" data-tilt>
+              <img src="assets/img/figura-18.png" alt="Distribución TEA por sector económico en la región" loading="lazy">
+              <h3>83 % en consumo</h3>
+              <p>Comercio y servicios personales: menor diferenciación, mayor competencia, menos resiliencia.</p>
+            </article>
+            <article class="evidence-card reveal" data-tilt>
+              <img src="assets/img/figura-24.png" alt="Expectativas de contratación por sector económico" loading="lazy">
+              <h3>8,25 % espera crecer</h3>
+              <p>Solo 8,25 % de la TEA anticipa más de 5 empleos en 5 años. La región llega al 26 %.</p>
+            </article>
+            <article class="evidence-card reveal" data-tilt>
+              <img src="assets/img/figura-35.png" alt="Infraestructura Digital Avanzada Ecuador TEA vs Promedio Regional" loading="lazy">
+              <h3>Digitalizar no basta</h3>
+              <p>Analítica: 33,8 % vs región 47,7 %. Nube: 34,1 % vs 43,7 %. Sin datos, no hay IA posible.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="world-section" id="mundo">
+      <div class="wrap world-grid">
+        <div class="world-copy">
+          <div class="eyebrow reveal">Ecuador en el mundo</div>
+          <h2 class="reveal">El país aparece en el mapa. La pregunta es <span class="accent">qué tan lejos llega</span>.</h2>
+          <p class="reveal">Ecuador destaca en creación, pero no todavía en alcance internacional ni consolidación.</p>
+          <div class="world-stats reveal">
+            <article class="world-stat"><strong>2.º</strong><span>mundial en TEA · 1.º en LATAM</span></article>
+            <article class="world-stat"><strong>13 %</strong><span>de la TEA con clientes fuera del país</span></article>
+            <article class="world-stat"><strong>5,8/10</strong><span>índice de sostenibilidad empresarial</span></article>
+          </div>
+          <div class="sustain-strip reveal">
+            <div class="sustain-score"><span data-count="5.8">0</span><small>/10</small></div>
+            <div class="sustain-text">
+              <p><strong>Sostenibilidad empresarial.</strong> Los negocios ecuatorianos están por encima del promedio global en orientación social y ambiental. Las exportaciones de nuevos emprendimientos crecieron 176 % en 2025 según PRO ECUADOR.</p>
+            </div>
+          </div>
+          <div class="world-ranking reveal">
+            <article class="rank-card"><div class="rank-pos">1.º</div><div><div class="rank-country">Angola</div><div class="rank-note">Lidera el ranking global APS 2025</div></div><div class="rank-tea">52,9 %</div></article>
+            <article class="rank-card is-ec"><div class="rank-pos">2.º</div><div><div class="rank-country">Ecuador</div><div class="rank-note">1.º en América Latina</div></div><div class="rank-tea">29,6 %</div></article>
+            <article class="rank-card"><div class="rank-pos">3.º</div><div><div class="rank-country">Chile</div><div class="rank-note">Segundo referente regional</div></div><div class="rank-tea">29,4 %</div></article>
+          </div>
+        </div>
+        <div class="globe-shell reveal" style="position:relative">
+          <canvas id="globeCanvas" width="520" height="520"></canvas>
+          <div id="globeCountryTip" role="tooltip"></div>
+          <div class="globe-caption">
+            <span>Pasa el cursor sobre los puntos</span>
+            <span>Ecuador destacado</span>
+          </div>
+        </div>
+      </div>
+      <p class="section-bridge reveal" style="margin-top:42px">Desde esa posición global, hay cuatro palancas que el ecosistema puede accionar hoy.</p>
+    </section>
+
+    <section id="decisiones">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow reveal">Palancas de acción</div>
+          <h2 class="reveal">¿Qué tendría que cambiar para que <span class="accent">más negocios sobrevivan</span>?</h2>
+          <p class="reveal">Cada palanca responde a una causa concreta del informe.</p>
+        </div>
+        <div class="sim-counter reveal" id="simCounter">
+          <span id="simCounterText">0 de 4 exploradas</span>
+          <div class="sim-counter-pips">
+            <div class="sim-pip" id="pip0"></div>
+            <div class="sim-pip" id="pip1"></div>
+            <div class="sim-pip" id="pip2"></div>
+            <div class="sim-pip" id="pip3"></div>
+          </div>
+        </div>
+        <div class="sim-grid">
+          <button class="sim-card reveal" data-tilt data-verdict="capital"><b>Palanca 01</b><h3>Capital para escalar</h3><p>Financiar la etapa crítica entre los 3 y los 42 meses.</p></button>
+          <button class="sim-card reveal" data-tilt data-verdict="formal"><b>Palanca 02</b><h3>Formalización útil</h3><p>Que registrarse abra puertas reales, no solo cumpla un trámite.</p></button>
+          <button class="sim-card reveal" data-tilt data-verdict="ia"><b>Palanca 03</b><h3>IA y productividad</h3><p>Pasar del experimento a la integración productiva real.</p></button>
+          <button class="sim-card reveal" data-tilt data-verdict="entorno"><b>Palanca 04</b><h3>Entorno y resiliencia</h3><p>Reducir el miedo al fracaso y atender la inseguridad como factor de cierre.</p></button>
+        </div>
+        <div class="verdict" id="verdictBox">Selecciona una palanca para ver el diagnóstico y la propuesta.</div>
+      </div>
+    </section>
+
+    <section class="cierre-section" id="cierre">
+      <div class="wrap" style="max-width:820px">
+        <div class="section-head center">
+          <div class="eyebrow reveal" style="justify-content:center">Lo que te llevas</div>
+          <h2 class="reveal">Seis ideas del informe GEM Ecuador 2025.</h2>
+          <p class="reveal">El argumento completo, en una sola lectura.</p>
+        </div>
+        <div class="cierre-list">
+          <div class="cierre-item reveal">
+            <div class="cierre-num">01</div>
+            <p>El <strong>91,5 % emprende porque los empleos son escasos</strong>, no por vocación. La TEA alta no refleja solo dinamismo: refleja precariedad laboral.</p>
+          </div>
+          <div class="cierre-item reveal">
+            <div class="cierre-num">02</div>
+            <p>El EBO <strong>cayó un 51 % en un año</strong>, al mínimo histórico del estudio. Sostener un negocio es el reto real, no arrancarlo.</p>
+          </div>
+          <div class="cierre-item reveal">
+            <div class="cierre-num">03</div>
+            <p>El <strong>financiamiento para escalar no llega</strong> cuando más falta: puesto 51 de 53 economías GEM. El capital de arranque existe; el de crecimiento, no.</p>
+          </div>
+          <div class="cierre-item reveal">
+            <div class="cierre-num">04</div>
+            <p>La IA genera expectativa, pero <strong>faltan los cimientos digitales</strong> para usarla bien. Ecuador está entre los países con menor adopción profunda esperada.</p>
+          </div>
+          <div class="cierre-item reveal">
+            <div class="cierre-num">05</div>
+            <p>El talento calificado abandona el emprendimiento. <strong>Las capacidades no se desarrollan solas</strong>: el desafío no es la voluntad, son las condiciones habilitadoras.</p>
+          </div>
+          <div class="cierre-item reveal">
+            <div class="cierre-num">06</div>
+            <p><strong>Sin capacidades avanzadas no hay futuro tecnológico.</strong> Apenas el 1,4 % de la TEA participa en sectores de alta tecnología, solo un tercio usa analítica de datos o nube y el 76 % no ofrece productos nuevos. El 47,6 % quiere adoptar IA, pero la IA no se instala sobre el vacío. Requiere datos organizados, talento técnico que hoy migra al empleo formal y procesos digitales maduros. Si el ecosistema no cierra esa brecha de capacidades, la inteligencia artificial será una promesa reservada para pocos en lugar de una palanca de productividad para el país.</p>
+          </div>
+        </div>
+        <p class="section-bridge reveal">El desafío de Ecuador no es convencer a la gente de emprender. Es construir condiciones para que emprender no sea una apuesta de supervivencia, sino una ruta real de crecimiento.</p>
+        <div class="cierre-actions reveal">
+          <a class="btn btn-primary" href="https://uees.edu.ec/wp-content/uploads/2026/05/GEM-2025.pdf" target="_blank" rel="noopener">
+            Leer el informe completo <span class="arr">→</span>
+          </a>
+          <a class="btn btn-ghost" href="https://www.gemconsortium.org/reports/latest-global-report" target="_blank" rel="noopener">Informe Global 2025/26</a>
+          <a class="btn btn-ghost" href="#quiz">Tomar el quiz</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="quiz-section" id="quiz">
+      <div class="wrap">
+        <div class="section-head center">
+          <div class="eyebrow reveal" style="justify-content:center">Comprueba lo que aprendiste</div>
+          <h2 class="reveal">Nueve preguntas. Las últimas tres prueban <span class="accent">comprensión, no memoria</span>.</h2>
+          <p class="reveal">Si llegas al final con 7 o más, captaste el argumento central del informe.</p>
+        </div>
+        <div class="quiz-box reveal">
+          <div id="quizPlay">
+            <div class="quiz-progress"><span id="quizProgress"></span></div>
+            <div class="quiz-step" id="quizStep">
+              <div class="quiz-counter" id="quizCounter">Pregunta 1 de 9</div>
+              <div class="quiz-question" id="quizQuestion"></div>
+              <div class="quiz-options" id="quizOptions"></div>
+              <div class="quiz-feedback" id="quizFeedback"></div>
+            </div>
+          </div>
+          <div class="quiz-result" id="quizResult">
+            <div class="quiz-score" id="quizScore">0/9</div>
+            <p class="quiz-msg" id="quizMsg"></p>
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+              <button class="btn btn-primary" id="resetQuiz">Reiniciar</button>
+              <a class="btn btn-ghost on-light" href="#cierre">Ver resumen</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="personTip" role="tooltip" aria-live="polite"></div>
+
+  <div class="lg-overlay" id="lgOverlay" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+    <div class="lg-panel">
+      <img id="lgImg" src="" alt="">
+      <button class="lg-close" id="lgClose" aria-label="Cerrar">✕</button>
+      <div class="lg-hint">Clic fuera o ESC para cerrar</div>
+    </div>
+  </div>
+
+  <button class="to-top" id="toTop" aria-label="Volver arriba">↑</button>
+
+  <footer class="footer">
+    <div class="wrap">
+      <strong>Fuente:</strong> <a class="src-link" href="https://uees.edu.ec/wp-content/uploads/2026/05/GEM-2025.pdf" target="_blank" rel="noopener">GEM Ecuador 2025</a> y <a class="src-link" href="https://www.gemconsortium.org/reports/latest-global-report" target="_blank" rel="noopener">GEM Global Report 2025/2026</a> "From Uncertainty to Opportunity"
+      <div class="logos">
+        <a href="https://www.uees.edu.ec" target="_blank" rel="noopener"><img src="assets/logos/uees.png" alt="UEES"></a>
+        <a href="https://www.espol.edu.ec" target="_blank" rel="noopener"><img src="assets/logos/espol.png" alt="ESPOL"></a>
+        <a href="https://www.utpl.edu.ec" target="_blank" rel="noopener"><img src="assets/logos/utpl.png" alt="UTPL"></a>
+        <a href="https://www.ucuenca.edu.ec" target="_blank" rel="noopener"><img src="assets/logos/ucuenca.png" alt="U. Cuenca"></a>
+        <a href="https://www.pucesi.edu.ec" target="_blank" rel="noopener"><img src="assets/logos/puce_ibarra.png" alt="PUCE Ibarra"></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(pointer: fine)").matches;
+
+  // MARQUEE: duplicar para loop infinito
+  const marqueeTrack=document.getElementById("marqueeTrack");
+  if(marqueeTrack)marqueeTrack.appendChild(marqueeTrack.querySelector(".marquee-group").cloneNode(true));
+
+  // TOPBAR ADAPTATIVA + PROGRESO + NAV ACTIVA + BACK TO TOP
+  const topbar=document.getElementById("topbar");
+  const readProgress=document.getElementById("readProgress");
+  const toTop=document.getElementById("toTop");
+  const navItems=[...document.querySelectorAll(".nav-links a")];
+  const sections=navItems.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  function updateProgress(){
+    const y=window.scrollY;
+    topbar.classList.toggle("scrolled",y>40);
+    toTop.classList.toggle("show",y>600);
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    const pct=max>0?Math.min(100,Math.max(0,y/max*100)):0;
+    readProgress.style.width=pct+"%";
+    let active=sections[0]?.id;
+    sections.forEach(s=>{if(s.getBoundingClientRect().top<window.innerHeight*.38)active=s.id;});
+    navItems.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+active));
+  }
+  window.addEventListener("scroll",updateProgress,{passive:true});
+  updateProgress();
+  toTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:reduceMotion?"auto":"smooth"}));
+
+  // PARTÍCULAS HERO
+  (function(){
+    const pc=document.getElementById("heroParticles");if(!pc||reduceMotion)return;
+    const px=pc.getContext("2d");let W,H,parts=[],heroVisible=true;
+    function resize(){
+      const r=pc.parentElement.getBoundingClientRect();
+      W=pc.width=Math.floor(r.width);H=pc.height=Math.floor(r.height);
+      const n=Math.min(80,Math.floor(W*H/26000));
+      parts=Array.from({length:n},()=>({
+        x:Math.random()*W,y:Math.random()*H,
+        vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,
+        r:.8+Math.random()*1.8,a:.25+Math.random()*.45
+      }));
+    }
+    resize();window.addEventListener("resize",resize);
+    new IntersectionObserver(es=>{es.forEach(e=>{heroVisible=e.isIntersecting;});},{threshold:.02}).observe(pc);
+    function tick(){
+      if(!heroVisible){requestAnimationFrame(tick);return;}
+      px.clearRect(0,0,W,H);
+      parts.forEach(p=>{
+        p.x+=p.vx;p.y+=p.vy;
+        if(p.x<-10)p.x=W+10;if(p.x>W+10)p.x=-10;
+        if(p.y<-10)p.y=H+10;if(p.y>H+10)p.y=-10;
+        px.beginPath();px.arc(p.x,p.y,p.r,0,Math.PI*2);
+        px.fillStyle=`rgba(158,210,255,${p.a})`;px.fill();
+      });
+      px.lineWidth=.7;
+      for(let i=0;i<parts.length;i++)for(let j=i+1;j<parts.length;j++){
+        const a=parts[i],b=parts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+        if(d<120){px.beginPath();px.moveTo(a.x,a.y);px.lineTo(b.x,b.y);
+          px.strokeStyle=`rgba(84,224,157,${(1-d/120)*.14})`;px.stroke();}
+      }
+      requestAnimationFrame(tick);
+    }
+    tick();
+  })();
+
+  // TILT 3D EN TARJETAS
+  if(finePointer&&!reduceMotion){
+    document.querySelectorAll("[data-tilt]").forEach(card=>{
+      card.addEventListener("pointermove",e=>{
+        const r=card.getBoundingClientRect();
+        const rx=((e.clientY-r.top)/r.height-.5)*-7;
+        const ry=((e.clientX-r.left)/r.width-.5)*7;
+        card.style.transform=`perspective(750px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
+      });
+      card.addEventListener("pointerleave",()=>{card.style.transform="";});
+    });
+  }
+
+  // HAMBURGER
+  const hamburger=document.getElementById("hamburger"),mobileNav=document.getElementById("mobileNav");
+  hamburger.addEventListener("click",()=>{
+    const open=mobileNav.classList.toggle("open");
+    hamburger.classList.toggle("open",open);
+    hamburger.setAttribute("aria-expanded",String(open));
+    document.body.style.overflow=open?"hidden":"";
+  });
+  mobileNav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{
+    mobileNav.classList.remove("open");hamburger.classList.remove("open");
+    hamburger.setAttribute("aria-expanded","false");document.body.style.overflow="";
+  }));
+
+  // REVEAL CON STAGGER
+  const revealObserver=new IntersectionObserver(entries=>{
+    let i=0;
+    entries.forEach(e=>{
+      if(!e.isIntersecting)return;
+      e.target.style.setProperty("--rd",`${Math.min(i*0.09,.45)}s`);
+      e.target.classList.add("in");
+      revealObserver.unobserve(e.target);i++;
+    });
+  },{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(el=>revealObserver.observe(el));
+
+  // CONTADORES
+  function animateNumber(el,target){
+    if(reduceMotion){el.textContent=target.toFixed(2).replace(".",",");return;}
+    const start=performance.now(),dur=1500;
+    function frame(now){
+      const p=Math.min(1,(now-start)/dur),v=target*(1-Math.pow(1-p,3));
+      el.textContent=v.toFixed(2).replace(".",",");
+      if(p<1)requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  const countObserver=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(!e.isIntersecting)return;
+      animateNumber(e.target,Number(e.target.dataset.count));
+      countObserver.unobserve(e.target);
+    });
+  },{threshold:.4});
+  document.querySelectorAll("[data-count]").forEach(el=>countObserver.observe(el));
+
+  // BARRAS ANIMADAS
+  const barObserver=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(!e.isIntersecting)return;
+      e.target.querySelectorAll(".progress-fill").forEach(f=>{f.style.width=f.dataset.width;});
+      e.target.querySelectorAll(".ebo-year-fill").forEach(f=>{f.style.width=f.dataset.w;});
+      barObserver.unobserve(e.target);
+    });
+  },{threshold:.3});
+  document.querySelectorAll(".progress-list,.ebo-history").forEach(el=>barObserver.observe(el));
+
+  // BARRAS MOTIVACIONES
+  const motivObserver=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(!e.isIntersecting)return;
+      e.target.querySelectorAll(".motiv-fill").forEach(f=>{f.style.width=parseFloat(f.dataset.pct)+"%";});
+      motivObserver.unobserve(e.target);
+    });
+  },{threshold:.28});
+  const motivBarsEl=document.getElementById("motivBars");
+  if(motivBarsEl)motivObserver.observe(motivBarsEl);
+
+  // MATRIZ PERSONAS + TOOLTIP
+  const matrix=document.getElementById("peopleMatrix");
+  if(matrix){
+    const tipData={
+      tea:{title:"Actividad temprana",stat:"29,63 %",desc:"Iniciando o con negocio de menos de 42 meses.",color:"#36c98a"},
+      ebo:{title:"Negocio establecido",stat:"6,52 %",desc:"Superó la barrera de los 42 meses de operación.",color:"#1f5ea8"},
+      latent:{title:"Sin actividad emprendedora",stat:"63,85 %",desc:"No participa en emprendimiento activo en este momento.",color:"#d9e2ec"}
+    };
+    for(let i=1;i<=100;i++){
+      const s=document.createElement("span");
+      const type=i<=30?"tea":i<=37?"ebo":"latent";
+      s.className="person "+type; s.dataset.type=type;
+      s.innerHTML="<i></i>"; matrix.appendChild(s);
+    }
+    const people=[...matrix.querySelectorAll(".person")];
+    const personTip=document.getElementById("personTip");
+    let activeTipType=null;
+    if(!reduceMotion){
+      matrix.addEventListener("pointermove",e=>{
+        if(!finePointer)return;
+        people.forEach(p=>{
+          const r=p.getBoundingClientRect();
+          const dx=(r.left+r.width/2)-e.clientX,dy=(r.top+r.height/2)-e.clientY;
+          const dist=Math.max(1,Math.hypot(dx,dy)),force=Math.max(0,92-dist)/92;
+          p.style.setProperty("--dx",`${(dx/dist)*force*24}px`);
+          p.style.setProperty("--dy",`${(dy/dist)*force*24}px`);
+          p.style.setProperty("--s",`${.92+force*.42}`);
+        });
+        if(personTip?.classList.contains("show")){
+          const x=e.clientX+20,y=e.clientY-76;
+          personTip.style.left=Math.min(x,window.innerWidth-204)+"px";
+          personTip.style.top=Math.max(8,y)+"px";
+        }
+      });
+      matrix.addEventListener("pointerleave",()=>{
+        people.forEach(p=>{p.style.setProperty("--dx","0px");p.style.setProperty("--dy","0px");p.style.setProperty("--s",".92");});
+        personTip?.classList.remove("show"); activeTipType=null;
+      });
+      people.forEach(p=>{
+        p.addEventListener("pointerenter",()=>{
+          const type=p.dataset.type;
+          if(type===activeTipType||!personTip)return;
+          activeTipType=type;
+          const d=tipData[type];
+          personTip.innerHTML=`<div class="pt-title"><span class="pt-dot" style="background:${d.color}"></span>${d.title}</div><div class="pt-stat">${d.stat}</div><div class="pt-desc">${d.desc}</div>`;
+          personTip.classList.add("show");
+        });
+      });
+    }
+  }
+
+  // RADAR
+  const radarModes={
+    neci:{title:"Condiciones para sobrevivir y crecer",caption:"Ecuador supera levemente la región, pero queda bajo Chile en capital, crédito e infraestructura. Escala 0-10.",
+      hint:"Toca un eje para ver valores comparativos.",source:"Fuente: GEM Ecuador 2025, Figura 10 y Tabla 4.",
+      axes:[
+        {label:"Capital disponible",max:10,help:"Disponibilidad de capital. Ecuador: 2,89 — puesto 51/53."},
+        {label:"Acceso a crédito",max:10,help:"Facilidad para obtener financiamiento."},
+        {label:"Programas",max:10,help:"Calidad de programas públicos de apoyo."},
+        {label:"Educación superior",max:10,help:"Formación universitaria y técnica para emprender."},
+        {label:"Innovación",max:10,help:"Transferencia de investigación a nuevas empresas."},
+        {label:"Infraestructura",max:10,help:"Logística e infraestructura para operar."}
+      ],
+      series:[
+        {name:"Ecuador",color:"#3d8bdd",values:[2.89,2.90,3.50,5.54,3.14,5.77],suffix:"/10"},
+        {name:"Región",color:"#f6a43a",values:[3.23,3.29,3.81,5.14,3.12,5.95],suffix:"/10"},
+        {name:"Chile",color:"#54e09d",values:[3.87,3.84,5.20,5.08,3.41,7.47],suffix:"/10"}
+      ]},
+    digital:{title:"Digitalización y tecnología",caption:"Chile y la región superan a Ecuador en intención digital.",
+      hint:"Los ejes de alta tecnología usan escala propia.",source:"Fuente: GEM Ecuador 2025, Figuras 32 y 33.",
+      axes:[
+        {label:"Digital TEA",max:100,help:"% de TEA que espera usar más tecnología."},
+        {label:"Digital EBO",max:100,help:"% de EBO que espera usar más tecnología."},
+        {label:"Alta tech TEA",max:10,help:"Participación de TEA en alta tecnología."},
+        {label:"Alta tech EBO",max:10,help:"Participación de EBO en alta tecnología."}
+      ],
+      series:[
+        {name:"Ecuador",color:"#3d8bdd",values:[56.93,47.79,1.41,.84],suffix:"%"},
+        {name:"Región",color:"#f6a43a",values:[65.60,62.00,3.62,2.86],suffix:"%"},
+        {name:"Chile",color:"#54e09d",values:[76.70,65.60,6.14,3.50],suffix:"%"}
+      ]},
+    iaBarreras:{title:"Barreras percibidas para la IA",caption:"Valor alto = mayor preocupación. Ecuador cerca del promedio regional.",
+      hint:"Más área significa más barrera percibida.",source:"Fuente: GEM Ecuador 2025, Tabla 14.",
+      axes:[
+        {label:"Privacidad",max:100,help:"Preocupación por seguridad de datos."},
+        {label:"Costos",max:100,help:"Percepción de inversión difícil de asumir."},
+        {label:"Resistencia",max:100,help:"Resistencia interna frente a la IA."},
+        {label:"Ética",max:100,help:"Dudas por dilemas éticos del uso de IA."},
+        {label:"Confianza",max:100,help:"Riesgo de desconfianza de clientes."}
+      ],
+      series:[
+        {name:"Ecuador",color:"#3d8bdd",values:[55.81,45.01,34.46,37.83,37.73],suffix:"%"},
+        {name:"Región",color:"#f6a43a",values:[54.90,45.15,35.76,40.41,37.85],suffix:"%"},
+        {name:"Chile",color:"#54e09d",values:[61.89,48.94,40.59,45.04,41.12],suffix:"%"}
+      ]},
+    iaUsos:{title:"Usos proyectados de IA: TEA vs EBO",caption:"La TEA prioriza servicio y expansión. Los EBO, eficiencia y costos.",
+      hint:"Compara prioridades entre TEA y negocios establecidos.",source:"Fuente: GEM Ecuador 2025, Tabla 15.",
+      axes:[
+        {label:"Servicio",max:100,help:"Mejorar atención y servicio al cliente."},
+        {label:"Eficiencia",max:100,help:"Optimizar procesos y productividad."},
+        {label:"Remoto",max:100,help:"Trabajo remoto o coordinación distribuida."},
+        {label:"Mercado",max:100,help:"Expansión a nuevos mercados."},
+        {label:"Decisiones",max:100,help:"Análisis de datos y apoyo a decisiones."},
+        {label:"Costos",max:100,help:"Reducir costos o mejorar márgenes."}
+      ],
+      series:[
+        {name:"TEA Ecuador",color:"#3d8bdd",values:[83.74,81.26,80.57,80.47,74.86,73.95],suffix:"%"},
+        {name:"EBO Ecuador",color:"#ff6870",values:[61.92,72.26,61.73,67.46,62.32,70.59],suffix:"%"}
+      ]}
+  };
+  const radarStoryMap={intencion:"neci",paradoja:"digital",financiamiento:"neci",ia:"iaUsos",capacidades:"iaBarreras"};
+  const radarCaption=document.getElementById("radarCaption"),radarLegend=document.getElementById("radarLegend");
+  const radarReadout=document.getElementById("radarReadout"),radarSource=document.getElementById("radarSource");
+  const radarTooltip=document.getElementById("radarTooltip"),radarButtons=[...document.querySelectorAll("[data-radar-mode]")];
+  let radarModeKey="neci",radarCurrent=[],radarTarget=[],radarGeometry=null,radarHoverAxis=-1,radarTooltipTimer=0,radarVisible=false;
+
+  function normalizedSeries(mode){return mode.series.map(s=>s.values.map((v,i)=>Math.max(0,Math.min(1,v/mode.axes[i].max))));}
+  function fmtVal(v,suf=""){const d=Math.abs(v)<10&&suf==="%"?2:1;return v.toLocaleString("es-EC",{minimumFractionDigits:d,maximumFractionDigits:d})+suf;}
+  function setRadar(key){
+    const mode=radarModes[key];if(!mode)return;
+    radarModeKey=key;radarTarget=normalizedSeries(mode);
+    if(radarCurrent.length!==radarTarget.length||radarCurrent[0]?.length!==radarTarget[0]?.length)
+      radarCurrent=radarTarget.map(s=>s.map(()=>0));
+    radarButtons.forEach(b=>b.classList.toggle("active",b.dataset.radarMode===key));
+    radarCaption.textContent=mode.caption;radarSource.textContent=mode.source;
+    radarLegend.innerHTML=mode.series.map(s=>`<span class="radar-pill"><i class="radar-dot" style="--dot:${s.color}"></i>${s.name}</span>`).join("");
+    radarReadout.classList.add("compact");radarReadout.textContent=mode.hint;
+    radarTooltip?.classList.remove("show");radarHoverAxis=-1;
+  }
+  radarButtons.forEach(b=>b.addEventListener("click",()=>setRadar(b.dataset.radarMode)));
+  document.querySelectorAll("[data-radar]").forEach(c=>{
+    c.addEventListener("mouseenter",()=>setRadar(radarStoryMap[c.dataset.radar]));
+    c.addEventListener("focusin",()=>setRadar(radarStoryMap[c.dataset.radar]));
+  });
+
+  const canvas=document.getElementById("radarCanvas"),ctx=canvas?.getContext("2d");
+  function showRadarTooltip(idx,cx,cy,lock=false){
+    const mode=radarModes[radarModeKey],axis=mode.axes[idx];if(!radarTooltip||!axis)return;
+    const wrap=radarTooltip.parentElement.getBoundingClientRect();
+    const x=Math.max(18,Math.min(wrap.width-18,cx-wrap.left)),y=Math.max(18,Math.min(wrap.height-18,cy-wrap.top));
+    radarTooltip.style.left=`${x}px`;radarTooltip.style.top=`${y}px`;
+    radarTooltip.innerHTML=`<strong>${axis.label}</strong><p>${axis.help}</p><div class="tip-values">${
+      mode.series.map(s=>`<span><i style="color:${s.color};font-style:normal">${s.name}</i><b>${fmtVal(s.values[idx],s.suffix)}</b></span>`).join("")
+    }</div>`;
+    radarTooltip.classList.add("show");radarHoverAxis=idx;
+    if(lock){clearTimeout(radarTooltipTimer);radarTooltipTimer=setTimeout(()=>radarTooltip?.classList.remove("show"),3800);}
+  }
+  function getRadarAxis(e){
+    if(!radarGeometry||!canvas)return -1;
+    const rect=canvas.getBoundingClientRect(),sx=canvas.width/rect.width,sy=canvas.height/rect.height;
+    const x=(e.clientX-rect.left)*sx,y=(e.clientY-rect.top)*sy;
+    const{cx:gcx,cy:gcy,r,count,points}=radarGeometry;
+    let best={axis:-1,distance:Infinity};
+    points.forEach(p=>{const d=Math.hypot(x-p.x,y-p.y);if(d<best.distance)best={axis:p.axis,distance:d};});
+    if(best.distance<=26)return best.axis;
+    const dx=x-gcx,dy=y-gcy,dist=Math.hypot(dx,dy);
+    if(dist>r+58||dist<12)return -1;
+    const angle=Math.atan2(dy,dx);let nearest=0,nearestDiff=Infinity;
+    for(let i=0;i<count;i++){const aa=i/count*Math.PI*2-Math.PI/2,df=Math.abs(Math.atan2(Math.sin(angle-aa),Math.cos(angle-aa)));if(df<nearestDiff){nearestDiff=df;nearest=i;}}
+    return nearestDiff<Math.PI/count/1.45?nearest:-1;
+  }
+  if(canvas){
+    canvas.addEventListener("pointermove",e=>{const idx=getRadarAxis(e);canvas.style.cursor=idx>=0?"pointer":"default";if(idx>=0)showRadarTooltip(idx,e.clientX,e.clientY);else radarTooltip?.classList.remove("show");});
+    canvas.addEventListener("pointerdown",e=>{const idx=getRadarAxis(e);if(idx>=0)showRadarTooltip(idx,e.clientX,e.clientY,true);});
+    canvas.addEventListener("pointerleave",()=>radarTooltip?.classList.remove("show"));
+    new IntersectionObserver(entries=>{entries.forEach(e=>{radarVisible=e.isIntersecting;});},{threshold:.01}).observe(canvas);
+  }
+  function drawRadar(){
+    if(!ctx)return;if(!radarVisible&&!reduceMotion){requestAnimationFrame(drawRadar);return;}
+    const mode=radarModes[radarModeKey],count=mode.axes.length,w=canvas.width,h=canvas.height,cx=w/2,cy=h/2+8,r=Math.min(w,h)/2-86,points=[];
+    ctx.clearRect(0,0,w,h);
+    ctx.fillStyle="rgba(234,243,255,.92)";ctx.font="800 20px Sora,Inter,system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(mode.title,cx,24);
+    ctx.strokeStyle="rgba(255,255,255,.13)";ctx.lineWidth=1;
+    for(let ring=1;ring<=4;ring++){ctx.beginPath();for(let i=0;i<count;i++){const a=i/count*Math.PI*2-Math.PI/2,x=cx+Math.cos(a)*r*ring/4,y=cy+Math.sin(a)*r*ring/4;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.closePath();ctx.stroke();}
+    mode.axes.forEach((axis,i)=>{
+      const a=i/count*Math.PI*2-Math.PI/2;
+      ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);
+      ctx.strokeStyle=radarHoverAxis===i?"rgba(255,255,255,.42)":"rgba(255,255,255,.13)";ctx.lineWidth=radarHoverAxis===i?2:1;ctx.stroke();
+      ctx.fillStyle="rgba(234,243,255,.9)";ctx.font="800 13px Inter,system-ui";
+      ctx.textAlign=Math.abs(Math.cos(a))<.15?"center":Math.cos(a)>0?"left":"right";ctx.textBaseline="middle";
+      ctx.fillText(axis.label,cx+Math.cos(a)*(r+28),cy+Math.sin(a)*(r+28));
+    });
+    radarCurrent=radarCurrent.map((vals,si)=>vals.map((v,i)=>v+((radarTarget[si]?.[i]||0)-v)*.08));
+    radarCurrent.forEach((vals,si)=>{
+      const s=mode.series[si];ctx.beginPath();
+      vals.forEach((v,i)=>{const a=i/count*Math.PI*2-Math.PI/2,x=cx+Math.cos(a)*r*v,y=cy+Math.sin(a)*r*v;i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
+      ctx.closePath();ctx.fillStyle=s.color+"22";ctx.strokeStyle=s.color;ctx.lineWidth=si===0?4:3;ctx.fill();ctx.stroke();
+      vals.forEach((v,i)=>{
+        const a=i/count*Math.PI*2-Math.PI/2,px=cx+Math.cos(a)*r*v,py=cy+Math.sin(a)*r*v;
+        points.push({axis:i,x:px,y:py});
+        ctx.beginPath();ctx.arc(px,py,radarHoverAxis===i?8:si===0?6:5,0,Math.PI*2);
+        ctx.fillStyle=s.color;ctx.fill();ctx.strokeStyle="rgba(6,21,37,.6)";ctx.lineWidth=1;ctx.stroke();
+      });
+    });
+    radarGeometry={cx,cy,r,count,points};requestAnimationFrame(drawRadar);
+  }
+  setRadar("neci");drawRadar();
+
+  // GLOBO 3D
+  (function(){
+    const gc=document.getElementById("globeCanvas");if(!gc)return;
+    const gx=gc.getContext("2d"),w=gc.width,h=gc.height,cx=w/2,cy=h/2,radius=w/2-20;
+    const dots=[];let rotation=-0.7,time=0,seed=2026,globeVisible=false;
+    new IntersectionObserver(entries=>{entries.forEach(e=>{globeVisible=e.isIntersecting;});},{threshold:.01}).observe(gc);
+    const topMarkers=[
+      {rank:"1.º",country:"Angola",tea:"52,9%",lat:-0.22,lon:.31,color:"#ffd166",home:false},
+      {rank:"2.º",country:"Ecuador",tea:"29,6%",lat:-0.18,lon:-1.37,color:"#54e09d",home:true},
+      {rank:"3.º",country:"Chile",tea:"29,4%",lat:-0.58,lon:-1.23,color:"#9ad2ff",home:false},
+      {rank:"4.º",country:"Arabia Saudita",tea:"28,9%",lat:.42,lon:.79,color:"#f6a43a",home:false},
+      {rank:"5.º",country:"Canadá",tea:"27,4%",lat:.99,lon:-1.86,color:"#ff6870",home:false}
+    ];
+    function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;}
+    function addLand(latD,lonD,latR,lonR,n,tilt=0,sz=1){const cr=Math.cos(tilt*Math.PI/180),sr=Math.sin(tilt*Math.PI/180);for(let i=0;i<n;i++){const ang=rand()*Math.PI*2,dist=Math.sqrt(rand()),noise=.82+rand()*.34,x0=Math.cos(ang)*lonR*dist*noise,y0=Math.sin(ang)*latR*dist*noise,x=x0*cr-y0*sr,y=x0*sr+y0*cr,lat=Math.max(-78,Math.min(82,latD+y)),lon=((lonD+x+540)%360)-180;dots.push({lat:lat*Math.PI/180,lon:lon*Math.PI/180,size:(.75+rand()*1.15)*sz,coast:dist>.78});}}
+    [[52,-103,23,42,230,-10,1.03],[28,-102,13,22,110,18,.95],[15,-86,10,14,55,35,.86],[-16,-60,30,17,210,-18,1.02],[-38,-67,18,10,90,-8,.95],[72,-42,9,18,70,-10,.8],[51,12,11,25,145,8,.9],[22,20,32,25,260,3,1.02],[-23,24,15,16,105,-10,.9],[46,68,25,55,320,-5,1],[24,78,12,23,105,-18,.9],[9,105,12,20,95,18,.86],[-5,124,10,19,75,8,.78],[-25,134,12,20,95,-8,.92],[-42,173,4,8,28,25,.7]].forEach(a=>addLand(...a));
+    function project(lat,lon){const x=Math.cos(lat)*Math.sin(lon+rotation),y=Math.sin(lat),z=Math.cos(lat)*Math.cos(lon+rotation);return{x:cx+radius*x,y:cy-radius*y,z};}
+    function drawArc(from,to,op,off){if(from.z<=0||to.z<=0)return;gx.save();gx.beginPath();gx.moveTo(from.x,from.y);const mx=(from.x+to.x)/2,my=(from.y+to.y)/2-42;gx.quadraticCurveTo(mx,my,to.x,to.y);gx.strokeStyle=`rgba(84,224,157,${op})`;gx.lineWidth=1.3;gx.setLineDash([5,7]);gx.lineDashOffset=-(time*16+off)%24;gx.stroke();gx.restore();}
+    const tip=document.getElementById("globeCountryTip"),markerPos=new Map();
+    function drawGlobe(){
+      if(!globeVisible&&!reduceMotion){requestAnimationFrame(drawGlobe);return;}
+      gx.clearRect(0,0,w,h);time+=.025;
+      const glow=gx.createRadialGradient(cx,cy,0,cx,cy,radius);glow.addColorStop(0,"rgba(31,94,168,.12)");glow.addColorStop(.58,"rgba(31,94,168,.04)");glow.addColorStop(1,"transparent");
+      gx.beginPath();gx.arc(cx,cy,radius,0,Math.PI*2);gx.fillStyle=glow;gx.fill();
+      gx.beginPath();gx.arc(cx,cy,radius,0,Math.PI*2);gx.strokeStyle="rgba(234,243,255,.16)";gx.lineWidth=1;gx.stroke();
+      [-60,-30,0,30,60].forEach(deg=>{const la=deg*Math.PI/180,rr=radius*Math.cos(la),yy=cy-radius*Math.sin(la);gx.beginPath();gx.ellipse(cx,yy,rr,rr*.28,0,0,Math.PI*2);gx.strokeStyle="rgba(234,243,255,.05)";gx.lineWidth=.7;gx.stroke();});
+      for(let l=0;l<6;l++){const lon=l/6*Math.PI*2;gx.beginPath();let st=false;for(let lat=-Math.PI/2;lat<=Math.PI/2;lat+=.045){const p=project(lat,lon);if(p.z>0){if(!st){gx.moveTo(p.x,p.y);st=true;}else gx.lineTo(p.x,p.y);}}gx.strokeStyle="rgba(234,243,255,.04)";gx.lineWidth=.6;gx.stroke();}
+      dots.forEach(d=>{const p=project(d.lat,d.lon);if(p.z<=0)return;const al=(d.coast?.28:.17)+p.z*(d.coast?.62:.46),sh=d.coast?180:138;gx.beginPath();gx.arc(p.x,p.y,d.size*(.72+p.z*.45),0,Math.PI*2);gx.fillStyle=`rgba(${sh},${d.coast?226:202},255,${al})`;gx.fill();});
+      const mps=topMarkers.map(m=>({...m,pt:project(m.lat,m.lon)}));
+      const ecm=mps.find(m=>m.home),ec=ecm.pt;
+      markerPos.clear();mps.forEach(m=>{if(m.pt.z>0)markerPos.set(m.country,{x:m.pt.x,y:m.pt.y,data:m});});
+      const targets=[project(.70,-1.82),project(.88,.35),project(-.34,-.75)];
+      if(ec.z>0){
+        targets.forEach((t,i)=>drawArc(ec,t,.22,i*9));
+        const pa=.5+.5*Math.sin(time*2.4),pb=.5+.5*Math.sin(time*2.4+Math.PI);
+        const halo=gx.createRadialGradient(ec.x,ec.y,0,ec.x,ec.y,34+pa*10);halo.addColorStop(0,"rgba(84,224,157,.45)");halo.addColorStop(1,"transparent");
+        gx.beginPath();gx.arc(ec.x,ec.y,42,0,Math.PI*2);gx.fillStyle=halo;gx.fill();
+        gx.beginPath();gx.arc(ec.x,ec.y,16+pa*7,0,Math.PI*2);gx.strokeStyle=`rgba(84,224,157,${.32-pa*.1})`;gx.lineWidth=1.6;gx.stroke();
+        gx.beginPath();gx.arc(ec.x,ec.y,8+pb*2,0,Math.PI*2);gx.strokeStyle="rgba(84,224,157,.72)";gx.lineWidth=1.8;gx.stroke();
+        gx.beginPath();gx.arc(ec.x,ec.y,5.5,0,Math.PI*2);gx.fillStyle="#54e09d";gx.fill();
+        const ll=ec.x>w*.7,lx=ec.x+(ll?-16:16);gx.textAlign=ll?"right":"left";gx.textBaseline="middle";
+        gx.font="900 13px Inter,system-ui";gx.fillStyle="rgba(255,255,255,.92)";gx.fillText("ECUADOR",lx,ec.y-8);
+        gx.font="800 10px Inter,system-ui";gx.fillStyle="rgba(84,224,157,.84)";gx.fillText("TEA 29,6% · 1.º LATAM",lx,ec.y+8);
+      }
+      mps.filter(m=>!m.home&&m.pt.z>0).forEach((m,i)=>{const p=m.pt,pu=.5+.5*Math.sin(time*2.2+i);gx.beginPath();gx.arc(p.x,p.y,13+pu*4,0,Math.PI*2);gx.strokeStyle=m.color+"66";gx.lineWidth=1.2;gx.stroke();gx.beginPath();gx.arc(p.x,p.y,4.5,0,Math.PI*2);gx.fillStyle=m.color;gx.fill();const ll=p.x>w*.68,lx=p.x+(ll?-14:14);gx.textAlign=ll?"right":"left";gx.textBaseline="middle";gx.font="900 10.5px Inter,system-ui";gx.fillStyle="rgba(255,255,255,.88)";gx.fillText(`${m.rank} ${m.country}`,lx,p.y-7);gx.font="800 9.5px Inter,system-ui";gx.fillStyle=m.color;gx.fillText(`TEA ${m.tea}`,lx,p.y+7);});
+      rotation+=reduceMotion?0:.003;requestAnimationFrame(drawGlobe);
+    }
+    drawGlobe();
+    gc.addEventListener("pointermove",e=>{
+      const rect=gc.getBoundingClientRect(),mx=(e.clientX-rect.left)*(w/rect.width),my=(e.clientY-rect.top)*(h/rect.height);
+      let found=null;markerPos.forEach(pos=>{if(Math.hypot(mx-pos.x,my-pos.y)<22)found=pos.data;});
+      if(found&&tip){tip.innerHTML=`<strong>${found.rank} ${found.country}</strong><span>TEA ${found.tea}${found.home?" · 1.º en América Latina":""}</span>`;
+        const rx=e.clientX-rect.left,ry=e.clientY-rect.top;
+        tip.style.left=(rx+14)+"px";tip.style.top=Math.max(8,ry-44)+"px";tip.classList.add("show");gc.style.cursor="pointer";
+      }else{tip?.classList.remove("show");gc.style.cursor="crosshair";}
+    });
+    gc.addEventListener("pointerleave",()=>tip?.classList.remove("show"));
+  })();
+
+  // SIMULADOR CON ESTADO
+  const verdicts={
+    capital:`<h4>Capital para escalar</h4>
+      <p>La mayor mortalidad empresarial ocurre entre los 3 y 42 meses, justo cuando el financiamiento más importa.</p>
+      <p><span class="verdict-stat red">2,89/10 en financiamiento</span><span class="verdict-stat red">puesto 51 de 53 países GEM</span></p>
+      <p>La prioridad: instrumentos de capital paciente para escalar, no solo para arrancar.</p>`,
+    formal:`<h4>Formalización útil</h4>
+      <p>Registrarse sin beneficios concretos se percibe como carga. Por eso el 70 % opera sin RUC.</p>
+      <p><span class="verdict-stat red">70 % de la TEA sin RUC</span><span class="verdict-stat red">solo 9,2 % en Supercias</span></p>
+      <p>El registro debe abrir puertas reales a crédito, compras públicas y programas de apoyo.</p>`,
+    ia:`<h4>IA y productividad</h4>
+      <p>Hay disposición para usar IA, pero faltan los cimientos: datos organizados, nube y procesos estructurados.</p>
+      <p><span class="verdict-stat red">33,8 % usa analítica de datos</span><span class="verdict-stat">región: 47,7 %</span></p>
+      <p>Primero digitalización profunda, luego IA. No al revés.</p>`,
+    entorno:`<h4>Entorno y resiliencia</h4>
+      <p>El miedo al fracaso y la inseguridad son frenos reales, no solo culturales.</p>
+      <p><span class="verdict-stat red">50,6 % no emprendería por miedo al fracaso</span><span class="verdict-stat red">13,12 % cierra por delincuencia</span></p>
+      <p>Redes de mentoría, segunda oportunidad y condiciones básicas de seguridad para operar.</p>`
+  };
+  const verdictBox=document.getElementById("verdictBox");
+  const simCounterText=document.getElementById("simCounterText");
+  const pips=[0,1,2,3].map(i=>document.getElementById("pip"+i));
+  const simCards=[...document.querySelectorAll(".sim-card")];
+  let seenCount=0;
+  simCards.forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      simCards.forEach(b=>b.classList.remove("selected"));
+      btn.classList.add("selected");
+      if(!btn.classList.contains("seen")){
+        btn.classList.add("seen");
+        if(pips[seenCount])pips[seenCount].classList.add("filled");
+        seenCount++;
+        simCounterText.textContent=seenCount===4?"Todas las palancas exploradas":seenCount+" de 4 exploradas";
+      }
+      verdictBox.innerHTML=verdicts[btn.dataset.verdict];
+      verdictBox.classList.remove("show");void verdictBox.offsetWidth;
+      verdictBox.classList.add("show");
+    });
+  });
+
+  // QUIZ
+  const quiz=[
+    {q:"¿Qué significa TEA en la metodología GEM?",opts:["Tasa de Empresas Activas","Actividad emprendedora temprana","Total de empleo autónomo","Tiempo de establecimiento administrativo"],correct:1,fb:"TEA (Total Early-stage Entrepreneurial Activity): porcentaje de adultos que inician o tienen un negocio de menos de 42 meses."},
+    {q:"¿Cuál es el valor de la TEA en Ecuador 2025?",opts:["19,4 %","29,63 %","38,1 %","15,7 %"],correct:1,fb:"29,63 % posiciona a Ecuador 2.º en el mundo, superando a Chile (29,35 %)."},
+    {q:"¿Cuántos emprendimientos tempranos hay por cada negocio establecido?",opts:["1,5","2,8","4,5","7,2"],correct:2,fb:"29,63 / 6,52 ≈ 4,5. Por cada negocio que supera los 42 meses, hay 4,5 en fase temprana."},
+    {q:"¿Cuál fue la caída del EBO entre 2024 y 2025?",opts:["Bajó un 10 %","Se mantuvo igual","Cayó aproximadamente un 51 %","Aumentó ligeramente"],correct:2,fb:"El EBO pasó de 13,26 % a 6,52 %: caída del 51 % en un año, mínimo histórico del estudio GEM en Ecuador."},
+    {q:"¿Por qué razón emprende la mayoría de la TEA en Ecuador?",opts:["Vio una oportunidad de negocio","Por vocación o pasión","Porque los empleos son escasos","Para continuar un negocio familiar"],correct:2,fb:"El 91,5 % cita 'ganarse la vida porque los empleos son escasos'. Emprendimiento mayoritariamente por necesidad, no por oportunidad."},
+    {q:"¿Cuál fue la tercera causa de cierre de negocios en 2025, sin precedente en el estudio?",opts:["Falta de capital","Problemas de rentabilidad","Delincuencia y extorsión","Competencia excesiva"],correct:2,fb:"La delincuencia y extorsión causó el 13,12 % de los cierres, un factor completamente nuevo en el historial del GEM Ecuador."},
+    {q:"¿Qué mide el NECI?",opts:["Nuevas empresas inscritas","Condiciones del ecosistema emprendedor","Tasa de crédito a pymes","Exportaciones de emprendimientos"],correct:1,fb:"El NECI evalúa 13 condiciones marco según expertos. Ecuador: 4,04/10 — puesto 42/53 en 2025."},
+    {q:"¿Por qué el talento calificado no desarrolla capacidades avanzadas en el ecosistema emprendedor ecuatoriano?",opts:["Porque no quiere aprender nuevas tecnologías","Porque abandona el negocio cuando aparece empleo formal","Porque el mercado no demanda innovación","Porque la educación universitaria es de baja calidad"],correct:1,fb:"El talento con educación superior representa el 25,73 % de los nacientes pero solo el 18,85 % de los establecidos. Se va cuando aparece un empleo formal. El desafío no es la voluntad, son las condiciones habilitadoras."},
+    {q:"Ecuador tiene la TEA más alta de América Latina pero la EBO debajo del promedio regional. ¿Qué implica eso?",opts:["Hay que fomentar aún más la creación de empresas","La prioridad debe ser apoyar la consolidación, no solo el arranque","El problema es la falta de emprendedores con visión","Ecuador necesita más educación financiera básica"],correct:1,fb:"Como señala el GEM Global 2025/26: 'la supervivencia y el crecimiento, no solo la creación, son los desafíos que definen el emprendimiento'."}
+  ];
+  let quizIdx=0,score=0,answered=false;
+  const qQuestion=document.getElementById("quizQuestion"),qOptions=document.getElementById("quizOptions");
+  const qCounter=document.getElementById("quizCounter"),qProgress=document.getElementById("quizProgress");
+  const qFeedback=document.getElementById("quizFeedback"),qPlay=document.getElementById("quizPlay");
+  const qStep=document.getElementById("quizStep");
+  const qResult=document.getElementById("quizResult"),qScore=document.getElementById("quizScore"),qMsg=document.getElementById("quizMsg");
+
+  function renderQuiz(){
+    const item=quiz[quizIdx];answered=false;
+    qStep.style.animation="none";void qStep.offsetWidth;qStep.style.animation="";
+    qCounter.textContent=`Pregunta ${quizIdx+1} de ${quiz.length}`;
+    qProgress.style.width=`${quizIdx/quiz.length*100}%`;
+    qQuestion.textContent=item.q;qOptions.innerHTML="";
+    qFeedback.className="quiz-feedback";qFeedback.textContent="";
+    item.opts.forEach((opt,i)=>{
+      const btn=document.createElement("button");btn.className="quiz-option";btn.textContent=opt;
+      btn.addEventListener("click",()=>answerQuiz(i,btn));qOptions.appendChild(btn);
+    });
+  }
+  function answerQuiz(choice,btn){
+    if(answered)return;answered=true;const item=quiz[quizIdx];
+    [...qOptions.children].forEach((b,i)=>{b.disabled=true;if(i===item.correct)b.classList.add("correct");});
+    const ok=choice===item.correct;if(ok)score++;else btn.classList.add("wrong");
+    if(item.fb){qFeedback.textContent=item.fb;qFeedback.className=`quiz-feedback show ${ok?"correct-fb":"wrong-fb"}`;}
+    setTimeout(()=>{quizIdx++;if(quizIdx<quiz.length)renderQuiz();else finishQuiz();},ok?1500:2000);
+  }
+  function finishQuiz(){
+    qProgress.style.width="100%";qPlay.style.display="none";qResult.classList.add("show");
+    qScore.textContent=`${score}/${quiz.length}`;
+    qMsg.textContent=score>=8?"Excelente. Captaste tanto las cifras como el argumento: Ecuador necesita consolidar, no solo crear.":score>=6?"Buena base. Revisa la caída del EBO y las motivaciones: ahí está el corazón del diagnóstico.":"Conviene volver a la ruta. La clave es entender por qué la TEA alta convive con una EBO en mínimos históricos.";
+  }
+  document.getElementById("resetQuiz").addEventListener("click",()=>{
+    quizIdx=0;score=0;answered=false;qPlay.style.display="block";qResult.classList.remove("show");renderQuiz();
+  });
+  renderQuiz();
+
+  // LIGHTBOX
+  const lgOverlay=document.getElementById("lgOverlay");
+  const lgImg=document.getElementById("lgImg");
+  const lgClose=document.getElementById("lgClose");
+  function openLightbox(src,alt){
+    lgImg.src=src;lgImg.alt=alt||"";
+    lgOverlay.classList.add("open");
+    document.body.style.overflow="hidden";
+  }
+  function closeLightbox(){
+    lgOverlay.classList.remove("open");
+    document.body.style.overflow="";
+  }
+  document.querySelectorAll(".evidence-card img,.fig-frame img").forEach(img=>{
+    img.style.cursor="zoom-in";
+    img.addEventListener("click",()=>openLightbox(img.src,img.alt));
+  });
+  lgClose.addEventListener("click",closeLightbox);
+  lgOverlay.addEventListener("click",e=>{if(e.target===lgOverlay)closeLightbox();});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLightbox();});
+  </script>
+</body>
+</html>

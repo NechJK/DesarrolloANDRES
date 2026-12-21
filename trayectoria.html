@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+   <head>
+      <meta charset="utf-8"/>
+      <script>
+      // Evita que el navegador salte de forma nativa al #ancla de la URL
+      // antes de que Locomotive Scroll tome el control: ese salto nativo
+      // deja el scroll congelado en esa posición en cuanto Locomotive activa
+      // su overflow:hidden, y ya no se puede subir ni bajar después. Se
+      // guarda el hash y se limpia de la URL; initInitialHashScroll() lo
+      // aplica a mano una vez que Locomotive está listo.
+      if (window.location.hash) {
+        window.__pendingHash = window.location.hash;
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      </script>
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>Trayectoria • Andrés Barriga</title>
+      <meta name="description" content="Perfil de Andrés Barriga, MBA, consultor en estrategia e inteligencia artificial aplicada a negocios."/>
+      <link rel="preload" as="font" href="assets/fonts/NeueMontreal-Regular.otf" type="font/otf" crossorigin="anonymous">
+      <link href="assets/css/vendor/normalize.css?v=20261030T140000" rel="stylesheet">
+      <link href="assets/css/vendor/locomotive-scroll.css?v=20261030T140000" rel="stylesheet">
+      <link href="assets/css/vendor/styleguide.css?v=20261030T140000" rel="stylesheet">
+      <link href="assets/css/reference_components.css?v=20261030T140000" rel="stylesheet">
+      <link href="assets/css/reference_style_new.css?v=20261030T140000" rel="stylesheet">
+      <link href="assets/css/premium_animations.css?v=20261030T160000" rel="stylesheet">
+   </head>
+   <body data-barba="wrapper">
+      <div class="no-scroll-overlay"></div>
+      <div class="loading-container">
+         <div class="loading-screen">
+            <div class="rounded-div-wrap top"><div class="rounded-div"></div></div>
+            <div class="loading-words">
+               <h2 class="active">Trayectoria<div class="dot"></div></h2>
+            </div>
+            <div class="rounded-div-wrap bottom"><div class="rounded-div"></div></div>
+         </div>
+      </div>
+      <main class="main" id="sobre-mi-page" data-barba="container" data-barba-namespace="about">
+         <div class="btn btn-hamburger">
+            <div class="btn-click magnetic" data-strength="50" data-strength-text="25">
+               <div class="btn-fill"></div>
+               <div class="btn-text">
+                  <div class="btn-bars"></div>
+                  <span class="btn-text-inner">Menu</span>
+               </div>
+            </div>
+         </div>
+         <div class="overlay fixed-nav-back"></div>
+         <div class="fixed-nav theme-dark">
+            <div class="fixed-nav-rounded-div">
+               <div class="rounded-div-wrap"><div class="rounded-div"></div></div>
+            </div>
+            <div class="fixed-nav-inner">
+               <div class="row nav-row">
+                  <h5>Navegación</h5>
+                  <div class="stripe"></div>
+                  <ul class="links-wrap">
+                     <li class="btn btn-link"><a href="index.html#home" class="btn-click magnetic" data-strength="24" data-strength-text="12"><span class="btn-text"><span class="btn-text-inner">Inicio</span></span></a></li>
+                     <li class="btn btn-link active"><a href="trayectoria.html" class="btn-click magnetic" data-strength="24" data-strength-text="12"><span class="btn-text"><span class="btn-text-inner">Trayectoria</span></span></a></li>
+                     <li class="btn btn-link"><a href="servicios.html" class="btn-click magnetic" data-strength="24" data-strength-text="12"><span class="btn-text"><span class="btn-text-inner">Servicios</span></span></a></li>
+                     <li class="btn btn-link"><a href="asesorias.html" class="btn-click magnetic" data-strength="24" data-strength-text="12"><span class="btn-text"><span class="btn-text-inner">Asesorías</span></span></a></li>
+                     <li class="btn btn-link"><a href="contacto.html" class="btn-click magnetic" data-strength="24" data-strength-text="12"><span class="btn-text"><span class="btn-text-inner">Contacto</span></span></a></li>
+                  </ul>
+               </div>
+               <div class="row social-row">
+                  <div class="stripe"></div>
+                  <div class="socials">
+                     <h5>Redes sociales</h5>
+                     <ul class="social-icons">
+                        <li class="btn btn-link btn-link-external"><a href="https://www.instagram.com/andresbarrigag/" target="_blank" class="btn-click magnetic" data-strength="20" data-strength-text="10"><span class="btn-text"><span class="btn-text-inner" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1.2"></circle></svg></span></span></a></li>
+                        <li class="btn btn-link btn-link-external"><a href="https://www.linkedin.com/in/andresbarrigag/" target="_blank" class="btn-click magnetic" data-strength="20" data-strength-text="10"><span class="btn-text"><span class="btn-text-inner" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9.5V18"></path><path d="M6.5 6.5v.1"></path><path d="M11 18v-8.5"></path><path d="M11 13.2c0-2.6 1.4-4 3.5-4 2 0 3 1.4 3 3.8v5"></path></svg></span></span></a></li>
+                     </ul>
+                  </div>
+               </div>
+            </div>
+         </div>
+         <div class="main-wrap" data-scroll-container>
+            <header class="section services-page-header about-page-header theme-dark" data-scroll-section>
+               <div class="nav-bar">
+                  <div class="credits-top">
+                     <div class="btn btn-link btn-left-top">
+                        <a href="index.html" class="btn-click magnetic" data-strength="20" data-strength-text="10">
+                           <span class="btn-text"><div class="credit"><span>©</span></div><div class="cbd"><span class="code-by">Adopción IA</span></div></span>
+                        </a>
+                     </div>
+                  </div>
+                  <ul class="links-wrap">
+                     <li class="btn btn-link"><a href="trayectoria.html" class="btn-click magnetic" data-strength="20" data-strength-text="10"><span class="btn-text"><span class="btn-text-inner">Trayectoria</span></span></a></li>
+                     <li class="btn btn-link"><a href="servicios.html" class="btn-click magnetic" data-strength="20" data-strength-text="10"><span class="btn-text"><span class="btn-text-inner">Servicios</span></span></a></li>
+                     <li class="btn btn-link"><a href="asesorias.html" class="btn-click magnetic" data-strength="20" data-strength-text="10"><span class="btn-text"><span class="btn-text-inner">Asesorías</span></span></a></li>
+                     <li class="btn btn-link"><a href="contacto.html" class="btn-click magnetic" data-strength="20" data-strength-text="10"><span class="btn-text"><span class="btn-text-inner">Contacto</span></span></a></li>
+                     <li class="btn btn-link btn-menu"><div class="btn-click magnetic" data-strength="20" data-strength-text="10"><div class="btn-text"><span class="btn-text-inner">Menu</span></div></div></li>
+                  </ul>
+               </div>
+               <div class="container">
+                  <div class="row">
+                     <div class="flex-col">
+                        <h1 class="once-in">Trayectoria</h1>
+                        <p class="once-in">Estrategia e inteligencia artificial aplicada a negocios.</p>
+                     </div>
+                  </div>
+               </div>
+            </header>
+            <section class="section home-intro about-menu-section" data-scroll-section>
+               <div class="container medium">
+                  <div class="row">
+                     <div class="flex-col">
+                        <div class="about-menu-layout">
+                           <figure class="about-menu-photo fade-in animate">
+                              <img src="assets/images/about/foto_sobre_mi.webp" alt="Andrés Barriga" width="1280" height="854" decoding="async" loading="lazy">
+                           </figure>
+                           <div class="about-profile fade-in animate">
+                           <h4 class="span-lines animate">Andrés Barriga, MBA</h4>
+                           <p>Andrés Barriga, MBA. Consultor en estrategia e inteligencia artificial aplicada a negocios. Su trabajo se enfoca en ayudar a organizaciones a incorporar IA de forma práctica, con resultados concretos en productividad, eficiencia y automatización.</p>
+                           <p>Ha acompañado a equipos directivos en la identificación de oportunidades de mejora y en la construcción de soluciones que se integran al trabajo diario. Dirige equipos de desarrollo con IA para empresas nacionales y multinacionales, con experiencia en sectores como salud, acuicultura, agroindustria y educación ejecutiva.</p>
+                           <p>Docente universitario de MBA y co-autor del informe GEM Ecuador 2024-2025 en el capítulo de transformación digital e IA/p>
+                           </div>
+                           <div class="about-stats">
+                              <div><strong class="js-stat-number" data-stat-value="500" data-stat-suffix="+">0+</strong><span>empresarios y gerentes capacitados</span></div>
+                              <div><strong class="js-stat-number" data-stat-min="30" data-stat-max="60" data-stat-suffix="%">0 - 0%</strong><span>reducción de tiempo operativo lograda</span></div>
+                              <div><strong class="js-stat-number" data-stat-value="3" data-stat-suffix=" m">0 m</strong><span>plazo promedio de retorno de inversión</span></div>
+                           </div>
+                           <div class="about-timeline-heading">
+                              <span>TRAYECTORIA • IA • IMPACTO</span>
+                              <h3>Construyendo impacto<br>real con IA</h3>
+                           </div>
+                           <div class="about-timeline" aria-label="Trayectoria profesional">
+                              <article class="about-timeline-item fade-in animate">
+                                 <figure class="about-timeline-media"><img src="assets/images/about/fundacion_imagen .webp" alt="Fundación Ambulancia Deseo Ecuador" width="491" height="422" decoding="async" loading="lazy"></figure>
+                                 <div class="about-timeline-content">
+                                    <span class="about-timeline-category">Impacto social</span>
+                                    <span class="about-timeline-year">2019 — Actualidad</span>
+                                    <h5>Presidente de Fundación Ambulancia Deseo Ecuador</h5>
+                                    <p>Liderazgo de iniciativas de impacto social enfocadas en acompañar a pacientes con enfermedades catastróficas y sus familias.</p>
+                                    <p>Desarrollo de programas de voluntariado y proyectos que conectan innovación, empatía y transformación humana.</p>
+                                    <span class="about-timeline-badge">Impacto Social</span>
+                                 </div>
+                              </article>
+                              <article class="about-timeline-item fade-in animate">
+                                 <figure class="about-timeline-media"><img src="assets/images/about/docencia_imagen.webp" alt="Docencia e investigación en inteligencia artificial" width="1600" height="900" decoding="async" loading="lazy"></figure>
+                                 <div class="about-timeline-content">
+                                    <span class="about-timeline-category">Educación</span>
+                                    <span class="about-timeline-year">2021</span>
+                                    <h5>Docencia e investigación en IA</h5>
+                                    <p>Integración de inteligencia artificial en liderazgo, negocios digitales y transformación educativa en UEES.</p>
+                                    <p>Participación en proyectos de investigación sobre transformación digital y aplicación de IA en educación y negocios.</p>
+                                    <span class="about-timeline-badge">UEES</span>
+                                 </div>
+                              </article>
+                              <article class="about-timeline-item fade-in animate">
+                                 <figure class="about-timeline-media"><img src="assets/images/about/emprende_imagen.webp" alt="Workshop Emprende IA" width="1600" height="900" decoding="async" loading="lazy"></figure>
+                                 <div class="about-timeline-content">
+                                    <span class="about-timeline-category">Innovación</span>
+                                    <span class="about-timeline-year">2023</span>
+                                    <h5>Emprende IA</h5>
+                                    <p>Creación de workshops y programas prácticos para acelerar la adopción de IA en estudiantes, emprendedores y docentes.</p>
+                                    <p>Desarrollo de sesiones sobre automatización, creación de asistentes, productividad y herramientas emergentes de IA.</p>
+                                    <span class="about-timeline-badge">Emprende IA</span>
+                                 </div>
+                              </article>
+                              <article class="about-timeline-item fade-in animate">
+                                 <figure class="about-timeline-media"><img src="assets/images/about/consultoria_imagen.webp" alt="Consultoría y aceleración empresarial con IA" width="1600" height="900" decoding="async" loading="lazy"></figure>
+                                 <div class="about-timeline-content">
+                                    <span class="about-timeline-category">Consultoría</span>
+                                    <span class="about-timeline-year">2024</span>
+                                    <h5>Consultoría y aceleración empresarial</h5>
+                                    <p>Capacitación e implementación de inteligencia artificial aplicada en empresas y equipos ejecutivos.</p>
+                                    <p>Desarrollo de programas de aceleración, automatización y productividad para organizaciones y formación In-House.</p>
+                                    <span class="about-timeline-badge">Consultoría</span>
+                                 </div>
+                              </article>
+                              <article class="about-timeline-item fade-in animate">
+                                 <figure class="about-timeline-media"><img src="assets/images/about/2025_imagen.webp" alt="Expansión e impacto en IA aplicada" width="1600" height="900" decoding="async" loading="lazy"></figure>
+                                 <div class="about-timeline-content">
+                                    <span class="about-timeline-category">IA aplicada</span>
+                                    <span class="about-timeline-year">2025</span>
+                                    <h5>Expansión e impacto</h5>
+                                    <p>Más de 500 empresarios, gerentes, docentes y emprendedores capacitados en inteligencia artificial aplicada.</p>
+                                    <p>Expansión de workshops, mentorías y programas de innovación aplicada en negocios, educación y emprendimiento.</p>
+                                    <span class="about-timeline-badge">Impacto</span>
+                                 </div>
+                              </article>
+                              <article class="about-timeline-item fade-in animate">
+                                 <figure class="about-timeline-media"><img src="assets/images/about/mentorias_imagen.webp" alt="Mentorías IA en centro de emprendimiento Eureka" width="960" height="1280" decoding="async" loading="lazy"></figure>
+                                 <div class="about-timeline-content">
+                                    <span class="about-timeline-category">Innovación educativa</span>
+                                    <span class="about-timeline-year">2025</span>
+                                    <h5>Mentorías IA</h5>
+                                    <p>Iniciativa dentro del centro de emprendimiento Eureka para desarrollar en los estudiantes una mentalidad intraemprendedora.</p>
+                                    <p>Uso de inteligencia artificial para identificar puntos de dolor y acelerar la construcción de soluciones que aporten valor dentro de las organizaciones.</p>
+                                    <span class="about-timeline-badge">Eureka</span>
+                                 </div>
+                              </article>
+                              <article class="about-timeline-item fade-in animate">
+                                 <figure class="about-timeline-media"><img src="assets/images/about/gem_imagen.webp" alt="Global Entrepreneurship Monitor Ecuador 2026" width="1280" height="854" decoding="async" loading="lazy"></figure>
+                                 <div class="about-timeline-content">
+                                    <span class="about-timeline-category">Investigación</span>
+                                    <span class="about-timeline-year">2026</span>
+                                    <h5>GEM 2026</h5>
+                                    <p>Parte de los autores del Global Entrepreneurship Monitor a nivel Ecuador, contribuyendo al apartado de transformación digital, innovación e inteligencia artificial.</p>
+                                    <p>Análisis de la oportunidad de los emprendimientos en Ecuador frente a la adopción de nuevas tecnologías.</p>
+                                    <span class="about-timeline-badge">GEM Ecuador</span>
+                                 </div>
+                              </article>
+                              <article class="about-timeline-item about-timeline-item--featured about-guinness-flip" data-guinness-flip role="button" tabindex="0" aria-label="Alternar video Guinness World Record">
+                                 <div class="about-guinness-flip__inner">
+                                    <div class="about-guinness-flip__face about-guinness-flip__face--front">
+                                       <img src="assets/images/about/record_guiness_flip.webp" alt="Cartel Guinness World Record" width="1600" height="900" decoding="async" loading="lazy">
+                                    </div>
+                                    <div class="about-guinness-flip__face about-guinness-flip__face--back">
+                                       <video src="assets/videos/about/video_record_guiness.mp4" preload="none" muted loop playsinline aria-hidden="true"></video>
+                                       <div class="about-timeline-content">
+                                          <span class="about-timeline-category">Guinness Record</span>
+                                          <span class="about-timeline-year">2026</span>
+                                          <h5>Guinness World Record</h5>
+                                          <p>Facilitador del Largest AI Assistant Workshop en la Universidad Espíritu Santo (UEES), guiando paso a paso la construcción de asistentes con IA durante el evento que obtuvo el récord mundial Guinness.</p>
+                                          <p>Participación en una iniciativa internacional enfocada en democratizar el aprendizaje práctico de inteligencia artificial.</p>
+                                          <span class="about-timeline-badge">Guinness Record</span>
+                                       </div>
+                                    </div>
+                                 </div>
+                              </article>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </section>
+            <div class="footer-rounded-div" data-scroll-section>
+               <div class="rounded-div-wrap"><div class="rounded-div"></div></div>
+            </div>
+            <div class="footer-wrap footer-footer-wrap theme-dark" data-scroll-section>
+               <footer class="section footer" data-scroll data-scroll-speed="-4" data-scroll-position="bottom">
+                  <div class="container medium">
+                     <div class="row"><div class="flex-col"><h2><span>Colaboremos juntos</span></h2></div></div>
+                     <div class="row">
+                        <div class="flex-col">
+                           <div class="stripe"></div>
+                           <div class="btn-fixed">
+                              <div class="btn btn-round" data-scroll data-scroll-speed="-1" data-scroll-direction="horizontal" data-scroll-position="bottom" data-scroll-offset="-50%, 0">
+                                 <a href="contacto.html" class="btn-click magnetic" data-strength="100" data-strength-text="50">
+                                    <div class="btn-fill"></div>
+                                    <span class="btn-text"><span class="btn-text-inner">Contacto</span></span>
+                                 </a>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                     <div class="row">
+                        <div class="flex-col">
+                           <div class="btn btn-normal"><a href="mailto:consultoria@andresbarriga.com" class="btn-click magnetic" data-strength="25" data-strength-text="15"><div class="btn-fill"></div><span class="btn-text"><span class="btn-text-inner change">consultoria@andresbarriga.com</span></span></a></div>
+                        </div>
+                     </div>
+                  </div>
+<div class="container no-padding">
+                     <div class="row bottom-footer">
+                        <div class="flex-col">
+                           <div class="credits"><h5>Version</h5><p>2026</p></div>
+                           <div class="time"><h5>Local time</h5><p><span id="timeSpan">Quito, Ecuador</span></p></div>
+                        </div>
+                        <div class="flex-col">
+                           <div class="socials">
+                              <h5>Redes sociales</h5>
+                              <ul class="social-icons">
+                                 <li class="btn btn-link btn-link-external"><a href="https://www.instagram.com/andresbarrigag/" target="_blank" class="btn-click magnetic" data-strength="20" data-strength-text="10"><span class="btn-text"><span class="btn-text-inner" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1.2"></circle></svg></span></span></a></li>
+                                 <li class="btn btn-link btn-link-external"><a href="https://www.linkedin.com/in/andresbarrigag/" target="_blank" class="btn-click magnetic" data-strength="20" data-strength-text="10"><span class="btn-text"><span class="btn-text-inner" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9.5V18"></path><path d="M6.5 6.5v.1"></path><path d="M11 18v-8.5"></path><path d="M11 13.2c0-2.6 1.4-4 3.5-4 2 0 3 1.4 3 3.8v5"></path></svg></span></span></a></li>
+                              </ul>
+                              <div class="stripe"></div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </footer>
+               <div class="overlay overlay-gradient"></div>
+            </div>
+         </div>
+      </main>
+      <script defer src="assets/js/vendor/jquery-3.5.1.min.js?v=20261030T140000"></script>
+      <script defer src="assets/js/vendor/js.cookie.min.js?v=20261030T140000"></script>
+      <script defer src="assets/js/vendor/gsap.min.js?v=20261030T140000"></script>
+      <script defer src="assets/js/vendor/ScrollTrigger.min.js?v=20261030T140000"></script>
+      <script defer src="assets/js/vendor/barba.core.min.js?v=20261030T140000"></script>
+      <script defer src="assets/js/vendor/lazyload.min.js?v=20261030T140000"></script>
+      <script defer src="assets/js/vendor/locomotive-scroll.min.js?v=20261030T140000"></script>
+      <script defer src="assets/js/reference_index_new.js?v=20261030T140000"></script>
+      <script defer src="assets/js/premium_animations.js?v=20261030T160000"></script>
+   </body>
+</html>
