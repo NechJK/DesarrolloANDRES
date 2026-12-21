@@ -3399,7 +3399,7 @@ main.touch .main-wrap {
 .focus-accordion-section .grid-sub-title h5 {
    color: #22333B;
    font-size: calc(clamp(1.15em, 1.8vw, 1.75em) - 4pt);
-   font-family: "Montserrat", sans-serif;
+   font-family: "Dennis Sans", Arial, sans-serif;
    font-weight: 450;
    letter-spacing: 0;
 }
@@ -9189,7 +9189,7 @@ main.touch .case-intro-image .btn-wrap {
    display: block;
    margin-bottom: .15em;
    color: #E9D9C2;
-   font-family: "Montserrat", sans-serif;
+   font-family: "Dennis Sans", Arial, sans-serif;
    font-size: clamp(1.193rem, calc(1vw + .333rem), 1.333rem);
    font-weight: 800;
    line-height: 1;
@@ -9398,7 +9398,7 @@ main.touch .case-intro-image .btn-wrap {
 #servicios-page .services-roi strong span:last-child {
    display: inline;
    color: #22333B;
-   font-family: "Montserrat", sans-serif;
+   font-family: "Dennis Sans", Arial, sans-serif;
    font-weight: 800;
    letter-spacing: -.065em;
    line-height: .92;
@@ -9450,7 +9450,7 @@ main.touch .case-intro-image .btn-wrap {
    left: clamp(.32em, 2.8vw, .55em);
    top: clamp(.34em, 2.8vw, .55em);
    z-index: 0;
-   font-family: "Montserrat", sans-serif;
+   font-family: "Dennis Sans", Arial, sans-serif;
    font-size: clamp(4.2rem, 7vw, 6.2rem);
    font-weight: 800;
 }
@@ -9616,7 +9616,7 @@ body:has(#home) .main-wrap {
 .home-header .row .flex-col h4 {
    position: relative;
    z-index: 1;
-   font-family: "Montserrat", sans-serif;
+   font-family: "Dennis Sans", Arial, sans-serif;
    font-weight: 300;
    line-height: 1.15;
    letter-spacing: -0.02em;
@@ -9860,7 +9860,7 @@ main.touch,
 
 #servicios .services-heading h2 {
    color: #0A0908;
-   font-family: "Montserrat", sans-serif;
+   font-family: "Dennis Sans", Arial, sans-serif;
    font-weight: 800;
    letter-spacing: -.065em;
    line-height: .92;

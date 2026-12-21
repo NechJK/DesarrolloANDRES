@@ -1,0 +1,6 @@
+{
+  "name": "andresbarriga/contact",
+  "description": "Private contact endpoint for the static corporate site",
+  "require": {"php": ">=8.2", "ext-openssl": "*", "phpmailer/phpmailer": "^7.0"},
+  "config": {"sort-packages": true}
+}
