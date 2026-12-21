@@ -105,3 +105,5 @@ Si tu página necesita algo de eso, avísame para autorizarlo. Los bloques `<scr
 ## Páginas de servicio
 
 `servicio-alfabetizacion.html`, `servicio-curso-ejecutivo.html` y `servicio-aceleracion.html` usan las clases `svc-*` del CSS compartido (sección "PÁGINA DE SERVICIO"). Todo su contenido sale de `servicios.html` y `trayectoria.html`; no hay precios ni testimonios porque Andrés no los ha dado. El botón lleva a `contacto.html?solucion=<identificador>` (`alfabetizacion-en-ia`, `curso-ejecutivo-ia`, `aceleracion-por-areas`). El inicio y `servicios.html` ya enlazan a las tres (en `servicios.html`, de Anthony, solo se agregó un botón por tarjeta).
+
+`servicios.html` y las tres páginas de servicio terminan con el formulario de consultoría en el pie (en lugar de "Colaboremos juntos"); los botones "Pedir una consultoría" de las páginas de servicio bajan hasta él (`#consultoria`). El inicio conserva el pie original.
