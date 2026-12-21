@@ -11241,7 +11241,6 @@ h5 {
 @media (prefers-reduced-motion: reduce) {
    .svc-faq summary::after { transition: none; }
 }
-=======
 /* ===== PRUEBAS Y VOCES (trayectoria) ===== */
 .proof { grid-column: 1 / -1; width: 100%; box-sizing: border-box; max-width: 1100px; margin: 7rem auto 5rem; padding: 0 1.5rem; text-align: center; }
 .proof-kicker { display: block; font-size: .8rem; letter-spacing: .28em; color: #5E503F; margin-bottom: 1rem; }
@@ -11342,4 +11341,8 @@ h5 {
 @media screen and (max-width: 1000px) {
   .nav-bar .links-wrap li { display: none; }
   .nav-bar .links-wrap li:last-child { display: block; }
+}
+/* Testimonios en celular: dentro del ancho de la columna, sin salirse por la derecha */
+@media (max-width: 640px) {
+  .proof { margin: 4rem 0 3rem; padding: 0; max-width: none; }
 }
