@@ -15,14 +15,20 @@
     if (!raiz || raiz.dataset.listo) return;
     raiz.dataset.listo = '1';
     var tabs = raiz.querySelector('.voices-tabs'), panel = raiz.querySelector('.voices-panel');
-    function mostrar(i) {
-      var v = VOCES[i];
-      tabs.querySelectorAll('button').forEach(function (b, k) { b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1; });
+    var primera = true;
+    function pintarPanel(v) {
       panel.replaceChildren();
       if (v.ejemplo) { var e = document.createElement('span'); e.className = 'voices-badge'; e.textContent = 'Texto de demostración · pendiente de aprobación de la empresa'; panel.append(e); }
       var q = document.createElement('blockquote'); q.textContent = '“' + v.texto + '”';
       var c = document.createElement('figcaption'), n = document.createElement('strong'); n.textContent = v.cargo; c.append(n, v.org);
       panel.append(q, c);
+    }
+    function mostrar(i) {
+      var v = VOCES[i];
+      tabs.querySelectorAll('button').forEach(function (b, k) { b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1; });
+      if (primera) { primera = false; pintarPanel(v); return; }
+      panel.classList.add('is-swapping');
+      setTimeout(function () { pintarPanel(v); panel.classList.remove('is-swapping'); }, 170);
     }
     VOCES.forEach(function (v, i) {
       var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = v.sector;
