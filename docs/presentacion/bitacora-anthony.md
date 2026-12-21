@@ -26,6 +26,9 @@ Hackathon de mentorías · 21-12-2026 · Demo antes de las 15:00
 | 12:09 | Benchmark de 6 blogs de consultoría de IA y plan del blog (temas, fuentes, formato, diseño) | Planear el blog a partir de lo que funciona en otros | Commit `f5e2878` · `docs/blog/plan-blog.md` |
 | 12:12 | Documento del blog para la presentación: benchmark, estructura, publicación y resultado esperado | Contar el blog en orden en la presentación | Commit `d56b2c3` · `docs/blog/blog-para-presentacion.md` |
 | 12:25 | Flujo visual del blog (4 fases, recorrido de un artículo, medición y evidencia) | Explicar el proceso en una sola imagen | `docs/blog/flujo-blog.html` |
+| 12:45 | Método para extraer la información: 6 pasos, inventario de fuentes, 4 etiquetas (verificado, declarado, ilustrativo, pendiente) y ficha por artículo | Que ningún dato del blog sea inventado y que cada uno se pueda comprobar | `docs/blog/extraccion-informacion.md` |
+| 12:45 | 3 prototipos de artículo, uno por tema, con fotos reales del Drive y datos de la propuesta y de la convocatoria Quick Wins | Mostrar el blog funcionando con la estructura de 12 partes | `blog/prototipos/` |
+| 12:45 | Las fotos de participantes quedan solo en la computadora (carpeta ignorada por Git) y `robots.txt` bloquea los prototipos | El repositorio es público y las fotos muestran a personas con nombre | `assets/images/blog/drive/.gitignore` |
 
 ---
 
@@ -72,6 +75,8 @@ Hackathon de mentorías · 21-12-2026 · Demo antes de las 15:00
 | [blog-para-presentacion.md](../blog/blog-para-presentacion.md) | El blog en 4 pasos, con frases para las diapositivas |
 | [flujo-blog.html](../blog/flujo-blog.html) | El flujo visual (abrir en el navegador) |
 | [plan-blog.md](../blog/plan-blog.md) | Detalle del benchmark, fuentes y formato |
+| [extraccion-informacion.md](../blog/extraccion-informacion.md) | Cómo se extrae cada dato y fichas de los 3 prototipos |
+| `blog/prototipos/index.html` | Los 3 prototipos (abrir en el navegador) |
 | [comunicado-lolita.md](../equipo/comunicado-lolita.md) | Cómo se conectan las tres partes |
 | [antes-despues.md](../geo/antes-despues.md) | Las 5 preguntas a las IA y cómo medirlas |
 | [avance-persona2.md](../geo/avance-persona2.md) | Estado de cada tarea y qué falta confirmar con Andrés |
@@ -85,3 +90,4 @@ Hackathon de mentorías · 21-12-2026 · Demo antes de las 15:00
 - [ ] Subir la rama `persona2-geo` (cuando lo decidas).
 - [ ] Ayudar con `docs/esquema.md` y la presentación final del equipo.
 - [ ] Pedirle a Andrés los resultados medidos de Quick Wins, las grabaciones de clases y las preguntas frecuentes de sus clientes.
+- [ ] Pedirle a Andrés el permiso de las personas de las fotos y las 7 respuestas de `docs/blog/extraccion-informacion.md`.

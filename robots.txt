@@ -8,6 +8,7 @@ Disallow: /gracias-compra.html
 Disallow: /pedidos.html
 Disallow: /gracias.html
 Disallow: /api/
+Disallow: /blog/prototipos/
 
 # Asistentes y buscadores de IA (permitidos de forma explícita)
 User-agent: GPTBot
