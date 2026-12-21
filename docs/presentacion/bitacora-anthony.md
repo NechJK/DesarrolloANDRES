@@ -40,6 +40,7 @@ Hackathon de mentorías · 21-12-2026 · Demo antes de las 15:00
 | 15:25 | Archivo de medición con aviso de cookies (Aceptar y Rechazar del mismo tamaño), apagado hasta tener las cuentas de Andrés; registra visita desde IA, lectura del 75 %, apertura de preguntas y clic a contacto; modo demo con `?medicion=demo` | Medir el impacto respetando la ley de datos | `assets/js/medicion.js` |
 | 15:40 | Página de estrategia de GEO y SEO para presentar: la dirección, SEO frente a GEO, de dónde partimos, 4 pilares (ser encontrado, entendido, citado y confiable), cadena acción → señal → resultado → métrica, estado de implementación, ruta en el tiempo, indicadores, evidencia y límites | Explicar la estrategia y su impacto | `docs/estrategia-geo-seo.html` |
 | 15:50 | Argumento de por qué la estrategia de SEO y GEO cumple cada objetivo, apoyado en estudios (GEO KDD 2024, Ahrefs, SE Ranking, HubSpot, Google) y en la skill seo-geo | Defender la estrategia en la presentación | `docs/argumento-geo-seo.md` |
+| 16:00 | Pie del blog ("Colaboremos juntos") conectado con los 4 servicios: tarjetas que llevan a cada programa en servicios.html y a asesorías, y el botón de contacto con origen `blog-pie` | Que el lector avance del artículo al servicio | `blog/prototipos/blog-v2.html` |
 
 ---
 

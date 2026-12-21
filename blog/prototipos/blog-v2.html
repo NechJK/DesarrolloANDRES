@@ -156,6 +156,24 @@ footer { padding:2rem 0; font-size:.85rem; color:var(--brown); }
   .js .hero .rise { opacity:1; transform:none; }
   .hero img.bg { transform:none; }
 }
+
+/* Pie del blog conectado con los servicios */
+.footer-servicios { margin:0 0 calc(var(--section-padding,6rem) * .35); }
+.footer-servicios .flex-col { display:block !important; }
+.fs-intro { color:rgba(234,224,213,.85); font-size:1.05rem; max-width:52ch; margin:0 0 1.4rem; }
+.fs-grid { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.9rem; }
+.fs-grid a { display:flex; flex-direction:column; gap:.45rem; height:100%; padding:1.2rem 1.2rem 1.1rem; border:1px solid rgba(234,224,213,.22); border-radius:1rem; background:rgba(10,9,8,.35); color:#EAE0D5; text-decoration:none; transition:background .35s cubic-bezier(.33,1,.68,1), border-color .35s, transform .35s cubic-bezier(.33,1,.68,1); }
+.fs-grid a:hover { background:rgba(198,172,143,.16); border-color:rgba(198,172,143,.6); transform:translateY(-3px); }
+.fs-grid a:focus-visible { outline:2px solid #C6AC8F; outline-offset:3px; }
+.fs-dato { font-size:.85rem; color:#C6AC8F; }
+.fs-nombre { font-size:1.2rem; line-height:1.3; color:#FBF8F4; }
+.fs-desc { font-size:.92rem; line-height:1.5; color:rgba(234,224,213,.8); }
+.fs-ir { margin-top:auto; padding-top:.6rem; font-size:.9rem; color:#EAE0D5; }
+.fs-ir i { font-style:normal; display:inline-block; transition:transform .35s cubic-bezier(.33,1,.68,1); }
+.fs-grid a:hover .fs-ir i { transform:translateX(4px); }
+@media (max-width:1000px) { .fs-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:560px) { .fs-grid { grid-template-columns:1fr; } }
+@media (prefers-reduced-motion:reduce) { .fs-grid a, .fs-ir i { transition:none; } .fs-grid a:hover { transform:none; } }
 </style>
    <script src="../../assets/js/medicion.js" defer></script>
 </head>
@@ -371,12 +389,18 @@ footer { padding:2rem 0; font-size:.85rem; color:var(--brown); }
                <footer id="contacto" class="section footer" data-scroll data-scroll-speed="-4" data-scroll-position="bottom">
                   <div class="container medium">
                      <div class="row"><div class="flex-col"><h2><span>Colaboremos juntos</span></h2></div></div>
+                     <div class="row footer-servicios">
+                        <div class="flex-col">
+                           <p class="fs-intro">Elija por dónde empezar. Cada programa termina con una solución funcionando y su retorno medido.</p>
+                           <ul class="fs-grid"><li><a href="../../servicios.html#servicio-alfabetizacion"><span class="fs-dato">6 horas, hasta 15 personas</span><span class="fs-nombre">Alfabetización en IA para equipos</span><span class="fs-desc">Que todo el equipo use IA con criterio desde la primera semana.</span><span class="fs-ir">Ver servicio <i aria-hidden="true">→</i></span></a></li><li><a href="../../servicios.html#servicio-curso-ejecutivo"><span class="fs-dato">9 horas, para jefaturas</span><span class="fs-nombre">Curso ejecutivo: gestión aplicada a la IA</span><span class="fs-desc">Termina con una solución sobre un problema real del área.</span><span class="fs-ir">Ver servicio <i aria-hidden="true">→</i></span></a></li><li><a href="../../servicios.html#servicio-aceleracion"><span class="fs-dato">3 meses, hasta 10 personas</span><span class="fs-nombre">Aceleración de IA por áreas</span><span class="fs-desc">Soluciones implementadas e informe de retorno de la inversión.</span><span class="fs-ir">Ver servicio <i aria-hidden="true">→</i></span></a></li><li><a href="../../asesorias.html"><span class="fs-dato">Desde USD 1.200 al mes</span><span class="fs-nombre">Asesoría estratégica en IA</span><span class="fs-desc">Para decidir qué IA adoptar, cuándo y con qué retorno.</span><span class="fs-ir">Ver servicio <i aria-hidden="true">→</i></span></a></li></ul>
+                        </div>
+                     </div>
                      <div class="row">
                         <div class="flex-col">
                            <div class="stripe"></div>
                            <div class="btn-fixed">
                               <div class="btn btn-round" data-scroll data-scroll-speed="-1" data-scroll-direction="horizontal" data-scroll-position="bottom" data-scroll-offset="-50%, 0">
-                                 <a href="../../contacto.html?origen=blog" class="btn-click magnetic" data-strength="100" data-strength-text="50">
+                                 <a href="../../contacto.html?origen=blog-pie" class="btn-click magnetic" data-strength="100" data-strength-text="50">
                                     <div class="btn-fill"></div>
                                     <span class="btn-text"><span class="btn-text-inner">Contacto</span></span>
                                  </a>
