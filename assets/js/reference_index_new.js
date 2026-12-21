@@ -2,6 +2,12 @@ gsap.registerPlugin(ScrollTrigger);
 
 let scroll;
 
+// Al abrir o cerrar una pregunta frecuente cambia el alto de la página:
+// Locomotive Scroll necesita recalcularlo para poder llegar al final.
+document.addEventListener('toggle', function (event) {
+  if (event.target.tagName === 'DETAILS' && scroll && typeof scroll.update === 'function') scroll.update();
+}, true);
+
 const body = document.body;
 const select = (e) => document.querySelector(e);
 const selectAll = (e) => document.querySelectorAll(e);

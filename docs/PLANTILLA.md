@@ -107,3 +107,10 @@ Si tu página necesita algo de eso, avísame para autorizarlo. Los bloques `<scr
 `servicio-alfabetizacion.html`, `servicio-curso-ejecutivo.html` y `servicio-aceleracion.html` usan las clases `svc-*` del CSS compartido (sección "PÁGINA DE SERVICIO"). Todo su contenido sale de `servicios.html` y `trayectoria.html`; no hay precios ni testimonios porque Andrés no los ha dado. El botón lleva a `contacto.html?solucion=<identificador>` (`alfabetizacion-en-ia`, `curso-ejecutivo-ia`, `aceleracion-por-areas`). El inicio y `servicios.html` ya enlazan a las tres (en `servicios.html`, de Anthony, solo se agregó un botón por tarjeta).
 
 `servicios.html` y las tres páginas de servicio terminan con el formulario de consultoría en el pie (en lugar de "Colaboremos juntos"); los botones "Pedir una consultoría" de las páginas de servicio bajan hasta él (`#consultoria`). El inicio conserva el pie original.
+
+### Contenido de las páginas de servicio: de dónde sale y qué confirmar con Andrés
+
+Secciones: datos, "Es para… si", qué es, contenidos, ejemplos o resultados, quién dirige, cómo se organiza, preguntas frecuentes (con JSON-LD `FAQPage`) y la ruta de los tres programas.
+
+- **Tomado del sitio:** contenidos y datos de cada programa (`servicios.html`); método y tipos de solución (`index.html`); "la empresa pone el espacio y los recursos técnicos" (`asesorias.html`); cifras 500+, 30–60 % y 3 meses, GEM, docencia de MBA, sectores y Guinness (`trayectoria.html`).
+- **Redactado a partir de eso, confirmar con Andrés:** las listas "Es para… si"; los ejemplos de tareas por área (Alfabetización); "Al terminar, podrá" (Curso ejecutivo); las respuestas de las preguntas frecuentes, en especial "¿Cuánto cuesta?" (no hay precios publicados) y "Antes de la sesión" (pedir las tareas que más tiempo quitan).
