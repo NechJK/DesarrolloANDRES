@@ -58,6 +58,10 @@ Rama: `persona3-tienda-cursos`. Para verla: `python3 -m http.server 8090` dentro
 - **Imágenes:** las tarjetas de casos de Desarrollos llevan fotos del propio sitio. En Cursos se quitaron las fotos porque no se relacionaban con cada cápsula; ahí quedan las muestras de pantalla.
 - La foto de Jin Kun se recortó de nuevo, sin escalar, para que no se vea borrosa.
 
+## Avance 5: ayuda en el pago
+- La página de pago muestra en qué paso va la persona (Elegiste, Pagas, Empiezas), explica cómo funciona la demo, lista lo que incluye la compra y, si el pago se rechaza, dice qué pasó y qué hacer.
+- La pantalla final repite los pasos y recomienda por dónde empezar.
+
 ## Pendiente
 - Enlazar `desarrollos.html` y `cursos.html` en el menú de las demás páginas.
 - Confirmar el rol de cada integrante del equipo (hoy dice "Equipo de desarrollo").

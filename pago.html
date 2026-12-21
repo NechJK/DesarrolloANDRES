@@ -16,6 +16,7 @@
    <main class="td-marco">
       <div id="pago-vista">
          <h1>Completa tu compra</h1>
+         <ol class="td-etapas" aria-label="Pasos de la compra"><li class="hecho">1. Elegiste</li><li class="ahora" aria-current="step">2. Pagas</li><li>3. Empiezas</li></ol>
          <div class="td-pago">
             <form class="td-panel" id="pago-form">
                <h2>Tarjeta de prueba</h2>
@@ -26,8 +27,10 @@
                   <label><input type="radio" name="resultado" value="ok" checked> Pago aprobado</label>
                   <label><input type="radio" name="resultado" value="no"> Pago rechazado</label>
                </fieldset>
-               <p class="td-error" id="pago-error" role="alert" hidden>El banco rechazó el pago. No se hizo ningún cobro. Elige "Pago aprobado" e intenta otra vez.</p>
+               <p class="td-error" id="pago-error" role="alert" hidden>El banco rechazó el pago. No se hizo ningún cobro y tu acceso sigue igual. Qué hacer: revisa los datos o prueba con otra tarjeta. En esta demo, elige "Pago aprobado" e intenta otra vez.</p>
                <button class="td-btn" type="submit">Pagar (demo)</button>
+               <details class="td-ayuda"><summary>¿Cómo funciona esta demo?</summary>
+                  <ul><li>La tarjeta es ficticia: no se pide ni se guarda ningún dato real.</li><li>"Pago aprobado" abre tus cápsulas; "Pago rechazado" muestra qué pasaría si el banco dice que no, sin cobrar nada.</li><li>El acceso queda solo en este navegador. Si lo borras, se pierde.</li></ul></details>
             </form>
             <section class="td-panel" aria-label="Resumen de compra">
                <h2>Tu cápsula</h2>
@@ -39,12 +42,15 @@
                   <span id="extra-precio"></span>
                </label>
                <p class="td-total" aria-live="polite"><span>Total</span><span id="total"></span></p>
+               <ul class="td-garantias"><li>Primera lección gratis, ya la probaste</li><li>Sin renovación automática</li><li>Empiezas apenas se aprueba el pago</li></ul>
             </section>
          </div>
       </div>
       <div class="td-panel" id="pago-listo" hidden>
          <h1 tabindex="-1">Pago aprobado</h1>
          <p>Ya puedes empezar en este navegador. Comprobante demo: <span id="pago-codigo"></span></p>
+         <ol class="td-etapas" aria-label="Pasos de la compra"><li class="hecho">1. Elegiste</li><li class="hecho">2. Pagaste</li><li class="ahora" aria-current="step">3. Empiezas</li></ol>
+         <p>Consejo: empieza por la primera cápsula de la lista. Tu avance se guarda en este navegador y retomas donde lo dejaste.</p>
          <div class="td-acciones" id="pago-abrir"></div>
       </div>
    </main>
