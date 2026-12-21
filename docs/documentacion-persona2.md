@@ -189,3 +189,97 @@ Están en servicios, asesorías y al final de la portada del blog (6 preguntas: 
 - **Para medir visitas** hay que decidir entre volver a activar la analítica con consentimiento o contar visitas en el servidor. La decisión es de Andrés y de la Persona 1.
 - **No hay en el Drive un documento con los errores de la web.** Se usó la auditoría propia del repositorio (`README.md`).
 - **Fuera del alcance:** la página del informe GEM, por decisión del equipo.
+
+---
+
+## 11. Medición: píxel, mapas de calor y metadatos
+
+Sin medición no se puede demostrar el objetivo 2. Hoy pasa esto:
+
+| Herramienta | Estado actual | Dónde |
+|---|---|---|
+| Google Analytics 4 (`G-SGWQQRQ15Y`) | Solo en el inicio, sin consentimiento y con una línea antigua (`send pageview`) que GA4 no usa | `index.html` (Persona 1) |
+| Píxel de Meta (Facebook e Instagram) | No existe | — |
+| Mapas de calor y grabaciones de sesión | No existen | — |
+| Search Console y Bing Webmaster Tools | No consta que estén configurados | Cuenta de Andrés |
+| Metadatos para compartir (Open Graph y tarjeta grande) | En servicios, asesorías, trayectoria y artículos. **Hoy se completaron** en la portada del blog y en `blog/index.html` | Mis páginas |
+| Ícono del sitio (favicon) | No existe en ninguna página | Persona 1 |
+
+### Qué mide cada herramienta y para qué sirve
+
+| Herramienta | Qué responde | Decisión que permite |
+|---|---|---|
+| **Search Console** (Google) y **Bing Webmaster Tools** | ¿Con qué búsquedas aparece Andrés, en qué posición y cuántos hacen clic? ¿Qué páginas están indexadas? Bing alimenta a Copilot y a parte de ChatGPT | Qué artículos actualizar y qué preguntas faltan. Es la herramienta más importante y no usa cookies |
+| **GA4** | ¿Cuántas visitas llegan, desde dónde (incluidas `chatgpt.com`, `perplexity.ai`, `gemini.google.com` y `copilot.microsoft.com`) y cuántas terminan en el formulario? | Mide el GEO como tráfico real y la conversión del objetivo 2 |
+| **Mapas de calor** (Microsoft Clarity, gratis) | ¿Hasta dónde baja la gente, dónde hace clic, qué ignora? ¿Abren la galería y las preguntas frecuentes? | Si la llamada a conversación está demasiado abajo, si la galería se usa, qué preguntas se abren más |
+| **Píxel de Meta** | ¿Quién visitó servicios o el blog y no escribió? | Volver a mostrarle un anuncio en Instagram o LinkedIn (este último con su propia etiqueta). **Solo si Andrés invierte en anuncios.** Sin anuncios no aporta y suma riesgo de privacidad |
+
+### Eventos que se deben medir
+
+| Evento | Cuándo ocurre | Para qué objetivo |
+|---|---|---|
+| `clic_agendar` | Clic en "Agendar conversación" o "Contacto" (cada enlace ya lleva `?origen=` para saber desde qué página vino) | Objetivo 2 |
+| `envio_formulario` | Envío correcto del formulario de contacto | Objetivo 2 |
+| `lectura_articulo` | La persona llega al 75 % de un artículo | Objetivo 3 |
+| `abre_pregunta` | Abre una pregunta frecuente | Saber qué dudas pesan más |
+| `visita_desde_ia` | La visita llega desde un asistente de IA | Objetivo 1 |
+
+### Regla de privacidad
+
+Ecuador tiene la Ley Orgánica de Protección de Datos Personales (2021). GA4, Clarity y el píxel de Meta guardan cookies y datos del visitante, así que **se cargan solo después de que la persona acepta** en un aviso de cookies. La auditoría del Drive ya marcaba que la versión nueva del sitio quitó la analítica por esta razón.
+
+**Cómo se implementa:**
+1. Un archivo de medición cargado en todas las páginas.
+2. Un aviso de cookies con "Aceptar" y "Rechazar" del mismo tamaño.
+3. Al aceptar, el archivo carga GA4 y Clarity (y el píxel solo si hay anuncios), y desde ahí registra los eventos de arriba.
+4. Search Console y Bing no necesitan aviso, porque no ponen nada en el sitio.
+
+Esto queda pendiente hasta que Andrés y la Persona 1 decidan. No se incluyó código de medición en esta rama.
+
+### Metadatos: qué se cuida en cada página
+
+| Metadato | Para qué | Estado |
+|---|---|---|
+| `title` y `meta description` | Lo que se ve en Google y lo que leen las IA primero | En todas mis páginas |
+| `link rel="canonical"` | Evita duplicados (con o sin `?origen=`) | En todas mis páginas; el blog apunta a `/blog/` |
+| Open Graph y `twitter:card` | Cómo se ve el enlace compartido en WhatsApp, LinkedIn y X | Completo en mis páginas |
+| `lang="es"` y `og:locale` `es_EC` | Idioma y país correctos | En mis páginas; el inicio sigue con `lang="en"` y `og:locale` duplicado (Persona 1) |
+| Datos estructurados (JSON-LD) | Quién es Andrés, qué vende, preguntas y artículos | En todas mis páginas |
+| Fechas `datePublished` y `dateModified` | Señal de actualidad que pesan las IA | En los artículos; se actualizan solo con cambios reales |
+
+---
+
+## 12. Dirección para ejecutar SEO y GEO
+
+**La dirección en una frase:** hacer que Andrés sea la respuesta más clara, coherente y comprobable a las preguntas que un gerente ecuatoriano le hace a Google o a una IA sobre adopción de IA, y medir cada paso.
+
+Se avanza en 4 etapas, en este orden, porque cada una depende de la anterior.
+
+```mermaid
+flowchart LR
+  A["1. Base técnica<br>día 0"] --> B["2. Contenido citable<br>semanas 1 a 12"]
+  B --> C["3. Autoridad fuera del sitio<br>desde el mes 1"]
+  C --> D["4. Medir y ajustar<br>cada 30 días"]
+  D -->|lo que funciona| B
+```
+
+| Etapa | Qué se hace | Señal de que funciona |
+|---|---|---|
+| **1. Base técnica** (día 0) | Publicar con robots, sitemap, metadatos y datos estructurados. Dar de alta Search Console y Bing Webmaster Tools y enviar el sitemap. Corregir lo de la Persona 1: `lang="es"`, favicon y nombre único de Andrés en todas las páginas. Validar el marcado con la prueba de resultados enriquecidos de Google. Aviso de cookies y medición | Search Console muestra las páginas indexadas y sin errores |
+| **2. Contenido citable** (semanas 1 a 12) | 1 artículo por semana con el sistema de Drive. Cada uno responde una pregunta real con respuesta arriba, cifras con fuente, caso y preguntas frecuentes. Actualizar con datos nuevos cada mes | Aparecen consultas nuevas en Search Console; crecen las lecturas al 75 % |
+| **3. Autoridad fuera del sitio** (desde el mes 1) | Que todos los perfiles digan lo mismo y enlacen al sitio: LinkedIn, Google Business Profile, UEES y Eureka, Instagram. Publicar en LinkedIn un resumen de cada artículo con el enlace. Conseguir menciones en medios, eventos y aliados. Ahrefs encontró que las menciones de marca pesan unas 3 veces más que los enlaces para salir en respuestas de IA | Las IA describen a Andrés con los mismos datos del sitio |
+| **4. Medir y ajustar** (días 30, 60 y 90) | Repetir las 20 consultas a las IA; revisar Search Console, GA4 y los mapas de calor. Reescribir lo que no se lee y ampliar lo que trae visitas o contactos | Se acerca a las metas: 12 de 20 respuestas correctas y 8 solicitudes al mes |
+
+**Qué no se hace:**
+- Texto oculto, instrucciones escondidas para las IA o páginas casi iguales para "atrapar" búsquedas. Google y las IA lo castigan.
+- Cambiar fechas sin cambiar el contenido.
+- Inventar cifras o testimonios.
+- Instalar el píxel de Meta sin una campaña que lo justifique.
+
+**Responsables:**
+
+| Rol | Tareas |
+|---|---|
+| Andrés | Cuentas (Search Console, Bing, GA4, Clarity), datos reales y aprobación de artículos |
+| Persona 1 | Inicio, contacto, aviso de cookies y medición |
+| Persona 2 | Contenido, datos estructurados, blog y el informe de los días 30, 60 y 90 |
