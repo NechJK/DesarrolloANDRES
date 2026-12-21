@@ -24,6 +24,7 @@
     var e = document.createElement(tag);
     if (props) Object.keys(props).forEach(function (k) {
       var v = props[k];
+      if (v == null || v === false) return;
       if (k === 'class') e.className = v;
       else if (k === 'text') e.textContent = v;
       else if (k === 'html') e.innerHTML = v; // solo contenido escrito por el equipo
@@ -183,18 +184,28 @@
       });
       var boton = h('button', { class: 'td-btn td-btn--borde', type: 'button', text: 'Comprobar', onclick: function () {
         intentos++;
-        var todo = true;
-        filas.forEach(function (f) {
-          var bien = f.inp.checked === f.op.ok;
-          if (!bien) todo = false;
-          f.fila.className = 'td-check ' + (bien ? 'td-ok' : 'td-mal');
-          f.why.textContent = f.op.why;
-        });
-        if (todo) { fb.className = 'td-feedback td-feedback--ok'; fb.textContent = 'Correcto.'; boton.disabled = true; filas.forEach(function (f) { f.inp.disabled = true; }); listo(); }
-        else if (intentos >= 2) {
-          filas.forEach(function (f) { f.inp.checked = f.op.ok; f.inp.disabled = true; f.fila.className = 'td-check td-ok'; });
-          fb.className = 'td-feedback td-feedback--mal'; fb.textContent = 'Estas son las respuestas correctas. Lee el motivo de cada una.'; boton.disabled = true; listo();
-        } else { fb.className = 'td-feedback td-feedback--mal'; fb.textContent = 'Casi. Revisa las que quedaron en rojo y vuelve a comprobar.'; }
+        var mal = filas.filter(function (f) { return f.inp.checked && !f.op.ok; });
+        var faltan = filas.filter(function (f) { return !f.inp.checked && f.op.ok; });
+        filas.forEach(function (f) { f.fila.className = 'td-check'; f.why.textContent = ''; });
+        function cerrar(revelar) {
+          boton.disabled = true;
+          filas.forEach(function (f) {
+            if (revelar) f.inp.checked = f.op.ok;
+            f.inp.disabled = true;
+            f.fila.className = 'td-check' + (f.op.ok ? ' td-ok' : '');
+            f.why.textContent = f.op.why;
+          });
+          listo();
+        }
+        if (!mal.length && !faltan.length) { fb.className = 'td-feedback td-feedback--ok'; fb.textContent = 'Correcto.'; cerrar(false); }
+        else if (intentos >= 2) { fb.className = 'td-feedback td-feedback--mal'; fb.textContent = 'Estas son las respuestas correctas. Lee el motivo de cada una.'; cerrar(true); }
+        else {
+          mal.forEach(function (f) { f.fila.className = 'td-check td-mal'; f.why.textContent = f.op.why; });
+          var partes = [];
+          if (mal.length) partes.push(mal.length === 1 ? 'Marcaste una que no va (en rojo).' : 'Marcaste ' + mal.length + ' que no van (en rojo).');
+          if (faltan.length) partes.push(faltan.length === 1 ? 'Te falta marcar una.' : 'Te faltan ' + faltan.length + ' por marcar.');
+          fb.className = 'td-feedback td-feedback--mal'; fb.textContent = partes.join(' ') + ' Corrige y vuelve a comprobar.';
+        }
       } });
       poner(caja, h('p', { class: 'td-pregunta', text: p.p }), h('div', { class: 'td-opciones-lista' }, filas.map(function (f) { return f.fila; })), boton, fb);
     },
@@ -306,12 +317,12 @@
         var s = h('select', { 'aria-label': f.detalle }, h('option', { value: '', text: 'Elegir…' }), p.opciones.map(function (o) { return h('option', { value: o, text: o }); }));
         var nota = h('small', { class: 'td-why' });
         s.addEventListener('change', function () { tr.className = ''; nota.textContent = ''; sumar(); });
-        var tr = h('tr', null, h('td', { text: f.fecha }), h('td', null, f.detalle, nota), h('td', { class: 'td-num', text: usd(f.valor) }), h('td', null, s));
+        var tr = h('tr', null, f.fecha ? h('td', { text: f.fecha }) : null, h('td', null, f.detalle, nota), typeof f.valor === 'number' ? h('td', { class: 'td-num', text: usd(f.valor) }) : null, h('td', null, s));
         return { f: f, s: s, tr: tr, nota: nota };
       });
       function sumar() {
         var t = {}; p.opciones.forEach(function (o) { t[o] = 0; });
-        filas.forEach(function (x) { if (x.s.value) t[x.s.value] += x.f.valor; });
+        filas.forEach(function (x) { if (x.s.value) t[x.s.value] += (x.f.valor || 0); });
         var partes = p.opciones.map(function (o) { return h('span', null, o + ': ', h('strong', { text: usd(t[o]) })); });
         if (p.balance) partes.push(h('span', null, 'Te queda: ', h('strong', { text: usd(t.Ingreso - t.Gasto) })));
         totales.replaceChildren.apply(totales, partes);

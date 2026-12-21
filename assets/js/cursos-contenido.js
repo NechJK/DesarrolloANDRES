@@ -144,7 +144,7 @@
         ], porque: 'Primero lees todo, después verificas lo que podría estar inventado y solo entonces ajustas.' }
       ] },
       { t: 'Arma tu propio prompt', resumen: 'Juntas las cuatro piezas en un pedido tuyo, listo para copiar.', pasos: [
-        { tipo: 'leer', m: 1, titulo: 'Junta las cuatro piezas', html: '<p><strong>Objetivo</strong>, <strong>contexto</strong>, <strong>formato</strong> y <strong>límites</strong>.</p><p>Hazlo con una tarea que repites en tu trabajo. Al final lo copias y lo pruebas en tu IA.</p>' },
+        { tipo: 'leer', m: 1, titulo: 'Junta las cuatro piezas', html: '<p>No empieces de cero: adapta un prompt que ya funcione, como los ejemplos de las guías de los proveedores de IA o las bibliotecas de prompts. Cambia los datos por los tuyos.</p><p><strong>Objetivo</strong>, <strong>contexto</strong>, <strong>formato</strong> y <strong>límites</strong>.</p><p>Hazlo con una tarea que repites en tu trabajo. Al final lo copias y lo pruebas en tu IA.</p>' },
         { tipo: 'armar', m: 3, guarda: true, intro: 'Llena las cuatro piezas. Pulsa "Usar un ejemplo" si quieres ver uno completo.', min: 4,
           campos: [
             { id: 'objetivo', label: 'Objetivo', ph: 'Qué quieres que haga la IA', ej: 'Escribe un correo para cobrar una factura vencida.' },
@@ -176,8 +176,8 @@
           o('Le pido que lo repita hasta que cambie.', 0, 'Si cambia, no sabes cuál es la correcta.')
         ] }
       ] },
-      { t: 'Diseña tu tabla', resumen: 'Eliges las columnas y aprendes qué errores confunden a la IA.', pasos: [
-        { tipo: 'leer', m: 1, titulo: 'Una fila por movimiento', html: '<p>Una tabla ordenada tiene una fila por cada movimiento y siempre las mismas columnas.</p><p>Es lo que permite que la IA, o una fórmula, la lea sin confundirse.</p>' },
+      { t: 'Parte de una plantilla', resumen: 'Tomas como base un registro que ya funciona, eliges las columnas y evitas los errores que confunden a la IA.', pasos: [
+        { tipo: 'leer', m: 1, titulo: 'No inventes la tabla', html: '<p>Los libros de ingresos y gastos que usan los negocios pequeños tienen casi siempre las mismas columnas. Busca una plantilla de hoja de cálculo y adáptala en lugar de empezar de cero.</p><p>Una tabla ordenada tiene una fila por cada movimiento y siempre las mismas columnas.</p><p>Es lo que permite que la IA, o una fórmula, la lea sin confundirse.</p>' },
         { tipo: 'tabla', m: 3, intro: 'Elige las columnas de la tabla de Marta. Mira cómo se arma.', min: 5,
           cols: [
             { t: 'Fecha', esencial: 1, v: ['03/11', '04/11', '07/11'], why: 'Para ordenar y filtrar por mes.' },
@@ -342,30 +342,33 @@
           o('Verse como las apps de las grandes empresas.', 0, 'El diseño viene después de que funcione.')
         ] }
       ] },
-      { t: 'Dibuja las pantallas', resumen: 'Defines qué ve y qué toca la persona, antes de pedir nada.', pasos: [
-        { tipo: 'leer', m: 1, titulo: 'Antes de pedir, dibuja', html: '<p>Dos o tres pantallas bastan. Para cada una escribe <strong>qué ve</strong> la persona y <strong>qué puede tocar</strong>.</p><p>Un papel y un lápiz sirven.</p>' },
-        { tipo: 'multi', m: 2, p: 'Elige las pantallas que necesita la primera versión de la app de Camila.', ops: [
+      { t: 'Busca inspiración', resumen: 'Miras cómo lo resuelven las mejores apps y te quedas con las ideas que sirven.', pasos: [
+        { tipo: 'leer', m: 1, titulo: 'Nadie empieza en blanco', html: '<p>Los equipos que hacen buenas apps empiezan mirando cómo otros resolvieron algo parecido. Copian la <strong>idea</strong>, no el diseño ni la marca.</p><p>Para una app de pedidos, las referencias están en apps de tareas, tableros y calendarios que ya usas.</p>' },
+        { tipo: 'elegir', m: 2, p: 'Camila quiere una app de pedidos. ¿Dónde busca inspiración primero?', ops: [
+          o('Inventa todo desde cero, para que sea original.', 0, 'Pierdes semanas en cosas que otros ya probaron.'),
+          o('En apps que resuelven algo parecido: tableros de tareas, listas con casillas y calendarios.', 1, 'Ahí ya hay ideas probadas con millones de personas.'),
+          o('Copia una app grande tal cual, con su logo y colores.', 0, 'Copiar la marca no sirve y trae problemas. Toma la idea, no el diseño.')
+        ] },
+        { tipo: 'clasificar', m: 3, p: 'Estas son ideas de apps conocidas. ¿Cuáles copia Camila en su primera versión?', opciones: ['La copio ahora', 'La dejo para después'],
+          filas: [
+            { detalle: 'Tablero con columnas Pendiente, En proceso y Entregado, como los tableros tipo Trello.', resp: 'La copio ahora' },
+            { detalle: 'Lista simple con casilla para marcar lo hecho, como las apps de tareas.', resp: 'La copio ahora' },
+            { detalle: 'Vista de calendario con todas las fechas de entrega.', resp: ['La dejo para después', 'La copio ahora'], nota: 'Es útil, pero la lista ordenada por fecha basta para empezar.' },
+            { detalle: 'Mapa con el seguimiento del repartidor, como las apps de entregas.', resp: 'La dejo para después' },
+            { detalle: 'Chat con el cliente dentro de la app.', resp: 'La dejo para después' }
+          ] },
+        { tipo: 'multi', m: 2, p: 'Con esas ideas, ¿qué pantallas necesita la primera versión?', ops: [
           o('Lista de pedidos pendientes', 1, 'Es la pantalla principal.'),
           o('Formulario de pedido nuevo', 1, 'Sin esto no hay pedidos.'),
           o('Pantalla de pagos con tarjeta', 0, 'Es una segunda versión.'),
           o('Tienda en línea para clientes', 0, 'Es otro proyecto.')
         ] },
-        { tipo: 'ordenar', m: 2, p: 'Ordena el recorrido de un pedido nuevo.', items: [
-          'Camila abre la lista de pendientes.',
-          'Toca "Pedido nuevo".',
-          'Llena cliente, producto y fecha.',
-          'Guarda y vuelve a la lista, con el pedido nuevo arriba.'
-        ], porque: 'Un buen recorrido tiene pocos toques y termina donde empezó.' },
-        { tipo: 'elegir', m: 2, p: '¿Qué debe poder tocar Camila en la lista?', ops: [
-          o('Cambiar el color de la app.', 0, 'No ayuda a entregar pedidos.'),
-          o('Marcar un pedido como entregado.', 1, 'Es lo que hace todos los días.'),
-          o('Ver el código de la app.', 0, 'Es para quien la programa, no para quien la usa.')
-        ] },
-        { tipo: 'armar', m: 3, intro: 'Describe las pantallas de tu propia app, o usa el ejemplo de Camila.', min: 3,
+        { tipo: 'armar', m: 2, intro: 'Anota tu inspiración y las pantallas de tu app, o usa el ejemplo de Camila.', min: 3,
           campos: [
-            { id: 'pantalla1', label: 'Pantalla 1: qué ve y qué toca', ph: 'La lista de pedidos pendientes. Puede marcar uno como entregado.', ej: 'La lista de pedidos pendientes, ordenados por fecha. Puede marcar uno como entregado.' },
+            { id: 'referencia', label: 'Qué app miro y qué idea tomo', ph: 'De una app de tareas tomo la lista con casillas.', ej: 'De las apps de tareas tomo la lista con casilla para marcar lo entregado.' },
+            { id: 'pantalla1', label: 'Pantalla 1: qué ve y qué toca', ph: 'La lista de pendientes. Puede marcar uno como entregado.', ej: 'La lista de pedidos pendientes, ordenados por fecha. Puede marcar uno como entregado.' },
             { id: 'pantalla2', label: 'Pantalla 2: qué ve y qué toca', ph: 'Un formulario con cliente, producto y fecha.', ej: 'Un formulario con cliente, producto y fecha de entrega. Toca Guardar.' },
-            { id: 'tamano', label: 'Qué NO incluye esta primera versión', ph: 'Pagos, cuentas de usuario…', ej: 'Pagos, cuentas de usuario y avisos por WhatsApp.' }
+            { id: 'tamano', label: 'Qué dejo para después', ph: 'Pagos, calendario, avisos por WhatsApp…', ej: 'Pagos, calendario y avisos por WhatsApp.' }
           ] }
       ] },
       { t: 'Pide la primera versión', resumen: 'Escribes el pedido, pruebas el resultado y aprendes a revisar lo que te devuelve.', pasos: [

@@ -67,6 +67,14 @@ Rama: `persona3-tienda-cursos`. Para verla: `python3 -m http.server 8090` dentro
 - El resumen del pago muestra la portada de la cápsula elegida (foto de la clase o la pantalla de ejemplo) en lugar de solo el título.
 - Se quitaron las flechitas del campo de sueldo en la calculadora para que quede sobrio.
 
+## Avance 7 · Cápsulas a prueba de fallos
+
+- **Error corregido:** el paso "armar" mostraba `[object HTMLLabelElement]` en vez de los campos. Ahora todos los pasos usan el mismo ayudante para pintar contenido.
+- **"Comprobar" ya no se queda pegado:** en elegir varias, ordenar y clasificar, al segundo intento se muestran las respuestas correctas con su motivo.
+- **Lección 2 de la app ya no pide "dibujar":** ahora es "Busca inspiración": se miran ideas de apps conocidas, se eligen cuáles copiar y se arman las pantallas. Mismo criterio en contabilidad (parte de una plantilla) y prompts (adapta un prompt que ya funciona).
+- **Prueba para romperlo:** recorrido de las tres cápsulas con clics al azar, textos con HTML, cantidades negativas y datos guardados dañados. Resultado: 0 errores, 0 inyecciones; las lecciones bloqueadas siguen bloqueadas.
+- Duración de cada cápsula sin cambios (30, 45 y 60 min).
+
 ## Pendiente
 - Enlazar `desarrollos.html` y `cursos.html` en el menú de las demás páginas.
 - Confirmar el rol de cada integrante del equipo (hoy dice "Equipo de desarrollo").
