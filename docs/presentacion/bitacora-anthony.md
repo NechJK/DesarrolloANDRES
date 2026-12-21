@@ -38,6 +38,7 @@ Hackathon de mentorías · 21-12-2026 · Demo antes de las 15:00
 | 15:00 | "Blog" en el menú de servicios, asesorías y trayectoria (carga completa, sin la transición del sitio, para que el blog conserve sus estilos); se quitó el aviso amarillo de prototipo (queda la nota con asterisco al final) | Que el blog sea parte de la navegación del sitio | `servicios.html`, `asesorias.html`, `trayectoria.html`, `blog-v2.html` |
 | 15:10 | Metadatos completos en la portada del blog y en `blog/index.html` (canónica, Open Graph y tarjeta grande); documentación de medición (Search Console, GA4, mapas de calor con Clarity, píxel de Meta solo con anuncios, eventos y regla de consentimiento) y la dirección para ejecutar SEO y GEO en 4 etapas | Poder demostrar el impacto y saber qué hacer después | `docs/documentacion-persona2.md` |
 | 15:25 | Archivo de medición con aviso de cookies (Aceptar y Rechazar del mismo tamaño), apagado hasta tener las cuentas de Andrés; registra visita desde IA, lectura del 75 %, apertura de preguntas y clic a contacto; modo demo con `?medicion=demo` | Medir el impacto respetando la ley de datos | `assets/js/medicion.js` |
+| 15:40 | Página de estrategia de GEO y SEO para presentar: la dirección, SEO frente a GEO, de dónde partimos, 4 pilares (ser encontrado, entendido, citado y confiable), cadena acción → señal → resultado → métrica, estado de implementación, ruta en el tiempo, indicadores, evidencia y límites | Explicar la estrategia y su impacto | `docs/estrategia-geo-seo.html` |
 
 ---
 

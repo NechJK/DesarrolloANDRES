@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Estrategia de GEO y SEO • Andrés Barriga</title>
+<style>
+  @font-face { font-family:'Neue Montreal'; src:url('../assets/fonts/NeueMontreal-Regular.otf') format('opentype'); font-display:swap; }
+  :root { --ink:#0A0908; --deep:#22333B; --brown:#5E503F; --khaki:#C6AC8F; --cream:#EAE0D5; --paper:#FBF8F4; --line:rgba(10,9,8,.13); }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:'Neue Montreal','Helvetica Neue',Arial,sans-serif; font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased; }
+  main { max-width:1180px; margin:0 auto; padding:0 clamp(1rem,4vw,2.5rem) 4rem; }
+  .pill { display:inline-block; border:1px solid currentColor; border-radius:999px; padding:.25rem .85rem; font-size:.82rem; line-height:1.4; }
+  h2 { font-size:clamp(1.6rem,3vw,2.2rem); line-height:1.15; font-weight:400; letter-spacing:-.01em; margin:4rem 0 .6rem; }
+  h3 { font-weight:400; margin:0 0 .3rem; font-size:1.25rem; line-height:1.3; }
+  .sub { color:var(--brown); max-width:66ch; margin:0 0 1.8rem; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:1rem; padding:1.3rem 1.3rem 1.2rem; }
+
+  /* Portada */
+  .hero { background:var(--deep); color:var(--cream); border-radius:0 0 2rem 2rem; padding:clamp(3rem,8vw,6rem) clamp(1.2rem,5vw,4rem) clamp(2.5rem,6vw,4rem); margin:0 calc(-1 * clamp(1rem,4vw,2.5rem)); }
+  .hero h1 { font-weight:400; font-size:clamp(2.2rem,5.5vw,4.2rem); line-height:1.06; letter-spacing:-.025em; margin:1.2rem 0 1.4rem; max-width:18ch; }
+  .hero .dir { font-size:clamp(1.05rem,1.8vw,1.3rem); max-width:56ch; color:var(--cream); margin:0 0 2rem; }
+  .hero .meta { display:flex; gap:2.5rem; flex-wrap:wrap; border-top:1px solid rgba(234,224,213,.22); padding-top:1.3rem; font-size:.92rem; color:rgba(234,224,213,.8); }
+  .hero .meta b { display:block; font-weight:400; color:var(--cream); font-size:1.5rem; }
+
+  /* SEO vs GEO */
+  .vs { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  .vs .card p { margin:.3rem 0 0; }
+  .vs .ejemplo { margin-top:.9rem; background:var(--paper); border-radius:.7rem; padding:.7rem .9rem; font-size:.92rem; color:var(--deep); }
+  .base { margin-top:1rem; background:var(--cream); border-radius:1rem; padding:1rem 1.3rem; }
+
+  /* Antes y después */
+  table { width:100%; border-collapse:collapse; background:#fff; border-radius:1rem; overflow:hidden; border:1px solid var(--line); font-size:.95rem; }
+  th, td { text-align:left; padding:.75rem 1rem; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-weight:400; color:var(--brown); background:var(--paper); }
+  tr:last-child td { border-bottom:0; }
+  .si { color:#2f5b3a; } .no { color:#8a3b2a; }
+
+  /* Pilares */
+  .pilares { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; }
+  .pilar { display:flex; flex-direction:column; }
+  .pilar .n { width:2.2rem; height:2.2rem; border-radius:50%; background:var(--deep); color:var(--cream); display:flex; align-items:center; justify-content:center; margin-bottom:.9rem; }
+  .pilar .q { color:var(--brown); font-size:.92rem; margin:0 0 .8rem; }
+  .pilar ul { margin:0 0 1rem; padding-left:1.1rem; font-size:.93rem; }
+  .pilar li { margin-bottom:.3rem; }
+  .pilar .ev { margin-top:auto; background:var(--paper); border-radius:.7rem; padding:.65rem .8rem; font-size:.86rem; color:var(--deep); }
+
+  /* Cadena de impacto */
+  .cadena { display:grid; grid-template-columns:repeat(4,1fr); gap:1.6rem; }
+  .eslabon { position:relative; background:#fff; border:1px solid var(--line); border-radius:1rem; padding:1.1rem 1.1rem 1rem; }
+  .eslabon:not(:last-child)::after { content:"→"; position:absolute; right:-1.3rem; top:50%; transform:translateY(-50%); color:var(--brown); font-size:1.2rem; }
+  .eslabon small { display:block; color:var(--brown); font-size:.85rem; margin-bottom:.3rem; }
+  .eslabon.fin { background:var(--deep); color:var(--cream); border-color:transparent; }
+  .eslabon.fin small { color:var(--khaki); }
+  .ejemplos { margin-top:1rem; display:grid; gap:.5rem; }
+  .ejemplos div { display:grid; grid-template-columns:repeat(4,1fr); gap:1.6rem; font-size:.88rem; color:var(--deep); padding:.55rem 1.1rem; border-radius:.7rem; background:rgba(198,172,143,.15); }
+
+  /* Ruta */
+  .ruta { display:grid; grid-template-columns:repeat(4,1fr); border-top:2px solid var(--deep); }
+  .hito { padding:1.1rem 1.2rem 0 0; position:relative; }
+  .hito::before { content:""; position:absolute; top:-8px; left:0; width:14px; height:14px; border-radius:50%; background:var(--deep); }
+  .hito.meta-final::before { background:var(--khaki); }
+  .hito p { margin:0; font-size:.93rem; color:var(--deep); }
+  .hito .cuando { color:var(--brown); font-size:.88rem; margin-bottom:.2rem; }
+  .ciclo { margin-top:1.6rem; background:var(--deep); color:var(--cream); border-radius:1rem; padding:1rem 1.3rem; display:flex; gap:1rem; align-items:center; }
+  .ciclo span { color:var(--khaki); font-size:1.5rem; }
+
+  /* Estado */
+  .estado { display:inline-block; border-radius:999px; padding:.1rem .65rem; font-size:.82rem; white-space:nowrap; }
+  .hecho { background:#e3efe4; color:#2f5b3a; }
+  .preparado { background:#fff3d6; color:#7a5a1d; }
+  .pendiente { background:#f3e2dc; color:#8a3b2a; }
+
+  /* Evidencia */
+  .evid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; }
+  .evid .card strong { display:block; font-weight:400; font-size:2rem; line-height:1.15; color:var(--deep); margin-bottom:.4rem; }
+  .evid .card p { margin:0; font-size:.9rem; }
+  .evid .card small { display:block; color:var(--brown); font-size:.8rem; margin-top:.6rem; }
+
+  .nohacemos { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  .nohacemos ul { margin:.4rem 0 0; padding-left:1.1rem; }
+  .nota { font-size:.86rem; color:var(--brown); margin-top:3rem; max-width:80ch; }
+
+  @media (max-width:960px) {
+    .pilares, .evid { grid-template-columns:1fr 1fr; }
+    .cadena, .ejemplos div, .ruta { grid-template-columns:1fr; }
+    .eslabon:not(:last-child)::after { content:"↓"; right:auto; left:50%; top:auto; bottom:-1.45rem; transform:translateX(-50%); }
+    .ruta { border-top:0; border-left:2px solid var(--deep); }
+    .hito { padding:0 0 1.3rem 1.3rem; } .hito::before { left:-8px; top:.3rem; }
+  }
+  @media (max-width:640px) { .vs, .pilares, .evid, .nohacemos { grid-template-columns:1fr; } th, td { padding:.6rem .7rem; } }
+</style>
+</head>
+<body>
+<main>
+
+<header class="hero">
+  <span class="pill">Estrategia de GEO y SEO · Persona 2</span>
+  <h1>Que Google y las IA recomienden a Andrés Barriga</h1>
+  <p class="dir"><strong>La dirección:</strong> hacer que Andrés sea la respuesta más clara, coherente y comprobable cuando un gerente ecuatoriano pregunta a Google o a una IA cómo adoptar inteligencia artificial en su empresa, y medir cada paso.</p>
+  <div class="meta">
+    <div><b>12 de 20</b>respuestas de IA lo mencionan bien, al día 90</div>
+    <div><b>8 al mes</b>solicitudes de gerentes, al día 90</div>
+    <div><b>12</b>artículos publicados en 90 días</div>
+    <div><b>8 de 8</b>controles de SEO técnico, el día 0</div>
+  </div>
+</header>
+
+<h2>SEO y GEO: dos vitrinas, una misma base</h2>
+<p class="sub">El gerente de hoy busca de dos maneras. Necesitamos estar en ambas.</p>
+<div class="vs">
+  <div class="card">
+    <h3>SEO</h3>
+    <p>Aparecer en la lista de resultados de Google y Bing cuando alguien busca.</p>
+    <div class="ejemplo">Busca "capacitación en IA para empresas Ecuador" y ve andresbarriga.com entre los primeros resultados.</div>
+  </div>
+  <div class="card">
+    <h3>GEO</h3>
+    <p>Ser la respuesta que da un asistente de IA (ChatGPT, Gemini, Perplexity, Copilot) y que cite el sitio como fuente.</p>
+    <div class="ejemplo">Pregunta a ChatGPT "¿quién me ayuda a adoptar IA en mi empresa en Ecuador?" y la respuesta nombra a Andrés con datos correctos.</div>
+  </div>
+</div>
+<p class="base"><strong>Por qué se trabajan juntos:</strong> Google lo dice en su guía oficial: optimizar para la búsqueda con IA sigue siendo SEO. Las IA leen las mismas páginas que los buscadores, así que primero hay que ser encontrado y entendido, y recién después citado.</p>
+
+<h2>De dónde partimos</h2>
+<p class="sub">Auditoría del sitio publicado frente a nuestra rama de trabajo.</p>
+<table>
+  <tr><th>Qué necesitan Google y las IA</th><th>Sitio actual</th><th>Lo que implementamos</th></tr>
+  <tr><td>Permiso y mapa para leer el sitio (robots y sitemap)</td><td class="no">No existen</td><td class="si">Existen; los bots de búsqueda de IA permitidos</td></tr>
+  <tr><td>Datos estructurados: quién es Andrés y qué vende</td><td class="no">Ninguno</td><td class="si">En todas mis páginas, con una sola identidad</td></tr>
+  <tr><td>Cifras legibles sin ejecutar código</td><td class="no">"0+", "0 m"</td><td class="si">"500+", "3 m" escritos en la página</td></tr>
+  <tr><td>Respuestas directas: resultado, precio y retorno</td><td class="no">Faltaban</td><td class="si">Arriba de cada página y en preguntas frecuentes</td></tr>
+  <tr><td>Contenido que responda preguntas de gerentes</td><td class="no">Sin blog ni casos</td><td class="si">Blog con casos, cifras y preguntas frecuentes</td></tr>
+  <tr><td>SEO técnico (8 controles)</td><td class="no">1 de 8</td><td class="si">8 de 8</td></tr>
+  <tr><td>Claridad para un gerente (prueba con IA)</td><td class="no">6 de 12</td><td class="si">10 de 12</td></tr>
+</table>
+
+<h2>La estrategia: 4 pilares</h2>
+<p class="sub">Cada pilar responde una pregunta que se hace un buscador o una IA antes de recomendar a alguien.</p>
+<div class="pilares">
+  <div class="card pilar">
+    <div class="n">1</div>
+    <h3>Ser encontrado</h3>
+    <p class="q">¿Puedo leer este sitio?</p>
+    <ul>
+      <li><code>robots.txt</code> que permite a Google, Bing y los bots de IA</li>
+      <li><code>sitemap.xml</code> con todas las páginas</li>
+      <li>Canónicas, títulos y descripciones</li>
+      <li>Páginas rápidas y estables</li>
+    </ul>
+    <div class="ev">Sin permiso de lectura no hay cita posible.</div>
+  </div>
+  <div class="card pilar">
+    <div class="n">2</div>
+    <h3>Ser entendido</h3>
+    <p class="q">¿Quién es, qué hace y para quién?</p>
+    <ul>
+      <li>Datos estructurados: Andrés, su consultoría y cada servicio, conectados entre sí</li>
+      <li>Un solo nombre y cargo en todas partes</li>
+      <li><code>llms.txt</code> con un resumen para las IA</li>
+    </ul>
+    <div class="ev">Una IA confía más en una entidad que se describe igual en todas partes.</div>
+  </div>
+  <div class="card pilar">
+    <div class="n">3</div>
+    <h3>Ser citado</h3>
+    <p class="q">¿Tiene una respuesta concreta que pueda repetir?</p>
+    <ul>
+      <li>Respuesta en las primeras líneas</li>
+      <li>Cifras con fuente y casos reales</li>
+      <li>Preguntas frecuentes cortas, con marcado</li>
+      <li>1 artículo por semana</li>
+    </ul>
+    <div class="ev">Añadir cifras, citas y fuentes sube la visibilidad en IA entre 30 % y 40 %.</div>
+  </div>
+  <div class="card pilar">
+    <div class="n">4</div>
+    <h3>Ser confiable</h3>
+    <p class="q">¿Otros confirman lo que dice?</p>
+    <ul>
+      <li>LinkedIn, Google Business Profile, UEES y Eureka con los mismos datos</li>
+      <li>Cada artículo resumido en LinkedIn</li>
+      <li>Menciones en medios y eventos</li>
+    </ul>
+    <div class="ev">Las menciones de marca pesan unas 3 veces más que los enlaces para salir en respuestas de IA.</div>
+  </div>
+</div>
+
+<h2>Cómo cada acción se convierte en impacto</h2>
+<p class="sub">Así se lee cualquier cambio que hacemos: qué hicimos, qué señal envía, qué resultado produce y con qué lo medimos.</p>
+<div class="cadena">
+  <div class="eslabon"><small>Acción</small>Lo que implementamos en el sitio</div>
+  <div class="eslabon"><small>Señal</small>Lo que entienden Google y las IA</div>
+  <div class="eslabon"><small>Resultado</small>Lo que cambia para el gerente</div>
+  <div class="eslabon fin"><small>Métrica</small>Cómo lo comprobamos</div>
+</div>
+<div class="ejemplos">
+  <div><span>Preguntas frecuentes con precio y plazo</span><span>Respuesta lista para citar</span><span>La IA responde "USD 1.200 al mes" citando el sitio</span><span>Consultas de control del día 30</span></div>
+  <div><span>Blog semanal con casos</span><span>Contenido reciente y con datos</span><span>Aparece en más búsquedas de gerentes</span><span>Search Console: consultas e impresiones</span></div>
+  <div><span>Una sola identidad de Andrés</span><span>Entidad coherente</span><span>Las IA lo describen con datos correctos</span><span>Puntaje de las 20 respuestas</span></div>
+  <div><span>Llamadas a conversación con origen</span><span>—</span><span>El gerente escribe desde la página que leyó</span><span>Clics y formularios por página</span></div>
+</div>
+
+<h2>Cómo lo estamos implementando</h2>
+<p class="sub">Estado real en la rama <code>persona2-geo</code>. Nada está publicado todavía.</p>
+<table>
+  <tr><th>Pieza</th><th>Qué hace</th><th>Estado</th></tr>
+  <tr><td><code>robots.txt</code>, <code>sitemap.xml</code>, <code>llms.txt</code></td><td>Abren el sitio a buscadores e IA y les dan un mapa y un resumen</td><td><span class="estado hecho">Hecho</span></td></tr>
+  <tr><td>Datos estructurados en servicios, asesorías, trayectoria y blog</td><td>Describen a Andrés, sus servicios con precio, sus preguntas y sus artículos</td><td><span class="estado hecho">Hecho</span></td></tr>
+  <tr><td>Metadatos (título, descripción, canónica, vista previa al compartir)</td><td>Cómo se ve el sitio en Google, WhatsApp y LinkedIn</td><td><span class="estado hecho">Hecho</span></td></tr>
+  <tr><td>Respuestas directas y preguntas frecuentes</td><td>Precio, plazo, resultado y requisitos en frases citables</td><td><span class="estado hecho">Hecho</span></td></tr>
+  <tr><td>Blog con el diseño del sitio y en el menú</td><td>Galería de casos, temas, artículos y preguntas frecuentes</td><td><span class="estado preparado">Prototipo con datos de ejemplo</span></td></tr>
+  <tr><td>Sistema de Drive para producir artículos</td><td>Cada artículo se planifica un mes antes, con fotos y datos reales</td><td><span class="estado preparado">Diseñado</span></td></tr>
+  <tr><td>Medición con consentimiento</td><td>Aviso de cookies, GA4, mapas de calor y eventos clave</td><td><span class="estado preparado">Listo y apagado</span></td></tr>
+  <tr><td>Search Console y Bing Webmaster Tools</td><td>Ver búsquedas, posiciones e indexación</td><td><span class="estado pendiente">Cuenta de Andrés</span></td></tr>
+  <tr><td>Datos reales, testimonios y permisos de fotos</td><td>Reemplazar todo lo marcado con *</td><td><span class="estado pendiente">Andrés</span></td></tr>
+  <tr><td>Idioma, favicon y nombre único en el inicio</td><td>Coherencia en todo el sitio</td><td><span class="estado pendiente">Persona 1</span></td></tr>
+</table>
+
+<h2>La ruta en el tiempo</h2>
+<p class="sub">"Día 0" es el día en que Andrés publique la web nueva.</p>
+<div class="ruta">
+  <div class="hito"><div class="cuando">Día 0</div><h3>Base técnica</h3><p>Publicar, dar de alta Search Console y Bing, enviar el sitemap, activar la medición y hacer las 20 consultas de línea base.</p></div>
+  <div class="hito"><div class="cuando">Semanas 1 a 12</div><h3>Contenido citable</h3><p>Un artículo por semana con el sistema de Drive y una actualización real al mes.</p></div>
+  <div class="hito"><div class="cuando">Desde el mes 1</div><h3>Autoridad fuera del sitio</h3><p>Perfiles coherentes, LinkedIn con cada artículo y menciones en medios y eventos.</p></div>
+  <div class="hito meta-final"><div class="cuando">Días 30, 60 y 90</div><h3>Medir y ajustar</h3><p>Repetir las 20 consultas, revisar Search Console, GA4 y mapas de calor, y comparar con las metas.</p></div>
+</div>
+<div class="ciclo"><span>↻</span><p style="margin:0">Lo que funciona se amplía y lo que no se lee se reescribe. Cada 30 días se vuelve a la etapa de contenido con lo aprendido.</p></div>
+
+<h2>Cómo sabremos que funciona</h2>
+<table>
+  <tr><th>Indicador</th><th>Herramienta</th><th>Línea base</th><th>Meta</th></tr>
+  <tr><td>Menciones correctas de Andrés en 4 asistentes de IA</td><td>20 consultas fijas con captura</td><td>Se mide antes del día 0</td><td>12 de 20 al día 90</td></tr>
+  <tr><td>Asistentes que lo recomiendan como consultor en Ecuador</td><td>Mismas consultas</td><td>Se mide antes del día 0</td><td>2 de 4 al día 90</td></tr>
+  <tr><td>Visitas que llegan desde IA</td><td>GA4 (evento <code>visita_desde_ia</code>)</td><td>Sin medición hoy</td><td>Tendencia creciente mes a mes</td></tr>
+  <tr><td>Búsquedas en las que aparece el sitio</td><td>Search Console</td><td>Sin cuenta hoy</td><td>Más consultas cada mes</td></tr>
+  <tr><td>Solicitudes calificadas de gerentes</td><td>Formulario y evento <code>clic_agendar</code></td><td>Pedirla a Andrés</td><td>8 al mes al día 90</td></tr>
+  <tr><td>Artículos publicados</td><td>Sitemap</td><td>0 reales</td><td>12 al día 90</td></tr>
+</table>
+
+<h2>La evidencia detrás de las decisiones</h2>
+<div class="evid">
+  <div class="card"><strong>+30 a 40 %</strong><p>de visibilidad en respuestas de IA al añadir cifras, citas y fuentes.</p><small>Aggarwal et al., estudio GEO, KDD 2024</small></div>
+  <div class="card"><strong>3 veces</strong><p>más peso de las menciones de marca que de los enlaces para salir en respuestas de IA.</p><small>Ahrefs, 75.000 marcas, 2025</small></div>
+  <div class="card"><strong>25,7 %</strong><p>más reciente es el contenido que citan las IA frente a los resultados clásicos.</p><small>Ahrefs, 17 millones de citas, 2025</small></div>
+  <div class="card"><strong>1 por semana</strong><p>de frecuencia: las empresas B2B que publican más reciben más tráfico, y la mayoría de contactos llega desde artículos antiguos.</p><small>HubSpot</small></div>
+</div>
+
+<h2>Qué no hacemos y qué no prometemos</h2>
+<div class="nohacemos">
+  <div class="card"><h3>No hacemos</h3><ul>
+    <li>Texto oculto ni instrucciones escondidas para las IA.</li>
+    <li>Páginas casi iguales para atrapar búsquedas.</li>
+    <li>Cambiar fechas sin cambiar el contenido.</li>
+    <li>Inventar cifras ni testimonios.</li>
+    <li>Medir sin el consentimiento del visitante.</li>
+  </ul></div>
+  <div class="card"><h3>No prometemos</h3><ul>
+    <li>Que una IA cite a Andrés: depende de ella. Controlamos que el sitio sea legible, coherente y citable.</li>
+    <li>Resultados antes de publicar: hoy solo hay línea base y método.</li>
+    <li>Que las preguntas frecuentes salgan como desplegable en Google: desde 2023 solo lo muestra para sitios de gobierno y salud. Su valor está en ser citadas.</li>
+  </ul></div>
+</div>
+
+<p class="nota">Todo lo que hay en la rama <code>persona2-geo</code> es de prueba. Las cifras marcadas con * y los testimonios del blog son de ejemplo y se reemplazan por datos reales de Andrés antes de publicar. El detalle técnico está en <code>docs/documentacion-persona2.md</code> y las metas en <code>docs/objetivos-smart.md</code>.</p>
+
+</main>
+</body>
+</html>
