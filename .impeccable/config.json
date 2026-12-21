@@ -21,6 +21,24 @@
         ],
         "createdAt": "2026-12-21T17:20:24.557Z",
         "reason": "User confirmed: mismo sistema de diseño del blog; la etiqueta del tema es parte de la estructura de 12 partes"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "blog/prototipos/diseno-a-editorial.html"
+        ],
+        "createdAt": "2026-12-21T17:33:50.074Z",
+        "reason": "Agent: solo títulos y cifras de display (1.08–1.2); el cuerpo usa 1.65"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "blog/prototipos/diseno-b-informe.html"
+        ],
+        "createdAt": "2026-12-21T17:33:50.427Z",
+        "reason": "Agent: falso positivo; .top contiene .nav/.head con padding propio y los li del timeline tienen 1.1rem arriba"
       }
     ]
   }
