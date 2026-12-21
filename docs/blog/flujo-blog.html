@@ -14,7 +14,7 @@
   .eyebrow { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--brown); margin: 0 0 .6rem; }
   h1 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); line-height: 1.1; font-weight: 400; margin: 0 0 .8rem; max-width: 22ch; }
   .lead { color: var(--deep); max-width: 62ch; margin: 0 0 2.6rem; }
-  h2 { font-size: 1.35rem; font-weight: 400; margin: 3rem 0 1.2rem; }
+  h2 { font-size: 1.75rem; font-weight: 400; margin: 3rem 0 1.2rem; }
   h2 span { color: var(--brown); margin-right: .5rem; }
 
   /* Fases */
@@ -22,7 +22,7 @@
   .phase { background: #fff; border: 1px solid var(--line); border-radius: .6rem; padding: 1.3rem 1.2rem 1.2rem; position: relative; display: flex; flex-direction: column; }
   .phase:not(:last-child)::after { content: "→"; position: absolute; right: -1.45rem; top: 2.1rem; font-size: 1.3rem; color: var(--brown); }
   .num { display: inline-flex; width: 2rem; height: 2rem; border-radius: 50%; background: var(--deep); color: var(--cream); align-items: center; justify-content: center; font-size: .95rem; margin-bottom: .8rem; }
-  .phase h3 { margin: 0 0 .2rem; font-size: 1.2rem; font-weight: 400; }
+  .phase h3 { margin: 0 0 .2rem; font-size: 1.4rem; font-weight: 400; }
   .phase .q { color: var(--brown); font-size: .92rem; margin: 0 0 .8rem; }
   .phase ul { margin: 0 0 1rem; padding-left: 1.1rem; font-size: .95rem; }
   .phase li { margin-bottom: .3rem; }
@@ -47,7 +47,7 @@
   .timeline { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid var(--deep); }
   .tick { padding: 1rem 1rem 0 0; position: relative; }
   .tick::before { content: ""; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--deep); }
-  .tick h4 { margin: 0 0 .3rem; font-weight: 400; font-size: 1.05rem; }
+  .tick h3 { margin: 0 0 .3rem; font-weight: 400; font-size: 1.05rem; }
   .tick p { margin: 0; font-size: .92rem; color: var(--deep); }
   .tick.goal::before { background: var(--khaki); width: 16px; height: 16px; top: -9px; }
   .loop { margin-top: 1.8rem; display: flex; gap: 1rem; align-items: center; background: var(--deep); color: var(--cream); border-radius: .6rem; padding: 1rem 1.2rem; }
@@ -155,10 +155,10 @@
 
   <h2><span>C</span>Cuándo se mide</h2>
   <div class="timeline">
-    <div class="tick"><h4>Día 0</h4><p>Web publicada, sitemap enviado y línea base de las 20 consultas</p></div>
-    <div class="tick"><h4>Día 30</h4><p>Páginas indexadas y primeras visitas desde IA</p></div>
-    <div class="tick"><h4>Día 60</h4><p>Andrés aparece en las preguntas sobre él y su web</p></div>
-    <div class="tick goal"><h4>Día 90 · meta</h4><p>12 de 20 respuestas de IA y 8 solicitudes calificadas al mes</p></div>
+    <div class="tick"><h3>Día 0</h3><p>Web publicada, sitemap enviado y línea base de las 20 consultas</p></div>
+    <div class="tick"><h3>Día 30</h3><p>Páginas indexadas y primeras visitas desde IA</p></div>
+    <div class="tick"><h3>Día 60</h3><p>Andrés aparece en las preguntas sobre él y su web</p></div>
+    <div class="tick goal"><h3>Día 90 · meta</h3><p>12 de 20 respuestas de IA y 8 solicitudes calificadas al mes</p></div>
   </div>
   <div class="loop"><span>↺</span><p style="margin:0">Lo que dice la medición vuelve a la fase 1: los temas que más citan las IA y que más solicitudes traen deciden los próximos artículos.</p></div>
 

@@ -1,0 +1,27 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "blog/prototipos/*.html",
+          "docs/blog/flujo-blog.html"
+        ],
+        "createdAt": "2026-12-21T17:20:24.214Z",
+        "reason": "User confirmed: pidió usar el sistema de diseño que ya utilizamos (paleta de marca de Andrés con crema #EAE0D5)"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "blog/prototipos/*.html"
+        ],
+        "createdAt": "2026-12-21T17:20:24.557Z",
+        "reason": "User confirmed: mismo sistema de diseño del blog; la etiqueta del tema es parte de la estructura de 12 partes"
+      }
+    ]
+  }
+}
