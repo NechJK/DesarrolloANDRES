@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Propuesta: secciones de las páginas de servicio · Prototipo</title>
+<style>
+@font-face { font-family:'Neue Montreal'; src:url('../assets/fonts/NeueMontreal-Regular.otf') format('opentype'); font-weight:300 800; font-display:swap; }
+:root {
+  --ink:#0A0908; --deep:#22333B; --brown:#5E503F; --khaki:#C6AC8F; --cream:#EAE0D5; --paper:#FBF8F4;
+  --muted:rgba(10,9,8,.72); --line:rgba(10,9,8,.14);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:'Neue Montreal',system-ui,sans-serif; font-size:17px; line-height:1.5; -webkit-font-smoothing:antialiased; }
+a { color:inherit; }
+:focus-visible { outline:2px solid var(--brown); outline-offset:3px; border-radius:6px; }
+.wrap { max-width:1240px; margin:0 auto; padding:0 clamp(20px,5vw,64px); }
+
+/* Barra del prototipo: no forma parte del diseño */
+.proto { position:sticky; top:0; z-index:5; background:var(--ink); color:var(--cream); font-size:14px; }
+.proto .wrap { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; padding-block:10px; }
+.proto p { margin:0; opacity:.8; }
+.proto-tabs { display:flex; gap:6px; flex-wrap:wrap; }
+.proto-tabs button { font:inherit; color:inherit; background:transparent; border:1px solid rgba(234,224,213,.35); border-radius:999px; padding:6px 14px; cursor:pointer; }
+.proto-tabs button[aria-pressed="true"] { background:var(--cream); color:var(--ink); border-color:var(--cream); }
+
+.page-title { padding:clamp(40px,6vw,72px) 0 8px; }
+.page-title h1 { margin:0; font-size:clamp(34px,4.4vw,64px); font-weight:400; line-height:1.02; letter-spacing:-.025em; max-width:18ch; }
+
+/* ——— 1. Autodiagnóstico: el elemento memorable ——— */
+.fit { margin:clamp(32px,5vw,56px) 0; background:var(--deep); color:var(--cream); border-radius:28px; padding:clamp(28px,5vw,64px); display:grid; grid-template-columns:minmax(0,4fr) minmax(0,7fr); gap:clamp(28px,5vw,80px); }
+.fit h2 { text-wrap:balance; margin:0 0 14px; font-size:clamp(30px,3.2vw,48px); font-weight:400; line-height:1.05; letter-spacing:-.02em; }
+.fit-intro { margin:0; color:rgba(234,224,213,.8); max-width:34ch; }
+.fit-score { margin-top:clamp(24px,4vw,48px); }
+.fit-count { display:flex; align-items:baseline; gap:10px; font-variant-numeric:tabular-nums; }
+.fit-count b { font-size:clamp(56px,7vw,104px); font-weight:400; line-height:.9; letter-spacing:-.04em; color:var(--khaki); transition:color .3s var(--ease); }
+.fit-count span { color:rgba(234,224,213,.8); }
+.fit-bar { display:grid; grid-template-columns:repeat(var(--n,4),1fr); gap:6px; margin:16px 0 18px; max-width:280px; }
+.fit-bar i { height:6px; border-radius:3px; background:rgba(234,224,213,.18); transition:background-color .35s var(--ease); }
+.fit-bar i.on { background:var(--khaki); }
+.fit-verdict { margin:0 0 20px; min-height:3em; font-size:19px; line-height:1.4; max-width:30ch; }
+.fit-cta { display:inline-flex; align-items:center; min-height:48px; padding:0 24px; border-radius:999px; background:var(--cream); color:var(--ink); text-decoration:none; font-size:16px; transition:background-color .2s var(--ease), scale .15s var(--ease); }
+.fit-cta:hover { background:#fff; }
+.fit-cta:active { scale:.97; }
+.fit-cta[aria-disabled="true"] { background:transparent; color:var(--cream); box-shadow:inset 0 0 0 1px rgba(234,224,213,.45); }
+
+.fit-list { list-style:none; margin:0; padding:0; display:grid; gap:10px; align-content:start; }
+.fit-list label { display:grid; grid-template-columns:28px 1fr; gap:16px; align-items:start; padding:18px 20px; border-radius:16px; background:rgba(234,224,213,.06); box-shadow:inset 0 0 0 1px rgba(234,224,213,.14); cursor:pointer; font-size:clamp(17px,1.4vw,21px); line-height:1.35; transition:background-color .25s var(--ease), box-shadow .25s var(--ease); }
+.fit-list label:hover { background:rgba(234,224,213,.1); }
+.fit-list input { position:absolute; opacity:0; pointer-events:none; }
+.fit-box { width:28px; height:28px; border-radius:50%; box-shadow:inset 0 0 0 1.5px rgba(234,224,213,.55); display:grid; place-items:center; margin-top:-1px; transition:background-color .25s var(--ease), box-shadow .25s var(--ease); }
+.fit-box svg { width:15px; height:15px; fill:none; stroke:var(--deep); stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:20; stroke-dashoffset:20; transition:stroke-dashoffset .3s var(--ease) .05s; }
+.fit-list input:checked + label { background:rgba(198,172,143,.16); box-shadow:inset 0 0 0 1px rgba(198,172,143,.7); }
+.fit-list input:checked + label .fit-box { background:var(--khaki); box-shadow:none; }
+.fit-list input:checked + label .fit-box svg { stroke-dashoffset:0; }
+.fit-list input:focus-visible + label { outline:2px solid var(--khaki); outline-offset:3px; }
+
+/* ——— 2. Lo que se practica: índice compacto ——— */
+.block { padding:clamp(48px,7vw,96px) 0; border-top:1px solid var(--line); }
+.block-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:end; gap:12px 40px; margin-bottom:clamp(24px,3.5vw,44px); }
+.block h2 { margin:0; font-size:clamp(30px,3.2vw,48px); font-weight:400; line-height:1.05; letter-spacing:-.02em; max-width:20ch; text-wrap:balance; }
+.block-note { margin:0; color:var(--muted); max-width:42ch; }
+.topics { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 clamp(20px,3vw,40px); }
+.topics li { padding:20px 0 28px; border-top:2px solid var(--ink); font-size:clamp(19px,1.6vw,24px); line-height:1.25; letter-spacing:-.01em; text-wrap:balance; }
+.topics li:last-child:nth-child(3n+2) { grid-column:span 2; }
+
+/* ——— 3. Ejemplos: selector por área ——— */
+.picker { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,7fr); gap:clamp(20px,4vw,64px); align-items:stretch; }
+.picker-tabs { display:flex; flex-direction:column; gap:4px; margin:0; padding:0; }
+.picker-tabs button { all:unset; box-sizing:border-box; display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 18px; border-radius:12px; cursor:pointer; font-size:clamp(17px,1.35vw,20px); color:var(--muted); transition:background-color .2s var(--ease), color .2s var(--ease); }
+.picker-tabs button:hover { color:var(--ink); background:rgba(10,9,8,.04); }
+.picker-tabs button[aria-selected="true"] { color:var(--ink); background:var(--cream); }
+.picker-tabs button svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; opacity:0; transform:translateX(-4px); transition:opacity .2s var(--ease), transform .2s var(--ease); }
+.picker-tabs button[aria-selected="true"] svg { opacity:1; transform:none; }
+.picker-tabs button:focus-visible { outline:2px solid var(--brown); outline-offset:2px; }
+.picker-panel { position:relative; border-radius:24px; background:var(--cream); padding:clamp(28px,4vw,56px); display:flex; flex-direction:column; justify-content:space-between; gap:32px; min-height:280px; }
+.picker-area { margin:0; color:var(--brown); font-size:16px; }
+.picker-task { margin:0; font-size:clamp(26px,2.8vw,42px); line-height:1.12; letter-spacing:-.02em; max-width:28ch; text-wrap:balance; }
+.picker-task.swap { animation:swap .35s var(--ease); }
+@keyframes swap { from { opacity:0; transform:translateY(8px); } }
+.picker-foot { margin:0; color:var(--muted); font-size:15px; }
+
+/* Responsive */
+@media (max-width:860px) {
+  .fit, .picker { grid-template-columns:1fr; }
+  .fit-side { display:contents; }
+  .fit-side h2, .fit-side .fit-intro { order:0; }
+  .fit-list { order:1; margin-top:-8px; }
+  .fit-score { order:2; margin-top:4px; }
+  .fit-cta { order:3; justify-self:start; }
+  .fit { gap:14px; }
+  .topics { grid-template-columns:1fr 1fr; }
+  .topics li:last-child:nth-child(3n+2) { grid-column:auto; }
+  .topics li:last-child:nth-child(odd) { grid-column:span 2; }
+  .picker-tabs { flex-direction:row; overflow-x:auto; scrollbar-width:none; margin:0 calc(-1 * clamp(20px,5vw,64px)); padding:0 clamp(20px,5vw,64px) 4px; }
+  .picker-tabs::-webkit-scrollbar { display:none; }
+  .picker-tabs button { flex:0 0 auto; padding:10px 16px; border-radius:999px; box-shadow:inset 0 0 0 1px var(--line); }
+  .picker-tabs button[aria-selected="true"] { box-shadow:none; }
+  .picker-tabs button svg { display:none; }
+}
+@media (max-width:520px) {
+  .topics { grid-template-columns:1fr; }
+  .topics li:last-child:nth-child(odd) { grid-column:auto; }
+  .topics li { padding:16px 0 20px; }
+  .fit-list label { padding:16px; gap:14px; }
+}
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none !important; animation:none !important; } }
+</style>
+</head>
+<body>
+<div class="proto" role="region" aria-label="Controles del prototipo">
+  <div class="wrap">
+    <p>Prototipo para revisar con Lolita · Ver con el contenido de:</p>
+    <div class="proto-tabs" id="servicios">
+      <button type="button" data-s="alf" aria-pressed="true">Alfabetización</button>
+      <button type="button" data-s="cur" aria-pressed="false">Curso ejecutivo</button>
+      <button type="button" data-s="ace" aria-pressed="false">Aceleración</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <header class="page-title"><h1 id="titulo"></h1></header>
+
+  <section class="fit" aria-labelledby="fit-h">
+    <div class="fit-side">
+      <h2 id="fit-h"></h2>
+      <p class="fit-intro">Marque lo que hoy pasa en su empresa.</p>
+      <div class="fit-score" aria-live="polite">
+        <div class="fit-count"><b id="fit-n">0</b><span id="fit-de">de 4 coinciden</span></div>
+        <div class="fit-bar" id="fit-bar" aria-hidden="true"></div>
+        <p class="fit-verdict" id="fit-verdict"></p>
+      </div>
+      <a class="fit-cta" id="fit-cta" href="#">Pedir una consultoría</a>
+    </div>
+    <ul class="fit-list" id="fit-list"></ul>
+  </section>
+
+  <section class="block" aria-labelledby="top-h">
+    <div class="block-head"><h2 id="top-h"></h2></div>
+    <ul class="topics" id="topics"></ul>
+  </section>
+
+  <section class="block" aria-labelledby="pick-h">
+    <div class="block-head"><h2 id="pick-h"></h2><p class="block-note" id="pick-note"></p></div>
+    <div class="picker">
+      <div class="picker-tabs" role="tablist" aria-labelledby="pick-h" id="pick-tabs"></div>
+      <div class="picker-panel" role="tabpanel" id="pick-panel" tabindex="0">
+        <p class="picker-area" id="pick-area"></p>
+        <p class="picker-task" id="pick-task"></p>
+        <p class="picker-foot" id="pick-foot"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* Contenido copiado tal cual de las páginas de servicio de Lolita */
+const S = {
+  alf: { url:'../servicio-alfabetizacion.html', titulo:'Alfabetización en IA para equipos',
+    fit:'Es para su equipo si…', fitList:['Cada persona usa la IA a su manera, o todavía no la usa.','No hay reglas claras sobre qué información se puede compartir con una herramienta de IA.','Redactar, resumir y ordenar documentos se lleva varias horas de la semana.','La empresa quiere empezar con IA y no sabe por dónde.'],
+    top:'Lo que el equipo practica', topics:['Herramientas actuales con mayor impacto en productividad','Prompts efectivos para texto, imágenes y presentaciones','Extracción de información y organización de documentos','Uso ético, protección de datos y buenas prácticas','Casos aplicados a la realidad del equipo'],
+    pick:'Ejemplos de tareas que se trabajan, según el área', note:'Los ejercicios se arman con tareas reales de su equipo. Estos son ejemplos del tipo de tarea:', label:'Tarea de ejemplo en', foot:'En la sesión se trabaja con las tareas de su propio equipo.',
+    pairs:[['Gerencia general','Resumir un informe largo y preparar los puntos de una reunión.'],['Recursos humanos','Redactar un perfil de cargo o el material de una inducción.'],['Comercial y marketing','Preparar una propuesta, un correo de seguimiento o una presentación.'],['Finanzas y contabilidad','Extraer datos de facturas o reportes y ordenarlos en una tabla.'],['Operaciones','Convertir un proceso que solo una persona conoce en un instructivo paso a paso.']] },
+  cur: { url:'../servicio-curso-ejecutivo.html', titulo:'Curso ejecutivo: gestión aplicada a la IA',
+    fit:'Es para usted si…', fitList:['Su equipo ya usa IA y usted necesita decidir qué conviene automatizar.','Recibe propuestas de automatización y le cuesta evaluarlas.','Quiere probar una solución sin esperar a que otra área la programe.','Lidera personas técnicas y necesita entender lo que construyen con IA.'],
+    top:'Lo que cubre el curso', topics:['Fundamentos del vibe coding','Bases de Python para quienes lideran equipos técnicos','IA para análisis de datos, limpieza y visualización','Dirección de automatizaciones con macros y RPA','Práctica: desarrollo de una solución sobre un problema real del área'],
+    pick:'Al terminar, podrá', note:'Cada tema del curso termina en algo que la jefatura puede hacer al volver a su área:', label:'Al terminar el tema', foot:'Cada tema termina en una práctica sobre su propia área.',
+    pairs:[['Vibe coding','Describir en lenguaje natural la solución que necesita y guiar a la IA para construirla.'],['Python','Leer código básico y entender lo que le entrega su equipo técnico.'],['Datos','Pedirle a la IA que limpie, analice y grafique los datos de su área.'],['Macros y RPA','Decidir qué tareas repetitivas conviene automatizar y con qué herramienta.'],['Práctica','Presentar una solución construida sobre un problema real de su área.']] },
+  ace: { url:'../servicio-aceleracion.html', titulo:'Aceleración de IA aplicada por áreas',
+    fit:'Es para su empresa si…', fitList:['Un área tiene tareas repetitivas y de alto volumen que consumen horas cada semana.','Necesita resultados medibles, no solo una capacitación.','Puede dedicar un equipo de hasta 10 personas durante tres meses.','Quiere que, después, otras áreas repliquen lo que se logre.'],
+    top:'Lo que incluye el programa', topics:['Identificación de los puntos de dolor con mayor potencial de mejora','Soporte continuo de consultores durante el trabajo aplicado','2 horas semanales de seguimiento directo con Andrés Barriga','Reducción de carga operativa en procesos clave del área','Entregable final: mejoras logradas, aprendizajes y retorno de la inversión'],
+    pick:'Tipos de solución que se construyen', note:'Lo que se construye depende del área. Estos son los tipos de solución con los que se trabaja:', label:'Tipo de solución:', foot:'Lo que se construye se decide en la primera sesión, según el área.',
+    pairs:[['Atención y soporte','Respuestas automatizadas para las consultas que el equipo recibe todos los días.'],['Información para decidir','Información lista y confiable para decidir más rápido.'],['Métricas','Indicadores claros y en tiempo real para tener mejor visibilidad.'],['Procesos repetitivos','Automatización de tareas de alto volumen que hoy se hacen a mano.'],['Búsqueda de información','Encontrar y extraer datos de documentos en segundos.']] }
+};
+const $ = id => document.getElementById(id);
+const check = '<svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
+const arrow = '<svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg>';
+let cur;
+
+function verdict(n, t) {
+  if (n === 0) return 'Cuantas más marque, más le va a servir este programa.';
+  if (n === t) return 'Todo coincide: este programa está pensado para su caso.';
+  if (n >= Math.ceil(t / 2)) return 'Coincide en lo principal. Vale la pena conversarlo.';
+  return 'Coincide en parte. En una conversación vemos si es el programa indicado.';
+}
+function updateFit() {
+  const boxes = [...document.querySelectorAll('#fit-list input')];
+  const n = boxes.filter(b => b.checked).length, t = boxes.length;
+  $('fit-n').textContent = n;
+  [...$('fit-bar').children].forEach((i, k) => i.classList.toggle('on', k < n));
+  $('fit-verdict').textContent = verdict(n, t);
+  $('fit-cta').setAttribute('aria-disabled', n ? 'false' : 'true');
+}
+function pick(k, focus) {
+  const p = cur.pairs[k];
+  [...$('pick-tabs').children].forEach((b, j) => { b.setAttribute('aria-selected', j === k); b.tabIndex = j === k ? 0 : -1; });
+  $('pick-area').textContent = cur.label + ' ' + p[0].toLowerCase();
+  const t = $('pick-task'); t.classList.remove('swap'); void t.offsetWidth; t.classList.add('swap'); t.textContent = p[1];
+  if (focus) $('pick-tabs').children[k].focus();
+}
+function render(key) {
+  cur = S[key];
+  document.querySelectorAll('#servicios button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === key));
+  $('titulo').textContent = cur.titulo;
+  $('fit-h').textContent = cur.fit;
+  $('fit-list').innerHTML = cur.fitList.map((t, i) => `<li><input type="checkbox" id="f${i}"><label for="f${i}"><span class="fit-box">${check}</span><span>${t}</span></label></li>`).join('');
+  $('fit-de').textContent = 'de ' + cur.fitList.length + ' coinciden';
+  $('fit-bar').style.setProperty('--n', cur.fitList.length);
+  $('fit-bar').innerHTML = '<i></i>'.repeat(cur.fitList.length);
+  $('fit-cta').href = cur.url + '#consultoria';
+  $('top-h').textContent = cur.top;
+  $('topics').innerHTML = cur.topics.map(t => `<li>${t}</li>`).join('');
+  $('pick-h').textContent = cur.pick; $('pick-note').textContent = cur.note; $('pick-foot').textContent = cur.foot;
+  $('pick-tabs').innerHTML = cur.pairs.map((p, i) => `<button type="button" role="tab" aria-controls="pick-panel">${p[0]}${arrow}</button>`).join('');
+  [...$('pick-tabs').children].forEach((b, i) => b.addEventListener('click', () => pick(i)));
+  document.querySelectorAll('#fit-list input').forEach(b => b.addEventListener('change', updateFit));
+  updateFit(); pick(0);
+}
+$('pick-tabs').addEventListener('keydown', e => {
+  const tabs = [...$('pick-tabs').children], i = tabs.indexOf(document.activeElement);
+  if (i < 0) return;
+  const d = { ArrowDown:1, ArrowRight:1, ArrowUp:-1, ArrowLeft:-1 }[e.key];
+  if (d) { e.preventDefault(); pick((i + d + tabs.length) % tabs.length, true); }
+});
+document.querySelectorAll('#servicios button').forEach(b => b.addEventListener('click', () => render(b.dataset.s)));
+render('alf');
+</script>
+</body>
+</html>
