@@ -8,7 +8,7 @@
   var claveRes = 'ab-resultado-' + id;
 
   if (new URLSearchParams(location.search).has('reiniciar')) {
-    localStorage.removeItem('ab-accesos');
+    localStorage.removeItem('ab-accesos'); localStorage.removeItem('ab-pase');
     Object.keys(AB_CURSOS).forEach(function (c) { localStorage.removeItem('ab-avance-' + c); localStorage.removeItem('ab-resultado-' + c); });
     history.replaceState(null, '', location.pathname);
   }
@@ -109,7 +109,7 @@
       h('ol', { class: 'td-teaser' }, resto.map(function (l) { return h('li', null, h('strong', { text: l.t }), h('span', { text: l.resumen }), h('small', { text: minLeccion(l) + ' min' })); })),
       h('div', { class: 'td-acciones' },
         h('a', { class: 'td-btn', href: 'pago.html?curso=' + id, text: 'Comprar por $' + DATOS.precio }),
-        h('a', { class: 'td-btn td-btn--borde', href: 'pago.html?curso=pack', text: 'Las tres cápsulas por $18' }),
+        h('a', { class: 'td-btn td-btn--borde', href: 'pago.html?curso=pase', text: 'Pase mensual: las tres por $12' }),
         h('button', { class: 'td-btn td-btn--borde', type: 'button', onclick: function () { mostrar(0); }, text: 'Repetir la lección 1' })
       )
     );

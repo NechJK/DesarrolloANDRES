@@ -28,11 +28,13 @@ window.AB_CURSOS = {
     "por": "Aprende a pedir bien antes de construir tu app."
   }
 };
-// Las tres cápsulas juntas. Precio ficticio, como los demás.
-window.AB_PACK = { titulo: 'Las tres cápsulas', precio: 18 };
+// Pase mensual: todas las cápsulas durante 30 días. Precio ficticio, como los demás.
+window.AB_PASE = { titulo: 'Pase mensual: todas las cápsulas', precio: 12, dias: 30 };
 // Recuerda en este navegador qué cápsulas se "compraron" en la demo.
 window.AB_ACCESOS = {
   lista: function () { try { return JSON.parse(localStorage.getItem('ab-accesos')) || []; } catch (e) { return []; } },
-  tiene: function (id) { return this.lista().includes(id); },
+  pase: function () { return Number(localStorage.getItem('ab-pase')) > Date.now(); },
+  tiene: function (id) { return this.pase() || this.lista().includes(id); },
+  darPase: function (dias) { localStorage.setItem('ab-pase', String(Date.now() + dias * 86400000)); },
   agregar: function (ids) { localStorage.setItem('ab-accesos', JSON.stringify([...new Set(this.lista().concat(ids))])); }
 };

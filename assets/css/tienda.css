@@ -340,3 +340,14 @@
 .td-tareas, .td-leer ul, .td-msj ul, .td-ia-resp ul { list-style: disc; }
 .td-leer ol, .td-msj ol, .td-ia-resp ol { list-style: decimal; }
 .td-leer ul, .td-leer ol { padding-left: 1.3rem; }
+
+/* Fotos y calculadora */
+.td-foto { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border-radius: 1rem; margin-bottom: .5rem; }
+.td-sueldo { margin: 0 0 1rem; padding: 0; border: 0; }
+.td-sueldo legend { padding: 0; margin-bottom: .5rem; font-size: 1.05rem; }
+.td-calc .td-chip { border-color: var(--td-bronce); background: transparent; color: var(--td-crema); }
+.td-calc .td-chip:hover { background: rgba(234,224,213,.15); }
+.td-calc .td-chip[aria-pressed="true"] { background: var(--td-degradado); border-color: var(--td-bronce); color: #2A1F10; }
+.td-sueldo label { display: block; margin-top: .5rem; }
+.td-sueldo input[type=number] { display: block; width: 100%; box-sizing: border-box; margin-top: .35rem; padding: .7rem .9rem; border: 1px solid var(--td-bronce); border-radius: 8px; background: rgba(255,255,255,.1); color: inherit; font: inherit; }
+.td-compra small { font-size: .9rem; }

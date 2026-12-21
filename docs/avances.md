@@ -5,7 +5,7 @@ Rama: `persona3-tienda-cursos`. Para verla: `python3 -m http.server 8090` dentro
 ## 21 de diciembre, avance 2
 
 **Cursos (`cursos.html`)**
-- Foto nítida de Andrés en clase, ejemplo de antes y después, y oferta de las tres cápsulas por $18.
+- Foto nítida de Andrés en clase, ejemplo de antes y después, y oferta de las tres cápsulas (ahora reemplazada por el pase mensual).
 - Todos los botones tienen la misma animación.
 - Preguntas frecuentes nuevas, también en los datos que leen buscadores e IA.
 
@@ -42,7 +42,7 @@ Rama: `persona3-tienda-cursos`. Para verla: `python3 -m http.server 8090` dentro
 ## Avance 3: cápsulas interactivas y equipo
 - Las tres cápsulas ya no son texto para leer: cada lección tiene pasos donde la persona hace algo. Se puede probar un pedido corto contra uno detallado y ver cómo cambia la respuesta, ordenar pasos, marcar errores, clasificar movimientos con totales que se actualizan, armar su propio pedido y copiarlo, y probar una app de pedidos.
 - Los minutos de cada lección salen de sumar sus pasos, y los totales coinciden con la oferta: 30, 45 y 60 minutos, en 6 lecciones cada una.
-- La primera lección de cada cápsula es gratis y es la que vende. Al terminarla se muestra qué viene en las otras cinco (título, minutos y qué se aprende), con el botón para comprar o el pack de las tres.
+- La primera lección de cada cápsula es gratis y es la que vende. Al terminarla se muestra qué viene en las otras cinco (título, minutos y qué se aprende), con el botón para comprar o el pase mensual.
 - Casos: cobrar una factura (prompts), las cuentas de una panadería (contabilidad) y los pedidos de tortas de Camila (app). Los números del caso de la panadería cuadran: ingresos $1.655,00, gastos $904,80, quedan $750,20.
 - Las respuestas de la IA dentro de las lecciones están escritas a mano y se indican como simulación. No hay llamadas a ninguna IA real.
 - Desarrollos ahora muestra al equipo con foto: Antony, Jin Kun y Lolita. Falta que cada quien confirme el rol que quiere que aparezca.
@@ -51,6 +51,12 @@ Rama: `persona3-tienda-cursos`. Para verla: `python3 -m http.server 8090` dentro
 - `assets/js/cursos-contenido.js`: todo el texto y los pasos. Aquí se edita una lección.
 - `assets/js/curso.js`: el motor que dibuja cada tipo de paso (elegir, marcar, ordenar, chat, construir, armar, clasificar, tabla, app, probar).
 - `?reiniciar=1` al final de la dirección de cualquier cápsula borra las compras y el avance de la demo.
+
+## Avance 4: pase mensual, calculadora y fotos
+- **Pase mensual** (estilo Coursera): $12 una sola vez y se abren las tres cápsulas durante 30 días, sin renovación automática. Reemplaza al pack de $18. Se guarda en `ab-pase` del navegador con su fecha de vencimiento.
+- **Calculadora de Desarrollos:** ya no pide el "costo de una hora". El gerente elige un perfil (Asistente $550, Analista $900, Coordinación $1.500, Gerencia $2.500) o escribe el sueldo mensual; la hora se calcula como sueldo ÷ 160. Son valores de ejemplo.
+- **Fotos:** las tres tarjetas grandes de casos en Desarrollos y las dos de "Sigue con un proyecto tuyo" en Cursos llevan imágenes del propio sitio.
+- La foto de Jin Kun se recortó de nuevo, sin escalar, para que no se vea borrosa.
 
 ## Pendiente
 - Enlazar `desarrollos.html` y `cursos.html` en el menú de las demás páginas.

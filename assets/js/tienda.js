@@ -24,7 +24,8 @@
   var calc = document.getElementById('calc-form');
   var miles = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
   function calcular() {
-    var v = { personas: Number(calc.elements.personas.value), horas: Number(calc.elements.horas.value), costo: Number(calc.elements.costo.value) };
+    var v = { personas: Number(calc.elements.personas.value), horas: Number(calc.elements.horas.value), sueldo: Number(calc.elements.sueldo.value) || 0 };
+    v.costo = v.sueldo / 160;
     v.semana = v.personas * v.horas;
     v.anual = v.semana * 48;
     return v;
@@ -34,11 +35,21 @@
       var v = calcular();
       document.getElementById('calc-personas').textContent = v.personas;
       document.getElementById('calc-horas').textContent = v.horas;
-      document.getElementById('calc-costo').textContent = '$' + v.costo;
+      document.getElementById('calc-costo').textContent = '$' + v.costo.toFixed(2).replace('.', ',');
       document.getElementById('calc-anual').textContent = miles(v.anual);
-      document.getElementById('calc-dinero').textContent = '$' + miles(v.anual * v.costo);
+      document.getElementById('calc-dinero').textContent = '$' + miles(Math.round(v.anual * v.costo));
     };
-    calc.addEventListener('input', pintar);
+    calc.querySelectorAll('[data-sueldo]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        calc.elements.sueldo.value = b.dataset.sueldo;
+        calc.querySelectorAll('[data-sueldo]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        pintar();
+      });
+    });
+    calc.addEventListener('input', function (e) {
+      if (e.target.name === 'sueldo') calc.querySelectorAll('[data-sueldo]').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.sueldo === e.target.value)); });
+      pintar();
+    });
     calc.addEventListener('submit', function (e) { e.preventDefault(); });
     pintar();
   }
