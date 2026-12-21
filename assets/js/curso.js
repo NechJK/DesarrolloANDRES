@@ -39,6 +39,7 @@
     else e.append(c.nodeType ? c : document.createTextNode(c));
   }
   function llenar(el) { el.replaceChildren(); for (var i = 1; i < arguments.length; i++) añadir(el, arguments[i]); }
+  function poner(el) { for (var i = 1; i < arguments.length; i++) añadir(el, arguments[i]); }
   function usd(n) {
     return '$' + n.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
   }
@@ -151,7 +152,7 @@
   // ------------------------------------------------------------ tipos de paso
   var RENDER = {
 
-    leer: function (p, caja, listo) { caja.append(h('div', { class: 'td-leer', html: p.html })); listo(); },
+    leer: function (p, caja, listo) { poner(caja, h('div', { class: 'td-leer', html: p.html })); listo(); },
 
     elegir: function (p, caja, listo) {
       var fb = h('p', { class: 'td-feedback', 'aria-live': 'polite' });
@@ -170,7 +171,7 @@
         } });
         lista.append(b);
       });
-      caja.append(h('p', { class: 'td-pregunta', text: p.p }), lista, fb);
+      poner(caja, h('p', { class: 'td-pregunta', text: p.p }), lista, fb);
     },
 
     multi: function (p, caja, listo) {
@@ -195,7 +196,7 @@
           fb.className = 'td-feedback td-feedback--mal'; fb.textContent = 'Estas son las respuestas correctas. Lee el motivo de cada una.'; boton.disabled = true; listo();
         } else { fb.className = 'td-feedback td-feedback--mal'; fb.textContent = 'Casi. Revisa las que quedaron en rojo y vuelve a comprobar.'; }
       } });
-      caja.append(h('p', { class: 'td-pregunta', text: p.p }), h('div', { class: 'td-opciones-lista' }, filas.map(function (f) { return f.fila; })), boton, fb);
+      poner(caja, h('p', { class: 'td-pregunta', text: p.p }), h('div', { class: 'td-opciones-lista' }, filas.map(function (f) { return f.fila; })), boton, fb);
     },
 
     ordenar: function (p, caja, listo) {
@@ -227,7 +228,7 @@
         pintar();
       } });
       pintar();
-      caja.append(h('p', { class: 'td-pregunta', text: p.p }), lista, boton, fb);
+      poner(caja, h('p', { class: 'td-pregunta', text: p.p }), lista, boton, fb);
     },
 
     chat: function (p, caja, listo) {
@@ -245,7 +246,7 @@
         } }, h('strong', { text: q.titulo }), h('span', { text: q.texto }));
         return b;
       }));
-      caja.append(h('p', { text: p.intro }), h('p', { class: 'td-apagado', text: 'Prueba cada pedido:' }), botones, hilo);
+      poner(caja, h('p', { text: p.intro }), h('p', { class: 'td-apagado', text: 'Prueba cada pedido:' }), botones, hilo);
     },
 
     construir: function (p, caja, listo) {
@@ -268,7 +269,7 @@
           actualizar();
         } });
       }));
-      caja.append(h('p', { text: p.intro }), chips, h('p', { class: 'td-etiqueta', text: 'Tu pedido' }), prev, h('div', { class: 'td-meter', 'aria-hidden': 'true' }, barra), medidor, h('p', { class: 'td-etiqueta', text: 'Respuesta de la IA' }), resp);
+      poner(caja, h('p', { text: p.intro }), chips, h('p', { class: 'td-etiqueta', text: 'Tu pedido' }), prev, h('div', { class: 'td-meter', 'aria-hidden': 'true' }, barra), medidor, h('p', { class: 'td-etiqueta', text: 'Respuesta de la IA' }), resp);
       actualizar();
     },
 
@@ -295,7 +296,7 @@
       } });
       campos.forEach(function (f) { f.ctl.addEventListener('input', actualizar); });
       if (p.guarda) fijar(function () { if (texto()) localStorage.setItem(claveRes, texto()); });
-      caja.append(h('p', { text: p.intro }), campos.map(function (f) { return f.fila; }), h('div', { class: 'td-acciones' }, ej, copiar(texto)), h('p', { class: 'td-etiqueta', text: 'Tu resultado' }), salida, cuenta);
+      poner(caja, h('p', { text: p.intro }), campos.map(function (f) { return f.fila; }), h('div', { class: 'td-acciones' }, ej, copiar(texto)), h('p', { class: 'td-etiqueta', text: 'Tu resultado' }), salida, cuenta);
       actualizar();
     },
 
@@ -332,7 +333,7 @@
         } else { fb.className = 'td-feedback td-feedback--mal'; fb.textContent = 'Revisa los que quedaron en rojo.'; }
       } });
       sumar();
-      caja.append(h('p', { class: 'td-pregunta', text: p.p }), h('div', { class: 'td-scroll-x' }, h('table', { class: 'td-clas' }, h('tbody', null, filas.map(function (x) { return x.tr; })))), totales, boton, fb);
+      poner(caja, h('p', { class: 'td-pregunta', text: p.p }), h('div', { class: 'td-scroll-x' }, h('table', { class: 'td-clas' }, h('tbody', null, filas.map(function (x) { return x.tr; })))), totales, boton, fb);
     },
 
     tabla: function (p, caja, listo) {
@@ -362,7 +363,7 @@
           actualizar();
         } });
       }));
-      caja.append(h('p', { text: p.intro }), chips, vista, fb);
+      poner(caja, h('p', { text: p.intro }), chips, vista, fb);
       actualizar();
     },
 
@@ -405,7 +406,7 @@
         } });
       })) : null;
       pintar(); revisar();
-      caja.append(h('p', { text: p.intro }), h('ul', { class: 'td-tareas' }, tareas), chips,
+      poner(caja, h('p', { text: p.intro }), h('ul', { class: 'td-tareas' }, tareas), chips,
         h('div', { class: 'td-telefono' }, h('div', { class: 'td-tel-cab', text: 'Pedidos de Camila' }), lista,
           h('div', { class: 'td-tel-form' }, cliente, producto, fecha, notas, precio, aviso, guardar)));
     },
@@ -421,7 +422,7 @@
         } });
         return h('li', null, h('div', null, h('strong', { text: c.t }), res), b);
       }));
-      caja.append(h('p', { text: p.intro }), lista, resumen);
+      poner(caja, h('p', { text: p.intro }), lista, resumen);
     }
   };
 
