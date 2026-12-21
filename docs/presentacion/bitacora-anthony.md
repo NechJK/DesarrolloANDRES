@@ -41,6 +41,7 @@ Hackathon de mentorías · 21-12-2026 · Demo antes de las 15:00
 | 15:40 | Página de estrategia de GEO y SEO para presentar: la dirección, SEO frente a GEO, de dónde partimos, 4 pilares (ser encontrado, entendido, citado y confiable), cadena acción → señal → resultado → métrica, estado de implementación, ruta en el tiempo, indicadores, evidencia y límites | Explicar la estrategia y su impacto | `docs/estrategia-geo-seo.html` |
 | 15:50 | Argumento de por qué la estrategia de SEO y GEO cumple cada objetivo, apoyado en estudios (GEO KDD 2024, Ahrefs, SE Ranking, HubSpot, Google) y en la skill seo-geo | Defender la estrategia en la presentación | `docs/argumento-geo-seo.md` |
 | 16:00 | Pie del blog ("Colaboremos juntos") conectado con los 4 servicios: tarjetas que llevan a cada programa en servicios.html y a asesorías, y el botón de contacto con origen `blog-pie` | Que el lector avance del artículo al servicio | `blog/prototipos/blog-v2.html` |
+| 16:15 | Pie del blog rediseñado como carrusel de servicios (panel claro con título, 4 tarjetas con foto, dato en píldora, "Ver todos los servicios" y flechas). Sin foto de fondo ni botón de contacto; pie sin efecto de desplazamiento para que no se tape | Pedido de Anthony con referencia visual | `blog/prototipos/blog-v2.html` |
 
 ---
 
