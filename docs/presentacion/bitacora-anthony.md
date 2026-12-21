@@ -44,6 +44,7 @@ Hackathon de mentorías · 21-12-2026 · Demo antes de las 15:00
 | 16:15 | Pie del blog rediseñado como carrusel de servicios (panel claro con título, 4 tarjetas con foto, dato en píldora, "Ver todos los servicios" y flechas). Sin foto de fondo ni botón de contacto; pie sin efecto de desplazamiento para que no se tape | Pedido de Anthony con referencia visual | `blog/prototipos/blog-v2.html` |
 | 16:25 | Panel de servicios del pie más ancho (hasta 82rem, casi todo el ancho de pantalla): en escritorio las 4 tarjetas en una fila completa y sin flechas; en tablet y celular sigue como carrusel con flechas | Que se aprecien todos los servicios | `blog/prototipos/blog-v2.html` |
 | 16:40 | Botón "Ver beneficios" en cada tarjeta de servicio: siempre visible (sirve en celular), círculo khaki con flecha que al pasar el mouse crece hasta llenar el botón. Patrón tomado de referencias de Framer y CodePen, adaptado a la paleta | Invitar a ver la información de cada servicio | `blog/prototipos/blog-v2.html` |
+| 16:55 | Video del récord Guinness (Largest AI Assistant Workshop, UEES) en el blog, entre los temas y los artículos: se reproduce sin sonido al aparecer, botón de pausa y reproducción, texto de autoridad y enlace a la trayectoria. En el Drive de Andrés no había videos de IA; se reutilizó el que ya está publicado en trayectoria.html | Sumar autoridad con evidencia real | `blog/prototipos/blog-v2.html` |
 
 ---
 

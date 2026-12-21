@@ -207,6 +207,22 @@ footer { padding:2rem 0; font-size:.85rem; color:var(--brown); }
 .fs-card:hover .fs-cta-ico, .fs-card:focus-visible .fs-cta-ico { background:#22333B; color:#FBF8F4; }
 .fs-card:hover .fs-cta-ico svg, .fs-card:focus-visible .fs-cta-ico svg { transform:translateX(2px); }
 @media (prefers-reduced-motion:reduce) { .fs-cta, .fs-cta::before, .fs-cta-ico, .fs-cta-ico svg { transition:none; } }
+
+/* Video del récord Guinness */
+.bv2 .bv-video { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:clamp(1.5rem,4vw,3.5rem); align-items:center; margin:clamp(3rem,7vw,5.5rem) 0; }
+.bv-video-media { position:relative; margin:0; border-radius:1.5rem; overflow:hidden; aspect-ratio:16/9; background:#22333B; }
+.bv-video-media video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+.bv-video-btn { position:absolute; left:1rem; bottom:1rem; width:3.25rem; height:3.25rem; border-radius:50%; border:0; background:rgba(251,248,244,.92); color:#0A0908; display:grid; place-items:center; cursor:pointer; transition:transform .35s cubic-bezier(.33,1,.68,1), background .3s; }
+.bv-video-btn:hover { transform:scale(1.06); background:#FBF8F4; }
+.bv-video-btn:focus-visible { outline:2px solid #FBF8F4; outline-offset:3px; }
+.bv-video-btn svg { width:1.25rem; height:1.25rem; fill:currentColor; }
+.bv-video-btn .i-pause, .bv-video-btn[aria-pressed="true"] .i-play { display:none; }
+.bv-video-btn[aria-pressed="true"] .i-pause { display:block; }
+.bv-video-text h2 { margin:.8rem 0 1rem; }
+.bv-video-text p { color:#22333B; max-width:52ch; margin:0 0 1rem; }
+.bv-video-text .b-btn { margin-top:.6rem; }
+@media (max-width:860px) { .bv2 .bv-video { grid-template-columns:1fr; } }
+@media (prefers-reduced-motion:reduce) { .bv-video-btn { transition:none; } }
 </style>
    <script src="../../assets/js/medicion.js" defer></script>
 </head>
@@ -347,6 +363,20 @@ footer { padding:2rem 0; font-size:.85rem; color:var(--brown); }
         <summary>Quick Wins por área <i aria-hidden="true"></i></summary>
         <div class="inner"><p>Automatizaciones que los propios colaboradores construyen. Para jefes de área.</p><a href="diseno-c-guia.html">¿Qué automatizaciones construyen los colaboradores?</a></div>
       </details>
+    </div>
+  </section>
+
+  <section class="bv-video" aria-labelledby="video-t">
+    <figure class="bv-video-media">
+      <video src="../../assets/videos/about/video_record_guiness.mp4" poster="../../assets/images/about/record_guiness_flip.webp" muted loop playsinline preload="none" aria-label="Video del taller que obtuvo el récord Guinness en la UEES"></video>
+      <button type="button" class="bv-video-btn" aria-label="Reproducir video" aria-pressed="false"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5h3v14h-3zM13.5 5h3v14h-3z"/></svg></button>
+    </figure>
+    <div class="bv-video-text">
+      <span class="pill">Récord Guinness 2026</span>
+      <h2 id="video-t">El taller de asistentes de IA más grande del mundo</h2>
+      <p>Andrés Barriga fue facilitador del Largest AI Assistant Workshop en la Universidad Espíritu Santo (UEES): guió paso a paso la construcción de asistentes con IA durante el evento que obtuvo el récord mundial Guinness.</p>
+      <p>Es el mismo método que aplica con los equipos de cada empresa: práctica guiada, sin necesidad de programar.</p>
+      <a class="b-btn b-btn-line" href="../../trayectoria.html" data-barba-prevent="self">Ver la trayectoria</a>
     </div>
   </section>
 
@@ -537,6 +567,20 @@ footer { padding:2rem 0; font-size:.85rem; color:var(--brown); }
   prev.addEventListener('click',function(){ t.scrollBy({left:-paso(),behavior:reduce?'auto':'smooth'}); });
   next.addEventListener('click',function(){ t.scrollBy({left:paso(),behavior:reduce?'auto':'smooth'}); });
   t.addEventListener('scroll',estado,{passive:true}); window.addEventListener('resize',estado); estado();
+})();
+</script>
+
+<script>
+(function(){
+  var v=document.querySelector('.bv-video-media video'), b=document.querySelector('.bv-video-btn'); if(!v||!b) return;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches, manual=false;
+  function sync(){ var on=!v.paused; b.setAttribute('aria-pressed',on); b.setAttribute('aria-label', on?'Pausar video':'Reproducir video'); }
+  function play(){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+  b.addEventListener('click',function(){ manual=true; if(v.paused) play(); else v.pause(); });
+  v.addEventListener('play',sync); v.addEventListener('pause',sync);
+  if(!reduce && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ es.forEach(function(e){ if(manual) return; if(e.isIntersecting) play(); else v.pause(); }); },{threshold:.5}).observe(v);
+  }
 })();
 </script>
 </body>
