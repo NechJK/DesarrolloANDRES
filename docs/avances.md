@@ -62,6 +62,11 @@ Rama: `persona3-tienda-cursos`. Para verla: `python3 -m http.server 8090` dentro
 - La página de pago muestra en qué paso va la persona (Elegiste, Pagas, Empiezas), explica cómo funciona la demo, lista lo que incluye la compra y, si el pago se rechaza, dice qué pasó y qué hacer.
 - La pantalla final repite los pasos y recomienda por dónde empezar.
 
+## Avance 6: venta cruzada con el pase y detalles
+- **Venta cruzada, ahora en dos caminos.** Quien compra una cápsula suelta ve en el pago "El pase mensual de $12 abre las tres" y, al terminar, recibe recomendaciones de las otras cápsulas más el pase. Quien ya tiene el pase no necesita más cápsulas, así que al terminar se le ofrece lo que sí vende el negocio: un desarrollo a medida y las asesorías.
+- El resumen del pago muestra la portada de la cápsula elegida (foto de la clase o la pantalla de ejemplo) en lugar de solo el título.
+- Se quitaron las flechitas del campo de sueldo en la calculadora para que quede sobrio.
+
 ## Pendiente
 - Enlazar `desarrollos.html` y `cursos.html` en el menú de las demás páginas.
 - Confirmar el rol de cada integrante del equipo (hoy dice "Equipo de desarrollo").

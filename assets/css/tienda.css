@@ -361,3 +361,13 @@
 .td-ayuda { margin-top: 1.25rem; font-size: .95rem; }
 .td-ayuda summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
 .td-ayuda ul, .td-garantias { margin: .5rem 0 0; padding-left: 1.2rem; list-style: disc; font-size: .92rem; color: var(--td-marron); }
+
+/* Portada en el resumen y campo numérico sobrio */
+.td-sueldo input[type=number] { -moz-appearance: textfield; appearance: textfield; }
+.td-sueldo input[type=number]::-webkit-inner-spin-button, .td-sueldo input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.td-portada img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border-radius: 1rem; margin-bottom: 1rem; }
+.td-portada-filas { margin-bottom: 1rem; padding: .6rem 1.1rem; border-radius: 1rem; background: var(--td-petroleo); color: var(--td-crema); }
+.td-portada-filas p { display: flex; justify-content: space-between; gap: 1rem; margin: 0; padding: .5rem 0; border-bottom: 1px solid rgba(234,224,213,.2); font-size: .95rem; }
+.td-portada-filas p:last-child { border: 0; }
+.td-portada-filas b { font-weight: inherit; white-space: nowrap; }
+.td-pase-oferta { margin: 1rem 0 0; font-size: .95rem; color: var(--td-marron); }

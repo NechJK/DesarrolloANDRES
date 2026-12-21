@@ -33,7 +33,8 @@
                   <ul><li>La tarjeta es ficticia: no se pide ni se guarda ningún dato real.</li><li>"Pago aprobado" abre tus cápsulas; "Pago rechazado" muestra qué pasaría si el banco dice que no, sin cobrar nada.</li><li>El acceso queda solo en este navegador. Si lo borras, se pierde.</li></ul></details>
             </form>
             <section class="td-panel" aria-label="Resumen de compra">
-               <h2>Tu cápsula</h2>
+               <h2 id="res-cabecera">Tu cápsula</h2>
+               <div class="td-portada" id="res-portada"></div>
                <p class="td-linea"><span id="res-titulo"></span><span id="res-precio"></span></p>
                <label class="td-extra" id="extra-caja" hidden>
                   <input type="checkbox" id="extra">
@@ -41,6 +42,7 @@
                   <small id="extra-por"></small>
                   <span id="extra-precio"></span>
                </label>
+               <p class="td-pase-oferta" id="pase-oferta" hidden>¿Vas a hacer más de una? El <a href="pago.html?curso=pase" data-barba-prevent="all">pase mensual de $12</a> abre las tres durante 30 días.</p>
                <p class="td-total" aria-live="polite"><span>Total</span><span id="total"></span></p>
                <ul class="td-garantias"><li>Primera lección gratis, ya la probaste</li><li>Sin renovación automática</li><li>Empiezas apenas se aprueba el pago</li></ul>
             </section>

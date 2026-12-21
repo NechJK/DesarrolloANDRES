@@ -123,14 +123,17 @@
       h('h2', { tabindex: '-1', text: 'Terminaste la cápsula' }),
       h('p', { text: 'Ya sabes hacerlo, y tienes algo hecho por ti. Pruébalo hoy con una tarea real.' }),
       res && h('div', { class: 'td-ejemplo' }, h('strong', { text: 'Tu resultado' }), h('div', { class: 'td-salida', text: res }), copiar(res)),
-      h('h3', { text: 'Tu siguiente paso' }),
-      h('div', { class: 'td-sigue' }, orden.map(function (c) {
+      h('h3', { text: AB_ACCESOS.pase() ? 'Ahora, para tu empresa' : 'Tu siguiente paso' }),
+      AB_ACCESOS.pase() ? h('div', { class: 'td-sigue' },
+        h('div', { class: 'td-card' }, h('p', { class: 'td-meta', text: 'Tu pase sigue activo ' + AB_ACCESOS.diasPase() + ' días' }), h('h3', { text: 'Pide un desarrollo a medida' }), h('p', { text: 'Si ya sabes qué tarea repites cada semana, el equipo la revisa y te propone cómo automatizarla.' }), h('a', { class: 'td-btn', href: 'desarrollos.html', text: 'Ver desarrollos' })),
+        h('div', { class: 'td-card' }, h('p', { class: 'td-meta', text: 'Asesoría' }), h('h3', { text: 'Llévalo a tu equipo' }), h('p', { text: 'Una sesión con Andrés Barriga para aplicar IA en tu empresa.' }), h('a', { class: 'td-btn', href: 'asesorias.html', text: 'Conocer las asesorías' }))
+      ) : h('div', { class: 'td-sigue' }, orden.map(function (c) {
         var d = AB_CURSOS[c], tiene = AB_ACCESOS.tiene(c);
         return h('div', { class: 'td-card' },
           h('p', { class: 'td-meta', text: d.minutos + ' minutos' + (tiene ? '' : ', $' + d.precio) }),
           h('h3', { text: d.titulo }), h('p', { text: d.por }),
           h('a', { class: 'td-btn', href: tiene ? d.pagina : 'pago.html?curso=' + c, text: tiene ? 'Abrir cápsula' : 'Comprar por $' + d.precio, 'aria-label': (tiene ? 'Abrir cápsula: ' : 'Comprar por $' + d.precio + ': ') + d.titulo }));
-      })),
+      }).concat(h('div', { class: 'td-card' }, h('p', { class: 'td-meta', text: 'Las tres cápsulas' }), h('h3', { text: 'Pase mensual por $12' }), h('p', { text: 'Todas las cápsulas durante 30 días, sin renovación automática.' }), h('a', { class: 'td-btn', href: 'pago.html?curso=pase', text: 'Obtener el pase' })))),
       h('p', null, '¿Quieres llevar esto a tu equipo? ', h('a', { href: 'asesorias.html', text: 'Conoce las asesorías para empresas' }), '.')
     );
     panel.querySelector('h2').focus({ preventScroll: true });

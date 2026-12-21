@@ -7,6 +7,7 @@ window.AB_CURSOS = {
     "pagina": "curso-prompt-efectivo.html",
     "descripcion": "Aprende a pedirle a la IA lo que necesitas, sin repetir la pregunta cinco veces.",
     "con": "contabilidad",
+    "portada": {"img": "assets/images/cursos/andres-en-clase.jpg", "alt": "Andrés Barriga explica un tema a un grupo durante una clase"},
     "por": "Usa tu nuevo prompt para ordenar ingresos y gastos."
   },
   "contabilidad": {
@@ -16,6 +17,7 @@ window.AB_CURSOS = {
     "pagina": "curso-contabilidad-ia.html",
     "descripcion": "Arma un registro sencillo de ingresos y gastos con ayuda de la IA.",
     "con": "prompt",
+    "portada": {"filas": [["Ventas", "+ $1.240"], ["Arriendo", "− $350"], ["Insumos", "− $218"], ["Queda este mes", "$672"]]},
     "por": "Aprende a pedir bien y ahorra correcciones en tu registro."
   },
   "app": {
@@ -25,16 +27,18 @@ window.AB_CURSOS = {
     "pagina": "curso-app-ia.html",
     "descripcion": "Pasa de una idea a una primera app, sin saber programar.",
     "con": "prompt",
+    "portada": {"filas": [["Pedidos de hoy", "3"], ["Torta de chocolate", "Entregado"], ["Caja de 12 alfajores", "Pendiente"], ["Desayuno para dos", "Pendiente"]]},
     "por": "Aprende a pedir bien antes de construir tu app."
   }
 };
 // Pase mensual: todas las cápsulas durante 30 días. Precio ficticio, como los demás.
-window.AB_PASE = { titulo: 'Pase mensual: todas las cápsulas', precio: 12, dias: 30 };
+window.AB_PASE = { titulo: 'Pase mensual: todas las cápsulas', precio: 12, dias: 30, portada: { img: 'assets/images/cursos/andres-en-clase.jpg', alt: 'Andrés Barriga explica un tema a un grupo durante una clase' } };
 // Recuerda en este navegador qué cápsulas se "compraron" en la demo.
 window.AB_ACCESOS = {
   lista: function () { try { return JSON.parse(localStorage.getItem('ab-accesos')) || []; } catch (e) { return []; } },
   pase: function () { return Number(localStorage.getItem('ab-pase')) > Date.now(); },
   tiene: function (id) { return this.pase() || this.lista().includes(id); },
+  diasPase: function () { return Math.max(0, Math.ceil((Number(localStorage.getItem('ab-pase')) - Date.now()) / 86400000)); },
   darPase: function (dias) { localStorage.setItem('ab-pase', String(Date.now() + dias * 86400000)); },
   agregar: function (ids) { localStorage.setItem('ab-accesos', JSON.stringify([...new Set(this.lista().concat(ids))])); }
 };

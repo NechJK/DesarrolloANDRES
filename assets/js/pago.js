@@ -2,7 +2,7 @@
 (function () {
   var cursos = window.AB_CURSOS;
   var pedido = new URLSearchParams(location.search).get('curso');
-  var esPack = pedido === 'pase';
+  var esPack = (pedido === 'pase' || pedido === 'pack');
   var id = Object.keys(cursos).includes(pedido) ? pedido : 'prompt';
   var curso = esPack ? AB_PASE : cursos[id];
   // Complemento: el recomendado o, si ya lo tiene, otra cápsula que le falte.
@@ -18,6 +18,19 @@
     $('total').textContent = '$' + total() + ',00';
     boton.textContent = 'Pagar $' + total() + ' (demo)';
   }
+  function portada(c) {
+    var d = document.createElement('div');
+    if (c.portada && c.portada.img) {
+      var i = document.createElement('img'); i.src = c.portada.img; i.alt = c.portada.alt || ''; i.width = 640; i.height = 360; d.append(i);
+    } else if (c.portada && c.portada.filas) {
+      d.className = 'td-portada-filas'; d.setAttribute('aria-hidden', 'true');
+      c.portada.filas.forEach(function (f) { var r = document.createElement('p'); var a = document.createElement('span'); a.textContent = f[0]; var b = document.createElement('b'); b.textContent = f[1]; r.append(a, b); d.append(r); });
+    }
+    return d;
+  }
+  $('res-portada').append(portada(curso));
+  if (esPack) $('res-cabecera').textContent = 'Tu pase';
+  else $('pase-oferta').hidden = false;
   $('res-titulo').textContent = curso.titulo;
   $('res-precio').textContent = '$' + curso.precio;
   if (extraId) {
