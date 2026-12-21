@@ -10466,3 +10466,265 @@ main.touch,
 .btn-hamburger .btn-click {
    background: var(--brand-black);
 }
+
+
+/* ==========================================================================
+   PLANTILLA BASE · Persona 1 (hackathon 21-12-2026)
+   Tokens, foco, tarjeta, botón simple y pie. Guía de uso: docs/PLANTILLA.md
+   Todo lo nuevo usa variables: no escribir colores sueltos en las páginas.
+   ========================================================================== */
+
+:root {
+   /* Fondo cálido compartido con el blog (paleta de Anthony). */
+   --brand-cream: #FBF8F4;
+   --brand-paper: #FBF8F4;
+   --brand-surface: #FFFFFF;
+   --brand-ivory: #EAE0D5;
+   /* Acento: khaki solo sobre fondos oscuros (6:1 sobre azul); sobre claro,
+      usar --brand-accent-ink (7,4:1 sobre --brand-paper). Nunca khaki como texto sobre blanco (2,2:1). */
+   --brand-accent: var(--brand-khaki);
+   --brand-accent-ink: var(--brand-brown);
+   --text-muted: rgba(10, 9, 8, .72);          /* 8,5:1 sobre --brand-paper */
+   --text-muted-dark: rgba(234, 224, 213, .8); /* 7:1 sobre --brand-deep */
+
+   --radius-card: 24px;
+   --radius-inner: 14px;   /* 24 - 10 de margen interno de la imagen */
+   --radius-pill: 999px;
+
+   /* Sombras neutras de elevación (sin brillo de color). */
+   --shadow-card: 0 1px 2px rgba(10, 9, 8, .06), 0 10px 30px rgba(34, 51, 59, .08);
+   --shadow-card-hover: 0 2px 4px rgba(10, 9, 8, .08), 0 18px 44px rgba(34, 51, 59, .14);
+
+   --ease-out: cubic-bezier(.16, 1, .3, 1);
+   --focus-ring: 2px solid var(--brand-deep);
+}
+
+/* ---------- Tipografía legible ---------- */
+
+h1, h2, h3, .card__title { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+
+/* h5 era 0,6 em al 50 % (3,7:1, ~10 px). Ahora ≥ 12 px y 7,4:1. */
+h5 {
+   font-size: .75em;
+   line-height: 1.3;
+   letter-spacing: .08em;
+   opacity: 1;
+   color: var(--brand-accent-ink);
+}
+
+.theme-dark h5,
+.fixed-nav h5,
+.footer-wrap h5 {
+   color: var(--text-muted-dark);
+}
+
+/* ---------- Foco visible con teclado ---------- */
+
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+   outline: var(--focus-ring);
+   outline-offset: 3px;
+}
+
+:where(.theme-dark, .fixed-nav, .footer-wrap, .contact-panel) :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+   outline-color: var(--brand-accent);
+}
+
+/* El formulario anulaba el foco; se restaura con un anillo khaki. */
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible,
+.contact-form select:focus-visible {
+   outline: 2px solid var(--brand-accent);
+   outline-offset: 2px;
+   border-color: rgba(234, 224, 213, .6);
+}
+
+/* ---------- Formulario: contraste ---------- */
+
+.contact-form input,
+.contact-form textarea,
+.contact-form select {
+   border-color: rgba(234, 224, 213, .45);          /* borde ≥ 3:1 */
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+   color: rgba(234, 224, 213, .66);                  /* texto ≥ 4,5:1 */
+}
+
+.contact-form button:active:not(:disabled) {
+   transform: scale(.96);
+}
+
+/* ---------- Tarjeta base ---------- */
+/* <article class="card"> … </article> · variantes: card--dark, card--accent */
+
+.cards-grid {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17em), 1fr));
+   gap: var(--gap-padding);
+}
+
+.card {
+   position: relative;
+   display: flex;
+   flex-direction: column;
+   gap: .85em;
+   padding: clamp(1.5em, 2.4vw, 2.25em);
+   border-radius: var(--radius-card);
+   background: var(--brand-surface);
+   color: var(--brand-black);
+   box-shadow: var(--shadow-card);
+   transition: transform .45s var(--ease-out), box-shadow .45s var(--ease-out);
+}
+
+.card__media {
+   margin: calc(clamp(1.5em, 2.4vw, 2.25em) * -1 + 10px) calc(clamp(1.5em, 2.4vw, 2.25em) * -1 + 10px) .4em;
+   overflow: hidden;
+   border-radius: var(--radius-inner);
+   outline: 1px solid rgba(0, 0, 0, .1);
+   outline-offset: -1px;
+}
+
+.card__media img {
+   display: block;
+   width: 100%;
+   aspect-ratio: 16 / 10;
+   object-fit: cover;
+}
+
+.card__eyebrow {
+   font-size: .78em;
+   font-weight: 600;
+   letter-spacing: .08em;
+   text-transform: uppercase;
+   color: var(--brand-accent-ink);
+}
+
+.card__title {
+   margin: 0;
+   font-size: clamp(1.3em, 1.9vw, 1.7em);
+   line-height: 1.2;
+}
+
+.card__text {
+   margin: 0;
+   color: var(--text-muted);
+   line-height: 1.6;
+}
+
+.card__meta {
+   display: flex;
+   flex-wrap: wrap;
+   gap: .5em 1.25em;
+   margin-top: auto;
+   padding-top: .75em;
+   font-size: .88em;
+   font-variant-numeric: tabular-nums;
+   color: var(--brand-accent-ink);
+}
+
+.card--dark {
+   background: var(--brand-deep);
+   color: var(--brand-ivory);
+}
+
+.card--dark .card__eyebrow,
+.card--dark .card__meta { color: var(--brand-accent); }
+.card--dark .card__text { color: var(--text-muted-dark); }
+.card--dark .card__media { outline-color: rgba(255, 255, 255, .1); }
+
+.card--accent {
+   background: var(--brand-accent);
+   color: var(--brand-black);
+}
+
+.card--accent .card__eyebrow,
+.card--accent .card__meta,
+.card--accent .card__text { color: rgba(10, 9, 8, .8); }
+
+@media (hover: hover) and (pointer: fine) {
+   a.card:hover,
+   .card.is-link:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card-hover);
+   }
+}
+
+/* ---------- Botón simple (cuando no hace falta el magnético) ---------- */
+/* <a class="button" href="…">Texto</a> · variante: button--light */
+
+.button {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   gap: .5em;
+   min-height: 3em;
+   padding: .85em 1.6em;
+   border: 0;
+   border-radius: var(--radius-pill);
+   background: var(--brand-deep);
+   color: #FFFFFF;
+   font: inherit;
+   font-weight: 600;
+   line-height: 1;
+   text-decoration: none;
+   cursor: pointer;
+   transition: background-color .25s ease, transform .2s var(--ease-out);
+}
+
+.button:hover { background: var(--brand-black); }
+.button:active { transform: scale(.96); }
+
+.button--light {
+   background: var(--brand-ivory);
+   color: var(--brand-black);
+}
+
+.button--light:hover { background: var(--brand-accent); }
+
+/* ---------- Pie: enlaces legales ---------- */
+
+.footer-legal {
+   display: flex;
+   flex-wrap: wrap;
+   gap: .4em 1.25em;
+   margin-top: 1.5em;
+   font-size: .85em;
+}
+
+.footer-legal a {
+   color: var(--text-muted-dark);
+   text-decoration: underline;
+   text-underline-offset: .2em;
+}
+
+.footer-legal a:hover { color: var(--brand-ivory); }
+
+/* ---------- Sombras: sin brillo de color ---------- */
+
+#asesorias-page .advisory-plan em {
+   box-shadow: var(--shadow-card);
+}
+
+@media (prefers-reduced-motion: reduce) {
+   .card, .button { transition: none; }
+   a.card:hover, .card.is-link:hover { transform: none; }
+}
+
+.bottom-footer #timeSpan { font-variant-numeric: tabular-nums; }
+
+/* Menú lateral con 7 enlaces (se suman Desarrollos y Cursos): cabe en alto. */
+.fixed-nav .nav-row .btn-text-inner {
+   font-size: min(calc(clamp(3.25em, 5vw, 4em) * .7), 6.2vh);
+   line-height: 1.25;
+}
+.fixed-nav-inner { padding-top: 12vh; padding-bottom: 7vh; }
+
+/* Enlaces dentro del panel oscuro de contacto (antes azul sobre azul, invisible). */
+.contact-panel a:not(.contact-method),
+.contact-form a {
+   color: var(--brand-ivory);
+   text-decoration: underline;
+   text-underline-offset: .2em;
+}
