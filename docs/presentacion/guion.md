@@ -41,8 +41,10 @@ Hackathon andresbarriga.com · 21-12-2026 · Presentación: `docs/presentacion/p
 **Lámina 10 · GEO, SEO y blog**
 > Mi parte fue que las IA puedan leerlo y citarlo. Creé los tres archivos que faltaban. Puse una sola identidad de Andrés en datos estructurados. Escribí precios, plazos y cifras en la página. Y armé el blog, con un sistema para publicar un artículo por semana. Las cifras con asterisco son de ejemplo hasta que Andrés las confirme.
 
-**Lámina 13 · Antes y después**
-> ¿Funcionó? El SEO técnico pasó de 1 a 8 de 8. Y la claridad para un gerente pasó de 6 a 10 de 12. Esa segunda prueba es un indicador: una sola IA leyó las páginas y respondió seis preguntas de un gerente.
+**Lámina 13 · Lo que logramos, en números**
+> Hablemos con números. Para que la IA entienda a Andrés, pasamos de 0 a 11 páginas con datos estructurados. Para que lo pueda citar, de 0 a 41 preguntas frecuentes marcadas. En SEO técnico, de 1 a 8 de 8. La claridad para un gerente subió de 6 a 10 de 12. Cada solicitud trae 10 datos en lugar de 3, y los 4 ataques de bots que probamos quedaron bloqueados. Y donde no había nada que comprar, ahora hay 3 cápsulas.
+
+*(Si preguntan: la claridad la midió una sola IA, una vez por versión. Es un indicador.)*
 
 **Lámina 14 · Metas a 90 días**
 > No prometemos que una IA cite a Andrés. Prometemos medirlo: 20 consultas de control en 4 asistentes, los días 0, 30, 60 y 90. La meta es que 12 de 20 lo mencionen con datos correctos. *(Le da la palabra a Jin Kun.)*
