@@ -29,6 +29,22 @@
     } finally { clearTimeout(timeout); }
   }
 
+  // Demo: la consulta aceptada también llega a la bandeja de Pedidos (pedidos.html) con su puntaje.
+  function saveToTray(form, data) {
+    try {
+      const get = name => (form.elements.namedItem(name) || {}).value || '';
+      const label = name => { const e = form.elements.namedItem(name); return e && e.selectedOptions && e.selectedOptions[0] ? e.selectedOptions[0].textContent : ''; };
+      const list = JSON.parse(localStorage.getItem('ab-pedidos') || '[]');
+      list.push({
+        id: 'contacto-' + Date.now(), fecha: new Date().toISOString(), origen: 'Formulario de contacto',
+        nombre: get('nombre'), empresa: get('empresa'), correo: get('email'), interes: label('tipo'), necesidad: get('necesidad'),
+        rol: label('rol'), plazo: label('plazo'), presupuesto: label('presupuesto'), tamano: label('tamano'), area: label('area'),
+        puntaje: Number(data.puntaje) || 0, perfil: data.perfil || 'frio'
+      });
+      localStorage.setItem('ab-pedidos', JSON.stringify(list));
+    } catch (_) { /* almacenamiento opcional; nunca bloquea el envío */ }
+  }
+
   function init() {
     const form = document.querySelector('.contact-form');
     if (!form || form.dataset.submitReady === 'true') return;
@@ -92,6 +108,7 @@
           const position = window.scrollY || 0;
           sessionStorage.setItem('contactReturnScroll', String(position));
         } catch (_) { /* Browser storage is optional; never store form values. */ }
+        saveToTray(form, data);
         form.reset();
         window.location.assign('gracias.html');
       } catch (error) {

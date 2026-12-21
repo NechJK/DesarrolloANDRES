@@ -93,6 +93,15 @@ Rama: `persona3-tienda-cursos`. Para verla: `python3 -m http.server 8090` dentro
 - Aviso de privacidad actualizado (versión 2.1) con los datos nuevos y el puntaje.
 - **Sin probar:** el lado PHP de esto (esta máquina no tiene PHP).
 
+## Avance 10: PHP probado, contacto conectado a Pedidos y voces de ejemplo (rama local `integracion-demo`)
+
+- **PHP instalado y formulario probado de punta a punta.** Se encontraron y corrigieron dos fallos que habrían roto la demo: el endpoint tomaba un `private/` viejo de una carpeta superior, y rechazaba los campos nuevos por una lista de campos permitidos.
+- Resultados: consulta caliente 85, tibia 55, fría 10; opción inventada rechazada; los 4 ataques de `demo/probar-bot.sh` bloqueados (sin token, honeypot, menos de 3 s, más de 5 intentos).
+- **El contacto llega a Pedidos:** al enviarse, la consulta también se guarda en la bandeja con el puntaje del servidor ("Llamar primero", "Pedir más datos" o "Responder por correo").
+- **Trayectoria rediseñada:** franja de cifras de Quick Wins y selector por sector con una voz de ejemplo. Cada voz lleva la etiqueta "Ejemplo ilustrativo · no es una cita real" y cargos genéricos; no se atribuyen frases a empresas reales.
+- **Mapa del sitio** en el pie del inicio con todas las páginas.
+- Pendiente: titular del inicio, JSON-LD de Anthony, autor de los commits de Lolita, subir la rama, repo público o privado.
+
 ## Pendiente
 - Enlazar `desarrollos.html` y `cursos.html` en el menú de las demás páginas.
 - Confirmar el rol de cada integrante del equipo (hoy dice "Equipo de desarrollo").

@@ -13,6 +13,13 @@
   var ESTADOS = ['Nuevo', 'Contactado', 'Cotizado', 'Descartado'];
 
   function calificar(p) {
+    if (typeof p.puntaje === 'number' && p.perfil) {
+      // Pedido del formulario de contacto: el servidor ya calculó el puntaje.
+      var t = p.necesidad || '', al = [];
+      if (CORREO_TEMPORAL.test(p.correo || '')) al.push('usa un correo temporal');
+      if (/https?:\/\/|www\./i.test(t)) al.push('incluye enlaces');
+      return { puntos: p.puntaje, alertas: al, nivel: al.length ? 'dudosa' : ({ caliente: 'alta', tibio: 'media' }[p.perfil] || 'baja') };
+    }
     var puntos = Object.keys(PUNTOS).reduce(function (t, k) { return t + (PUNTOS[k][p[k]] || 0); }, 0);
     var correo = p.correo || '', texto = p.necesidad || '', alertas = [];
     if (!CORREO_PERSONAL.test(correo) && !CORREO_TEMPORAL.test(correo)) puntos += 10;
@@ -46,7 +53,7 @@
     cuerpo.append(el('h2', (p.empresa || 'Sin empresa') + ': ' + (p.interes || 'Pedido')), el('p', p.necesidad));
     if (c.alertas.length) cuerpo.append(el('p', 'Revisar antes de responder: ' + c.alertas.join(', ') + '.', 'td-error'));
     var dl = el('dl');
-    [['Contacto', p.nombre], ['Correo', p.correo], ['Papel', p.rol], ['Para cuándo', p.plazo], ['Presupuesto', p.presupuesto], ['Horas por semana', p.horas], ['Hoy usan', p.herramientas], ['Llegó', new Date(p.fecha).toLocaleString('es-EC', { dateStyle: 'medium', timeStyle: 'short' })]].forEach(function (d) {
+    [['Origen', p.origen], ['Contacto', p.nombre], ['Correo', p.correo], ['Papel', p.rol], ['Tamaño', p.tamano], ['Área', p.area], ['Para cuándo', p.plazo], ['Presupuesto', p.presupuesto], ['Horas por semana', p.horas], ['Hoy usan', p.herramientas], ['Llegó', new Date(p.fecha).toLocaleString('es-EC', { dateStyle: 'medium', timeStyle: 'short' })]].forEach(function (d) {
       if (!d[1]) return;
       var g = el('div');
       g.append(el('dt', d[0]), el('dd', d[1]));
