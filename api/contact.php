@@ -18,7 +18,8 @@ try {
     // Local test override is a SERVER environment variable, never a request parameter.
     // Producción: private/ es hermana de public_html (fuera de la web).
     // Repositorio y demo local: private/ está en la raíz, bloqueada por .htaccess y por el router de la demo.
-    $bootstrap = getenv('CONTACT_BOOTSTRAP') ?: dirname(__DIR__, 2) . '/private/contact/bootstrap.php';
+    // En modo demo (CONTACT_DEMO=1) se usa siempre el private/ del repositorio, nunca uno de una carpeta superior.
+    $bootstrap = getenv('CONTACT_BOOTSTRAP') ?: (getenv('CONTACT_DEMO') === '1' ? dirname(__DIR__) : dirname(__DIR__, 2)) . '/private/contact/bootstrap.php';
     if (!getenv('CONTACT_BOOTSTRAP') && !is_file($bootstrap)) $bootstrap = dirname(__DIR__) . '/private/contact/bootstrap.php';
     require $bootstrap;
     $config = contact_config();
@@ -65,7 +66,7 @@ try {
     if ($raw === false || strlen($raw) > 32768) respond(413, ['message' => 'El mensaje es demasiado extenso.']);
     try { $input = json_decode($raw, true, 16, JSON_THROW_ON_ERROR); }
     catch (JsonException) { respond(400, ['message' => 'Solicitud no válida.']); }
-    if (!is_array($input) || array_is_list($input) || array_diff(array_keys($input), ['nombre', 'email', 'empresa', 'area', 'necesidad', 'solucion', 'privacy', 'website', 'csrf'])) respond(400, ['message' => 'Solicitud no válida.']);
+    if (!is_array($input) || array_is_list($input) || array_diff(array_keys($input), ['nombre', 'email', 'empresa', 'area', 'necesidad', 'solucion', 'privacy', 'website', 'csrf', 'tipo', 'tamano', 'rol', 'presupuesto', 'plazo'])) respond(400, ['message' => 'Solicitud no válida.']);
     if ($config['demo'] ?? false) {
         // Demo del hackathon: la consulta se guarda en un archivo privado, no se envía.
         $mailer = new Site\Contact\FileInquiryMailer($config['storage'] . '/consultas-demo.jsonl');

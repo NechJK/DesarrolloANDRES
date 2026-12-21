@@ -16,7 +16,16 @@
     const data = await response.json();
     if (!response.ok || data.success !== true) throw new Error('No receipt');
     title.textContent = 'Gracias';
-    document.querySelector('.thanks-mark').textContent = '✓';
+    const mark = document.querySelector('.thanks-mark');
+    const photo = document.createElement('figure');
+    photo.className = 'thanks-photo';
+    const img = document.createElement('img');
+    img.src = 'assets/images/home/foto-andres.webp'; img.alt = 'Andrés Barriga'; img.width = 400; img.height = 400;
+    img.addEventListener('error', () => { photo.replaceWith(mark); mark.textContent = '✓'; }, { once: true });
+    const like = document.createElement('span');
+    like.setAttribute('aria-hidden', 'true'); like.textContent = '👍';
+    photo.append(img, like);
+    mark.replaceWith(photo);
     message.textContent = 'Recibimos tu consulta. Andrés te responderá al correo que indicaste.';
     countdown.hidden = false;
     let remaining = 6;

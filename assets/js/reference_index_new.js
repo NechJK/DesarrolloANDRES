@@ -638,6 +638,7 @@ function initScript() {
   initHamburgerNav();
   initSectionMenuTransitions();
   initContactFormSubmission();
+  initVoices();
   initContactReturnPosition();
   initFocusAccordion();
   initServicesFolderDeploy();
@@ -676,6 +677,20 @@ function initContactFormSubmission() {
   script.src = 'assets/js/modules/contact/form.js?v=20261221';
   script.defer = true;
   script.dataset.contactModule = 'true';
+  document.head.appendChild(script);
+}
+
+/**
+ * Testimonios (Trayectoria): con Barba los scripts del <body> no se vuelven a ejecutar,
+ * así que se pintan aquí; si el módulo aún no está cargado, se carga una sola vez.
+ */
+function initVoices() {
+  if (!document.getElementById('voices')) return;
+  if (window.SiteVoices) { window.SiteVoices.init(); return; }
+  if (document.querySelector('script[data-voices-module]')) return;
+  const script = document.createElement('script');
+  script.src = 'assets/js/testimonios.js?v=20261221';
+  script.dataset.voicesModule = 'true';
   document.head.appendChild(script);
 }
 

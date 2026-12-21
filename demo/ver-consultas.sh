@@ -17,7 +17,7 @@ import json, sys
 for n, line in enumerate(open(sys.argv[1], encoding="utf-8"), 1):
     c = json.loads(line)
     print(f"\n#{n}  {c['recibida']}")
-    for k in ("nombre", "email", "empresa", "area", "solucion"):
+    for k in ("perfil", "puntaje", "nombre", "email", "empresa", "area", "busca", "tamano", "rol", "presupuesto", "plazo", "solucion"):
         print(f"  {k:10} {c.get(k) or '—'}")
     print(f"  necesidad  {c['necesidad']}")
 EOF

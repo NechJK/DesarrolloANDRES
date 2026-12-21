@@ -9,7 +9,10 @@
 .contact-form button:disabled { opacity: .65; cursor: wait; }
 .contact-form :focus-visible { outline: 2px solid #c6ac8f; outline-offset: 4px; }
 .privacy-page :focus-visible { outline: 2px solid #876747; outline-offset: 4px; }
-.site-privacy-link { display: block; padding: 1rem; text-align: center; font-size: .9rem; text-decoration: underline; }
+.site-privacy-link { display: table; margin: 2.5rem auto 3rem; padding: .7rem 1.4rem; border: 1px solid rgba(94, 80, 63, .35); border-radius: 999px; color: #5E503F; font-size: .85rem; letter-spacing: .04em; text-decoration: none; transition: background-color 200ms cubic-bezier(.23, 1, .32, 1), color 200ms cubic-bezier(.23, 1, .32, 1), border-color 200ms cubic-bezier(.23, 1, .32, 1); }
+.site-privacy-link:active { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) { .site-privacy-link:hover { background: #22333B; border-color: #22333B; color: #EAE0D5; } }
+.site-privacy-link:focus-visible { outline: 2px solid #22333B; outline-offset: 3px; }
 .privacy-page { margin: 0; background: #f3eee8; color: #242220; font: 1rem/1.75 Arial, sans-serif; }
 .privacy-page main { max-width: 52rem; padding: 3rem 1.5rem 5rem; margin: auto; }
 .privacy-page h1 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.15; }
