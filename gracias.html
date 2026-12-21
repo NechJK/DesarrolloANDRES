@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+   <head>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+      <meta name="robots" content="noindex, nofollow">
+      <title>Gracias • Andrés Barriga</title>
+      <link rel="preload" as="font" href="assets/fonts/NeueMontreal-Regular.otf" type="font/otf" crossorigin="anonymous">
+      <style>
+         @font-face {
+            font-family: "Neue Montreal";
+            src: url("assets/fonts/NeueMontreal-Regular.otf") format("opentype");
+            font-display: swap;
+         }
+
+         * { box-sizing: border-box; }
+
+         html, body { min-height: 100%; }
+
+         body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            color: #fff;
+            background:
+               linear-gradient(rgba(10, 9, 8, .7), rgba(10, 9, 8, .82)),
+               url("assets/images/brand/insignia.webp") center / cover no-repeat,
+               #0A0908;
+            font-family: "Neue Montreal", Arial, sans-serif;
+         }
+
+         .thanks-card {
+            width: min(90vw, 48rem);
+            padding: clamp(2rem, 6vw, 5rem);
+            text-align: center;
+            border: 1px solid rgba(234, 224, 213, .24);
+            border-radius: 2rem;
+            background: rgba(10, 9, 8, .72);
+            box-shadow: 0 2rem 6rem rgba(0, 0, 0, .42);
+            backdrop-filter: blur(18px);
+         }
+
+         .thanks-mark {
+            width: 4.5rem;
+            height: 4.5rem;
+            margin: 0 auto 1.5rem;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            color: #0A0908;
+            background: #C6AC8F;
+            font-size: 2rem;
+         }
+
+         h1 {
+            margin: 0 0 1rem;
+            font-size: clamp(2.8rem, 8vw, 6.5rem);
+            font-weight: 400;
+            line-height: .95;
+            letter-spacing: -.055em;
+         }
+
+         p {
+            max-width: 35rem;
+            margin: 0 auto;
+            color: rgba(255, 255, 255, .76);
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            line-height: 1.55;
+         }
+
+         .thanks-return { margin-top: 2rem; }
+
+         .thanks-return strong { color: #C6AC8F; }
+
+         .thanks-link {
+            display: inline-block;
+            margin-top: 1.25rem;
+            color: #fff;
+            text-underline-offset: .3em;
+         }
+      </style>
+   </head>
+   <body>
+      <main class="thanks-card">
+         <div class="thanks-mark" aria-hidden="true">…</div>
+         <h1>Verificando envío</h1>
+         <p id="thanks-message" role="status">Estamos comprobando la confirmación del servidor.</p>
+         <p class="thanks-return" hidden>Regresará automáticamente en <strong id="countdown">6</strong> segundos.</p>
+         <a class="thanks-link" id="return-link" href="contacto.html">Regresar ahora</a>
+      </main>
+      <script defer src="assets/js/modules/contact/thanks.js?v=20261215"></script>
+   </body>
+</html>
