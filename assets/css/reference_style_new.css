@@ -10834,3 +10834,10 @@ h5 {
 .contact-next li::before { content: counter(sigue); position: absolute; left: 0; top: .05em; display: grid; place-items: center; width: 1.8em; height: 1.8em; border: 1px solid rgba(198, 172, 143, .6); border-radius: 50%; color: #C6AC8F; font-size: .85em; }
 .contact-next strong { display: block; color: #EAE0D5; font-weight: 500; }
 @media (prefers-reduced-motion: reduce) { .form-step { animation: none; } }
+
+/* Logos de clientes: grises, a color al pasar el puntero o al elegirlos */
+.voices-tabs button:has(img) { padding: .5rem .6rem; animation-name: voices-float; }
+.voices-tabs button img { height: clamp(3.2rem, 6vw, 4.4rem); width: auto; max-width: 11rem; object-fit: contain; filter: grayscale(1) opacity(.5); transition: filter 220ms cubic-bezier(.23, 1, .32, 1); }
+.voices-tabs button[aria-selected="true"] img { filter: none; }
+@media (hover: hover) and (pointer: fine) { .voices-tabs button:hover img { filter: none; } }
+.voices-tabs { gap: 1.2rem 3rem; }
