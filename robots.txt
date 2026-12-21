@@ -1,0 +1,35 @@
+# andresbarriga.com — se permite a buscadores y asistentes de IA leer el sitio.
+# Las páginas de pago y de confirmación de compra no aportan a la búsqueda.
+
+User-agent: *
+Allow: /
+Disallow: /pago.html
+Disallow: /gracias-compra.html
+Disallow: /api/
+
+# Asistentes y buscadores de IA (permitidos de forma explícita)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://andresbarriga.com/sitemap.xml

@@ -1,0 +1,51 @@
+/* blog.css — Persona 2. Plantilla ligera de artículos con la paleta de la marca.
+   Se puede reemplazar por la plantilla base compartida cuando esté lista. */
+@font-face { font-family: 'Neue Montreal'; src: url('../fonts/NeueMontreal-Regular.otf') format('opentype'); font-display: swap; }
+
+:root {
+  --ink: #0A0908; --deep: #22333B; --brown: #5E503F; --khaki: #C6AC8F; --cream: #EAE0D5; --paper: #FBF8F4;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Neue Montreal', 'Helvetica Neue', Arial, sans-serif; font-size: 18px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+a { color: var(--deep); text-underline-offset: 3px; }
+a:hover { color: var(--brown); }
+
+.blog-nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.2rem clamp(1.2rem, 5vw, 4rem); background: var(--ink); color: var(--cream); }
+.blog-nav a { color: var(--cream); text-decoration: none; }
+.blog-nav ul { display: flex; flex-wrap: wrap; gap: 1.4rem; list-style: none; margin: 0; padding: 0; font-size: .95rem; }
+.blog-nav__brand { font-size: 1.05rem; letter-spacing: .01em; }
+
+.blog-main { max-width: 760px; margin: 0 auto; padding: clamp(2.5rem, 7vw, 5rem) 1.25rem 4rem; }
+.blog-crumbs { font-size: .85rem; color: var(--brown); margin-bottom: 1.5rem; }
+.blog-crumbs a { color: var(--brown); }
+.blog-eyebrow { display: inline-block; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--brown); margin-bottom: .8rem; }
+h1 { font-weight: 450; font-size: clamp(2.1rem, 5vw, 3.3rem); line-height: 1.08; letter-spacing: -.02em; margin: 0 0 1rem; }
+h2 { font-weight: 450; font-size: clamp(1.45rem, 3vw, 1.9rem); line-height: 1.2; margin: 2.6rem 0 .8rem; }
+h3 { font-weight: 450; font-size: 1.2rem; margin: 1.8rem 0 .5rem; }
+.blog-lead { font-size: 1.2rem; color: var(--deep); margin: 0 0 1.4rem; }
+.blog-meta { font-size: .88rem; color: var(--brown); border-top: 1px solid rgba(10,9,8,.12); border-bottom: 1px solid rgba(10,9,8,.12); padding: .7rem 0; margin-bottom: 2rem; }
+.blog-summary { background: var(--cream); border-left: 4px solid var(--khaki); padding: 1.1rem 1.3rem; border-radius: .4rem; margin: 1.5rem 0 2rem; }
+.blog-summary strong { display: block; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--brown); margin-bottom: .3rem; }
+.blog-summary p { margin: 0; }
+ol, ul { padding-left: 1.3rem; }
+li { margin-bottom: .45rem; }
+table { width: 100%; border-collapse: collapse; margin: 1.2rem 0 1.6rem; font-size: .95rem; }
+th, td { text-align: left; padding: .6rem .7rem; border-bottom: 1px solid rgba(10,9,8,.12); vertical-align: top; }
+th { color: var(--brown); font-weight: 450; font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.blog-note { font-size: .9rem; color: var(--brown); }
+.blog-cta { margin-top: 3rem; padding: 1.8rem; background: var(--deep); color: var(--cream); border-radius: .6rem; }
+.blog-cta h2 { margin-top: 0; color: var(--cream); }
+.blog-cta p { margin: 0 0 1.2rem; }
+.blog-cta a.btn { display: inline-block; background: var(--khaki); color: var(--ink); padding: .75rem 1.3rem; border-radius: 999px; text-decoration: none; }
+.blog-cta a.btn:hover { background: var(--cream); color: var(--ink); }
+
+.blog-list { list-style: none; padding: 0; margin: 2rem 0 0; }
+.blog-list li { border-top: 1px solid rgba(10,9,8,.12); padding: 1.6rem 0; margin: 0; }
+.blog-list h2 { margin: .3rem 0 .4rem; }
+.blog-list h2 a { text-decoration: none; color: var(--ink); }
+.blog-list p { margin: 0; color: var(--deep); }
+
+.blog-footer { background: var(--ink); color: var(--cream); padding: 2rem clamp(1.2rem, 5vw, 4rem); font-size: .9rem; }
+.blog-footer a { color: var(--cream); }
