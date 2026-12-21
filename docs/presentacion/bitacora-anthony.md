@@ -29,6 +29,7 @@ Hackathon de mentorías · 21-12-2026 · Demo antes de las 15:00
 | 12:45 | Método para extraer la información: 6 pasos, inventario de fuentes, 4 etiquetas (verificado, declarado, ilustrativo, pendiente) y ficha por artículo | Que ningún dato del blog sea inventado y que cada uno se pueda comprobar | `docs/blog/extraccion-informacion.md` |
 | 12:45 | 3 prototipos de artículo, uno por tema, con fotos reales del Drive y datos de la propuesta y de la convocatoria Quick Wins | Mostrar el blog funcionando con la estructura de 12 partes | `blog/prototipos/` |
 | 12:45 | Las fotos de participantes quedan solo en la computadora (carpeta ignorada por Git) y `robots.txt` bloquea los prototipos | El repositorio es público y las fotos muestran a personas con nombre | `assets/images/blog/drive/.gitignore` |
+| 13:30 | 3 direcciones de diseño del artículo (A editorial, B informe de datos, C guía) y benchmark de diseño de 6 páginas con datos (Linear, Pew, Anthropic, Lead with AI, Miss Yera, Ramp) | El diseño era lo más débil; se elige uno con evidencia | `blog/prototipos/disenos.html`, `docs/blog/benchmark-diseno.md` |
 
 ---
 
