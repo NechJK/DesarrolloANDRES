@@ -132,6 +132,12 @@ footer { padding:2rem 0; font-size:.85rem; color:var(--brown); }
 .faq .acc summary { font-size:1.15rem; line-height:1.4; }
 .faq .inner p { max-width:60ch; color:var(--ink); line-height:1.65; }
 .acc .inner { overflow:hidden; }
+.acc summary { transition:color .3s var(--ease); }
+.acc summary:hover { color:var(--deep); }
+.acc summary i::before, .acc summary i::after { transition:transform .5s cubic-bezier(.33,1,.68,1); }
+.acc details.is-open summary i::after { transform:rotate(0); }
+.acc details:not(.is-open) summary i::after { transform:rotate(90deg); }
+.acc .inner { box-sizing:border-box; }
 @media (max-width:900px) { .faq { grid-template-columns:1fr; } }
 @media (max-width:900px) {
   .nav nav a:not(.btn) { display:none; }
@@ -311,22 +317,37 @@ footer { padding:2rem 0; font-size:.85rem; color:var(--brown); }
     c.addEventListener('focus', function(){ activate(c); });
     c.addEventListener('click', function(e){ if (!c.classList.contains('is-active')) { e.preventDefault(); activate(c); } });
   });
-  // Acordeones con animación al abrir y cerrar
+  // Acordeones: altura y contenido se animan por separado; se puede interrumpir a mitad de camino
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll('.acc details').forEach(function(d){
-    var sum = d.querySelector('summary'), inner = d.querySelector('.inner'), busy = false;
-    sum.addEventListener('click', function(e){
-      if (still || !inner.animate) return;
-      e.preventDefault(); if (busy) return; busy = true;
-      if (d.open) {
-        var a = inner.animate([{height: inner.offsetHeight + 'px', opacity: 1}, {height: '0px', opacity: 0}], {duration: 380, easing: 'cubic-bezier(.22,1,.36,1)'});
-        a.onfinish = function(){ d.open = false; busy = false; };
-      } else {
-        d.open = true;
-        var h = inner.offsetHeight;
-        var b = inner.animate([{height: '0px', opacity: 0, transform: 'translateY(-6px)'}, {height: h + 'px', opacity: 1, transform: 'none'}], {duration: 480, easing: 'cubic-bezier(.22,1,.36,1)'});
-        b.onfinish = function(){ busy = false; };
-      }
+  var EASE = 'cubic-bezier(.33,1,.68,1)';
+  document.querySelectorAll('.acc').forEach(function(group){
+    var items = [].slice.call(group.querySelectorAll('details'));
+    function toggle(d, open){
+      var inner = d.querySelector('.inner');
+      if (still || !inner.animate) { d.open = open; return; }
+      var from = d.open ? inner.getBoundingClientRect().height : 0;
+      if (d._anim) { d._anim.cancel(); }
+      d.classList.toggle('is-open', open);
+      if (open) { d.open = true; }
+      var to = open ? inner.scrollHeight : 0;
+      var dur = Math.min(620, Math.max(380, Math.abs(to - from) * 2.2));
+      d._anim = inner.animate([{height: from + 'px'}, {height: to + 'px'}], {duration: dur, easing: EASE});
+      [].forEach.call(inner.children, function(c, i){
+        c.animate(open
+          ? [{opacity: 0, transform: 'translateY(-8px)'}, {opacity: 1, transform: 'none'}]
+          : [{opacity: 1}, {opacity: 0}],
+          {duration: open ? dur * .8 : dur * .45, delay: open ? 90 + i * 60 : 0, easing: EASE, fill: 'both'});
+      });
+      d._anim.onfinish = function(){ if (!open) d.open = false; d._anim = null; };
+    }
+    items.forEach(function(d){
+      d.classList.toggle('is-open', d.open);
+      d.querySelector('summary').addEventListener('click', function(e){
+        e.preventDefault();
+        var opening = !d.classList.contains('is-open');
+        if (opening) items.forEach(function(o){ if (o !== d && o.classList.contains('is-open')) toggle(o, false); });
+        toggle(d, opening);
+      });
     });
   });
 })();
