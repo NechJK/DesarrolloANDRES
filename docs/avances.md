@@ -55,7 +55,7 @@ Rama: `persona3-tienda-cursos`. Para verla: `python3 -m http.server 8090` dentro
 ## Avance 4: pase mensual, calculadora y fotos
 - **Pase mensual** (estilo Coursera): $12 una sola vez y se abren las tres cápsulas durante 30 días, sin renovación automática. Reemplaza al pack de $18. Se guarda en `ab-pase` del navegador con su fecha de vencimiento.
 - **Calculadora de Desarrollos:** ya no pide el "costo de una hora". El gerente elige un perfil (Asistente $550, Analista $900, Coordinación $1.500, Gerencia $2.500) o escribe el sueldo mensual; la hora se calcula como sueldo ÷ 160. Son valores de ejemplo.
-- **Fotos:** las tres tarjetas grandes de casos en Desarrollos y las dos de "Sigue con un proyecto tuyo" en Cursos llevan imágenes del propio sitio.
+- **Imágenes:** las fotos genéricas no tenían relación con cada caso, así que se quitaron. Cada tarjeta de Desarrollos muestra ahora una pantalla de ejemplo de lo que se automatiza (datos ilustrativos, no reales), igual que las cápsulas de Cursos.
 - La foto de Jin Kun se recortó de nuevo, sin escalar, para que no se vea borrosa.
 
 ## Pendiente
