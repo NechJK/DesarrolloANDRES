@@ -42,6 +42,7 @@ Hackathon de mentorías · 21-12-2026 · Demo antes de las 15:00
 | 15:50 | Argumento de por qué la estrategia de SEO y GEO cumple cada objetivo, apoyado en estudios (GEO KDD 2024, Ahrefs, SE Ranking, HubSpot, Google) y en la skill seo-geo | Defender la estrategia en la presentación | `docs/argumento-geo-seo.md` |
 | 16:00 | Pie del blog ("Colaboremos juntos") conectado con los 4 servicios: tarjetas que llevan a cada programa en servicios.html y a asesorías, y el botón de contacto con origen `blog-pie` | Que el lector avance del artículo al servicio | `blog/prototipos/blog-v2.html` |
 | 16:15 | Pie del blog rediseñado como carrusel de servicios (panel claro con título, 4 tarjetas con foto, dato en píldora, "Ver todos los servicios" y flechas). Sin foto de fondo ni botón de contacto; pie sin efecto de desplazamiento para que no se tape | Pedido de Anthony con referencia visual | `blog/prototipos/blog-v2.html` |
+| 16:25 | Panel de servicios del pie más ancho (hasta 82rem, casi todo el ancho de pantalla): en escritorio las 4 tarjetas en una fila completa y sin flechas; en tablet y celular sigue como carrusel con flechas | Que se aprecien todos los servicios | `blog/prototipos/blog-v2.html` |
 
 ---
 
