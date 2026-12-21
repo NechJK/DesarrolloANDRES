@@ -1,0 +1,41 @@
+/* geo.css — Persona 2 (GEO y contenido). Solo estilos nuevos; no modifica el CSS compartido. */
+
+/* Encabezados reordenados para SEO: conservan el aspecto de la etiqueta original */
+.as-h4 { font-family: 'Dennis Sans', sans-serif; font-weight: 450; font-size: clamp(1.55em, 2.3vw, 2.5em); line-height: 1.45; margin-bottom: 1em; text-transform: none; letter-spacing: normal; opacity: 1; }
+.as-h5 { font-family: 'Dennis Sans', sans-serif; font-weight: 450; font-size: .6em; line-height: 1.065; margin-bottom: 1em; text-transform: uppercase; letter-spacing: .05em; opacity: .5; }
+
+/* Reglas copiadas de reference_style_new.css para las nuevas etiquetas */
+.home-intro.about-menu-section .about-profile h2 {margin-bottom: calc(var(--gap-padding) * 1);}
+.advisory-conditions h4 {margin-bottom: .8em;}
+#servicios-page .services-programs-heading h2 {font-size: clamp(.92rem, 1.05vw, 1.12rem);
+   letter-spacing: .06em;}
+.home-intro.about-menu-section .about-profile h2 {font-size: clamp(2.2em, 4vw, 4.2em);
+   line-height: .98;
+   letter-spacing: -.045em;}
+@media screen and (max-width: 720px) {
+  .home-intro.about-menu-section .about-profile h2 {font-size: clamp(2.35em, 11vw, 3.5em);}
+}
+.about-timeline-content h4 {min-height: 0;
+   margin-bottom: .55em;
+   white-space: normal;}
+#asesorias-page .advisory-conditions h4 {margin-bottom: .45em !important;}
+#sobre-mi-page .home-intro.about-menu-section .about-profile h2 {margin-bottom: clamp(.65em, 1.4vw, 1.05em);}
+#sobre-mi-page .home-intro.about-menu-section .about-guinness-flip__face--back .about-timeline-content h4 {white-space: normal;}
+
+/* Resumen para gerentes (servicios y asesorías) */
+.geo-outcome { margin: 1.2em 0 0; padding: 1em 1.2em; border-left: 3px solid var(--color-highlight, #C6AC8F); background: rgba(198, 172, 143, .12); border-radius: .4em; }
+.geo-outcome strong { display: block; font-size: .75em; letter-spacing: .06em; text-transform: uppercase; opacity: .7; margin-bottom: .35em; }
+.geo-outcome p { margin: 0; }
+
+/* Preguntas frecuentes */
+.geo-faq { padding: calc(var(--section-padding, 8vw) * .6) 0; }
+.geo-faq .container { max-width: 1100px; }
+.geo-faq__label { display: block; font-size: .8em; letter-spacing: .08em; text-transform: uppercase; opacity: .6; margin-bottom: .8em; }
+.geo-faq h2 { margin-bottom: 1em; }
+.geo-faq details { border-top: 1px solid rgba(10, 9, 8, .15); padding: 1.1em 0; }
+.geo-faq details:last-of-type { border-bottom: 1px solid rgba(10, 9, 8, .15); }
+.geo-faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1em; font-size: 1.15em; line-height: 1.35; }
+.geo-faq summary::-webkit-details-marker { display: none; }
+.geo-faq summary::after { content: "+"; font-size: 1.3em; line-height: 1; transition: transform .25s ease; }
+.geo-faq details[open] summary::after { transform: rotate(45deg); }
+.geo-faq details p { margin: .8em 0 0; max-width: 60em; opacity: .85; }
