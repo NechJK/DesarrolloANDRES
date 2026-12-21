@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Flujo del blog · Andrés Barriga</title>
+<style>
+  @font-face { font-family: 'Neue Montreal'; src: url('../../assets/fonts/NeueMontreal-Regular.otf') format('opentype'); font-display: swap; }
+  :root { --ink: #0A0908; --deep: #22333B; --brown: #5E503F; --khaki: #C6AC8F; --cream: #EAE0D5; --paper: #FBF8F4; --line: rgba(10,9,8,.14); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Neue Montreal', 'Helvetica Neue', Arial, sans-serif; font-size: 17px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  main { max-width: 1180px; margin: 0 auto; padding: 3rem clamp(1rem, 4vw, 2.5rem) 4rem; }
+  .eyebrow { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--brown); margin: 0 0 .6rem; }
+  h1 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); line-height: 1.1; font-weight: 400; margin: 0 0 .8rem; max-width: 22ch; }
+  .lead { color: var(--deep); max-width: 62ch; margin: 0 0 2.6rem; }
+  h2 { font-size: 1.35rem; font-weight: 400; margin: 3rem 0 1.2rem; }
+  h2 span { color: var(--brown); margin-right: .5rem; }
+
+  /* Fases */
+  .phases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.8rem; position: relative; }
+  .phase { background: #fff; border: 1px solid var(--line); border-radius: .6rem; padding: 1.3rem 1.2rem 1.2rem; position: relative; display: flex; flex-direction: column; }
+  .phase:not(:last-child)::after { content: "→"; position: absolute; right: -1.45rem; top: 2.1rem; font-size: 1.3rem; color: var(--brown); }
+  .num { display: inline-flex; width: 2rem; height: 2rem; border-radius: 50%; background: var(--deep); color: var(--cream); align-items: center; justify-content: center; font-size: .95rem; margin-bottom: .8rem; }
+  .phase h3 { margin: 0 0 .2rem; font-size: 1.2rem; font-weight: 400; }
+  .phase .q { color: var(--brown); font-size: .92rem; margin: 0 0 .8rem; }
+  .phase ul { margin: 0 0 1rem; padding-left: 1.1rem; font-size: .95rem; }
+  .phase li { margin-bottom: .3rem; }
+  .out { margin-top: auto; background: rgba(198,172,143,.16); border-radius: .4rem; padding: .6rem .75rem; font-size: .9rem; }
+  .out b { font-weight: 400; color: var(--brown); display: block; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
+
+  /* Recorrido de un artículo */
+  .pipe { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1.3rem; }
+  .step { position: relative; min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: .5rem; padding: .8rem .8rem; font-size: .92rem; }
+  .step small { display: block; color: var(--brown); font-size: .78rem; margin-bottom: .25rem; }
+  .step.andres { background: var(--cream); border-color: transparent; }
+  .step.auto { background: var(--deep); color: var(--cream); border-color: transparent; }
+  .step.auto small { color: var(--khaki); }
+  .step:not(:last-child)::after { content: "→"; position: absolute; right: -1.05rem; top: 50%; transform: translateY(-50%); color: var(--brown); }
+  .outputs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .6rem; margin-top: .9rem; }
+  .outputs div { border: 1px dashed var(--khaki); border-radius: .4rem; padding: .55rem .65rem; font-size: .86rem; }
+  .outputs code { font-family: inherit; color: var(--deep); }
+  .legend { display: flex; gap: 1.4rem; flex-wrap: wrap; font-size: .85rem; color: var(--deep); margin-top: .9rem; }
+  .legend i { display: inline-block; width: .9rem; height: .9rem; border-radius: .2rem; vertical-align: -2px; margin-right: .35rem; border: 1px solid var(--line); }
+
+  /* Medición */
+  .timeline { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid var(--deep); }
+  .tick { padding: 1rem 1rem 0 0; position: relative; }
+  .tick::before { content: ""; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--deep); }
+  .tick h4 { margin: 0 0 .3rem; font-weight: 400; font-size: 1.05rem; }
+  .tick p { margin: 0; font-size: .92rem; color: var(--deep); }
+  .tick.goal::before { background: var(--khaki); width: 16px; height: 16px; top: -9px; }
+  .loop { margin-top: 1.8rem; display: flex; gap: 1rem; align-items: center; background: var(--deep); color: var(--cream); border-radius: .6rem; padding: 1rem 1.2rem; }
+  .loop span { font-size: 1.6rem; color: var(--khaki); }
+
+  /* Evidencia */
+  .evidence { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .ev { background: #fff; border: 1px solid var(--line); border-radius: .5rem; padding: 1rem; font-size: .92rem; }
+  .ev strong { display: block; font-size: 1.6rem; font-weight: 400; color: var(--deep); }
+  .note { font-size: .82rem; color: var(--brown); margin-top: 2.5rem; max-width: 80ch; }
+
+  @media (max-width: 900px) {
+    .phases, .timeline, .evidence { grid-template-columns: 1fr 1fr; }
+    .outputs { grid-template-columns: 1fr 1fr; }
+    .pipe { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .step:nth-child(4)::after { display: none; }
+    .phase:not(:last-child)::after { display: none; }
+  }
+  @media (max-width: 560px) {
+    .phases, .timeline, .evidence, .outputs { grid-template-columns: 1fr; }
+    .pipe { grid-template-columns: 1fr; gap: .9rem; }
+    .step:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -1.05rem; transform: none; display: block; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Persona 2 · GEO y blog</p>
+  <h1>Flujo del blog: del material de Andrés al resultado medido</h1>
+  <p class="lead">Cuatro fases. Cada una responde una pregunta y deja algo concreto para la siguiente. La medición vuelve al inicio y decide los próximos artículos.</p>
+
+  <h2><span>A</span>Las cuatro fases</h2>
+  <div class="phases">
+    <section class="phase">
+      <div class="num">1</div>
+      <h3>Investigar</h3>
+      <p class="q">¿Qué hacen los blogs que las IA citan?</p>
+      <ul>
+        <li>Benchmark de 6 blogs de consultores de IA</li>
+        <li>Estudio GEO (Princeton, 2024) y guías de Google</li>
+        <li>Errores a evitar: volumen masivo, cifras sin respaldo</li>
+      </ul>
+      <div class="out"><b>Sale</b>7 prácticas que sí funcionan</div>
+    </section>
+    <section class="phase">
+      <div class="num">2</div>
+      <h3>Estructurar</h3>
+      <p class="q">¿Qué escribimos y cómo?</p>
+      <ul>
+        <li>3 temas, uno por tipo de gerente</li>
+        <li>12 partes fijas por artículo</li>
+        <li>Solo material real de Andrés</li>
+        <li>Mismo sistema de diseño de la web</li>
+      </ul>
+      <div class="out"><b>Sale</b>Plantilla de artículo y calendario</div>
+    </section>
+    <section class="phase">
+      <div class="num">3</div>
+      <h3>Publicar</h3>
+      <p class="q">¿Cómo llega a Google y a las IA?</p>
+      <ul>
+        <li>Google Docs → Markdown → script</li>
+        <li>Se actualizan sitemap, llms.txt y RSS</li>
+        <li>Hostinger publica; sitemap a Search Console</li>
+        <li>2 artículos al mes</li>
+      </ul>
+      <div class="out"><b>Sale</b>Artículo indexable y enlazado a servicios</div>
+    </section>
+    <section class="phase">
+      <div class="num">4</div>
+      <h3>Medir</h3>
+      <p class="q">¿Funcionó?</p>
+      <ul>
+        <li>20 consultas a 4 IA (días 0, 30, 60, 90)</li>
+        <li>Solicitudes con <code>?origen=blog</code></li>
+        <li>Páginas indexadas en Search Console</li>
+      </ul>
+      <div class="out"><b>Sale</b>12 de 20 respuestas · 8 solicitudes al mes</div>
+    </section>
+  </div>
+
+  <h2><span>B</span>El recorrido de un artículo</h2>
+  <div class="pipe">
+    <div class="step"><small>1 · Fuente</small>Clase, caso o documento de Andrés</div>
+    <div class="step"><small>2 · Borrador</small>Google Docs</div>
+    <div class="step andres"><small>3 · Andrés</small>Revisa datos y voz</div>
+    <div class="step"><small>4 · Markdown</small>Descarga y ficha: título, fechas, tema, preguntas, fuentes</div>
+    <div class="step auto"><small>5 · Script</small>Genera la página con el diseño</div>
+    <div class="step andres"><small>6 · Revisión</small>Visto bueno final</div>
+    <div class="step"><small>7 · Hostinger</small>Publicado</div>
+  </div>
+  <div class="outputs" aria-label="Lo que el script actualiza solo">
+    <div><code>blog/&lt;tema&gt;.html</code><br>Página con datos estructurados</div>
+    <div><code>blog/index.html</code><br>Índice del blog</div>
+    <div><code>sitemap.xml</code><br>Para Google</div>
+    <div><code>llms.txt</code> + copia <code>.md</code><br>Para las IA</div>
+    <div><code>feed.xml</code><br>RSS y futuro boletín</div>
+  </div>
+  <div class="legend">
+    <span><i style="background:#fff"></i>Equipo</span>
+    <span><i style="background:var(--cream)"></i>Andrés</span>
+    <span><i style="background:var(--deep)"></i>Automático</span>
+    <span><i style="border:1px dashed var(--khaki);background:transparent"></i>Se actualiza solo</span>
+  </div>
+
+  <h2><span>C</span>Cuándo se mide</h2>
+  <div class="timeline">
+    <div class="tick"><h4>Día 0</h4><p>Web publicada, sitemap enviado y línea base de las 20 consultas</p></div>
+    <div class="tick"><h4>Día 30</h4><p>Páginas indexadas y primeras visitas desde IA</p></div>
+    <div class="tick"><h4>Día 60</h4><p>Andrés aparece en las preguntas sobre él y su web</p></div>
+    <div class="tick goal"><h4>Día 90 · meta</h4><p>12 de 20 respuestas de IA y 8 solicitudes calificadas al mes</p></div>
+  </div>
+  <div class="loop"><span>↺</span><p style="margin:0">Lo que dice la medición vuelve a la fase 1: los temas que más citan las IA y que más solicitudes traen deciden los próximos artículos.</p></div>
+
+  <h2><span>D</span>Por qué esperamos ese resultado</h2>
+  <div class="evidence">
+    <div class="ev"><strong>+30 a 40 %</strong>de visibilidad en respuestas de IA al agregar cifras, citas y fuentes</div>
+    <div class="ev"><strong>+115 %</strong>al citar fuentes en páginas poco visibles, como la de Andrés hoy</div>
+    <div class="ev"><strong>0</strong>ganancia al repetir palabras clave: en Perplexity fue peor</div>
+  </div>
+  <p class="note">Fuente: Aggarwal y otros, "GEO: Generative Engine Optimization", KDD 2024 (arXiv 2311.09735). Son resultados de un experimento, no una promesa para esta web: indican qué tácticas funcionan. Para que una IA use una página primero tiene que encontrarla; por eso la fase 3 incluye robots.txt y sitemap.</p>
+</main>
+</body>
+</html>
